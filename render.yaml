@@ -1,0 +1,26 @@
+# Blueprint Render — offre gratuite (Free). Base de données : Turso (gratuit), voir DEPLOY_FREE.md.
+services:
+  - type: web
+    name: agence-web-ai
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: CRON_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_AUTH_TOKEN
+        sync: false
+      - key: APP_URL
+        sync: false

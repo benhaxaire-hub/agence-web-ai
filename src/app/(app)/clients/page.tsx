@@ -3,8 +3,8 @@ import { all } from "@/lib/db";
 import { eur } from "@/lib/domain";
 import { Badge, Card, Empty, Page } from "@/components/ui";
 
-export default function Clients() {
-  const rows = all<{ id: number; name: string; city: string | null; domain: string | null; maintenance_active: number; maintenance_price: number | null; paid: number | null; open_requests: number }>(
+export default async function Clients() {
+  const rows = await all<{ id: number; name: string; city: string | null; domain: string | null; maintenance_active: number; maintenance_price: number | null; paid: number | null; open_requests: number }>(
     `SELECT p.id, p.name, p.city, c.domain, c.maintenance_active, c.maintenance_price,
       (SELECT SUM(amount) FROM payments y WHERE y.prospect_id=p.id) paid,
       (SELECT COUNT(*) FROM change_requests r WHERE r.prospect_id=p.id AND r.status='open') open_requests

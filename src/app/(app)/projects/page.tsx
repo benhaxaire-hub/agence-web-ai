@@ -6,7 +6,7 @@ import { SITE_STATUS } from "@/lib/domain";
 
 export default async function Projects({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   const { status } = await searchParams;
-  const sites = all<{ id: number; name: string; status: string; version: number; updated_at: string; leads: number }>(
+  const sites = await all<{ id: number; name: string; status: string; version: number; updated_at: string; leads: number }>(
     `SELECT s.id, p.name, s.status, s.version, s.updated_at,
        (SELECT COUNT(*) FROM contact_messages c WHERE c.site_id=s.id) leads
      FROM sites s JOIN prospects p ON p.id=s.prospect_id ${status ? "WHERE s.status=?" : ""} ORDER BY s.updated_at DESC`,

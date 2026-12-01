@@ -1,6 +1,6 @@
 import "server-only";
 import crypto from "node:crypto";
-import { get, log, parseJson, run, tx } from "../db";
+import { batch, get, parseJson, run } from "../db";
 import { tradeByKey } from "../domain";
 import { getSettings } from "../settings";
 import { designFor, ICONS, type Design } from "./designer";
@@ -225,11 +225,11 @@ function baseUrl() {
 }
 
 /** Crée (ou régénère) la démo d'un prospect. Renvoie l'id du site. */
-export function generateSite(prospectId: number, override?: { design?: Partial<Design>; content?: Partial<SiteContent> }) {
-  const p = get<Record<string, unknown>>("SELECT * FROM prospects WHERE id=?", prospectId);
+export async function generateSite(prospectId: number, override?: { design?: Partial<Design>; content?: Partial<SiteContent> }) {
+  const p = await get<Record<string, unknown>>("SELECT * FROM prospects WHERE id=?", prospectId);
   if (!p) throw new Error("Prospect introuvable");
-  const s = getSettings();
-  const existing = get<{ id: number; token: string; version: number; content: string; design: string; html: string; missing: string }>(
+  const s = await getSettings();
+  const existing = await get<{ id: number; token: string; version: number; content: string; design: string; html: string; missing: string }>(
     "SELECT id, token, version, content, design, html, missing FROM sites WHERE prospect_id=? ORDER BY id DESC LIMIT 1",
     prospectId,
   );
@@ -249,36 +249,38 @@ export function generateSite(prospectId: number, override?: { design?: Partial<D
     return true;
   });
 
-  return tx(() => {
-    if (existing) {
-      run("INSERT INTO site_versions (site_id, version, html, note) VALUES (?,?,?,?)", existing.id, existing.version, existing.html, "avant régénération");
-      run(
+  if (existing) {
+    await batch([
+      ["INSERT INTO site_versions (site_id, version, html, note) VALUES (?,?,?,?)", existing.id, existing.version, existing.html, "avant régénération"],
+      [
         "UPDATE sites SET design=?, content=?, html=?, missing=?, template=?, status='draft', qa_report=NULL, version=version+1, updated_at=datetime('now') WHERE id=?",
         JSON.stringify(design), JSON.stringify(content), html, JSON.stringify(missing), design.template, existing.id,
-      );
-      log("site", existing.id, "Démo régénérée", `v${existing.version + 1}`);
-      log("prospect", prospectId, "Étape 5-6 — démo régénérée", `site #${existing.id}`);
-      return existing.id;
-    }
-    const r = run(
-      "INSERT INTO sites (prospect_id, token, template, design, content, html, missing) VALUES (?,?,?,?,?,?,?)",
-      prospectId, token, design.template, JSON.stringify(design), JSON.stringify(content), html, JSON.stringify(missing),
-    );
-    const id = Number(r.lastInsertRowid);
-    run("UPDATE prospects SET stage='demo', updated_at=datetime('now') WHERE id=? AND stage IN ('new','to_verify','qualified')", prospectId);
-    log("site", id, "Démo créée", design.template);
-    log("prospect", prospectId, "Étape 5-6 — démo privée générée", `site #${id}`);
-    return id;
-  });
+      ],
+      ["INSERT INTO activity (entity, entity_id, action, detail) VALUES ('site',?,?,?)", existing.id, "Démo régénérée", `v${existing.version + 1}`],
+      ["INSERT INTO activity (entity, entity_id, action, detail) VALUES ('prospect',?,?,?)", prospectId, "Étape 5-6 — démo régénérée", `site #${existing.id}`],
+    ]);
+    return existing.id;
+  }
+  const r = await run(
+    "INSERT INTO sites (prospect_id, token, template, design, content, html, missing) VALUES (?,?,?,?,?,?,?)",
+    prospectId, token, design.template, JSON.stringify(design), JSON.stringify(content), html, JSON.stringify(missing),
+  );
+  const id = r.lastInsertRowid;
+  await batch([
+    ["UPDATE prospects SET stage='demo', updated_at=datetime('now') WHERE id=? AND stage IN ('new','to_verify','qualified')", prospectId],
+    ["INSERT INTO activity (entity, entity_id, action, detail) VALUES ('site',?,?,?)", id, "Démo créée", design.template],
+    ["INSERT INTO activity (entity, entity_id, action, detail) VALUES ('prospect',?,?,?)", prospectId, "Étape 5-6 — démo privée générée", `site #${id}`],
+  ]);
+  return id;
 }
 
 /** Version publiable : sans bandeau ni noindex (publication = action manuelle autorisée). */
-export function exportHtml(siteId: number) {
-  const site = get<{ content: string; design: string; token: string }>("SELECT content, design, token FROM sites WHERE id=?", siteId);
+export async function exportHtml(siteId: number) {
+  const site = await get<{ content: string; design: string; token: string }>("SELECT content, design, token FROM sites WHERE id=?", siteId);
   if (!site) throw new Error("Site introuvable");
   return renderSite(parseJson(site.content, {} as SiteContent), parseJson(site.design, {} as Design), {
     demo: false,
-    agencyName: getSettings().agencyName,
+    agencyName: (await getSettings()).agencyName,
     formEndpoint: `${baseUrl()}/api/contact/${site.token}`,
   });
 }

@@ -1,13 +1,20 @@
 import "server-only";
-import { DatabaseSync } from "node:sqlite";
+import { createClient, type Client, type InValue } from "@libsql/client";
 import fs from "node:fs";
 import path from "node:path";
 
 /**
- * SQLite intégré à Node (node:sqlite, Node >= 22.13) : aucune dépendance,
- * aucun service externe. Un seul fichier = sauvegarde par simple copie.
+ * Base SQLite via libSQL :
+ *  - local : fichier (défaut ./data/agence.db) — aucun service ;
+ *  - production gratuite : Turso (DATABASE_URL=libsql://…, DATABASE_AUTH_TOKEN=…).
+ * Même SQL dans les deux cas.
  */
-const DB_PATH = process.env.DATABASE_PATH || path.join(process.cwd(), "data", "agence.db");
+function dbUrl() {
+  if (process.env.DATABASE_URL) return process.env.DATABASE_URL;
+  const file = process.env.DATABASE_PATH || path.join(process.cwd(), "data", "agence.db");
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  return `file:${file}`;
+}
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
@@ -157,48 +164,50 @@ CREATE TABLE IF NOT EXISTS activity (
 CREATE INDEX IF NOT EXISTS idx_activity_entity ON activity(entity, entity_id);
 `;
 
-type G = typeof globalThis & { __agenceDb?: DatabaseSync };
+type G = typeof globalThis & { __agenceDb?: Promise<Client> };
 
-export function db(): DatabaseSync {
+async function init(): Promise<Client> {
+  const url = dbUrl();
+  const c = createClient({ url, authToken: process.env.DATABASE_AUTH_TOKEN, intMode: "number" });
+  if (url.startsWith("file:")) await c.executeMultiple("PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;");
+  await c.executeMultiple(SCHEMA);
+  return c;
+}
+
+export function db(): Promise<Client> {
   const g = globalThis as G;
-  if (!g.__agenceDb) {
-    fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
-    const d = new DatabaseSync(DB_PATH);
-    d.exec("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;");
-    d.exec(SCHEMA);
-    g.__agenceDb = d;
-  }
+  g.__agenceDb ??= init().catch((e) => {
+    g.__agenceDb = undefined;
+    throw e;
+  });
   return g.__agenceDb;
 }
 
-type Param = string | number | bigint | null | Uint8Array;
+export type Param = InValue;
 export type Row = Record<string, unknown>;
 
-export function all<T = Row>(sql: string, ...params: Param[]): T[] {
-  return db().prepare(sql).all(...params) as T[];
+function toObjects(rs: { columns: string[]; rows: ArrayLike<unknown>[] }) {
+  return rs.rows.map((r) => Object.fromEntries(rs.columns.map((c, i) => [c, r[i]])));
 }
-export function get<T = Row>(sql: string, ...params: Param[]): T | undefined {
-  return db().prepare(sql).get(...params) as T | undefined;
+
+export async function all<T = Row>(sql: string, ...args: Param[]): Promise<T[]> {
+  return toObjects(await (await db()).execute({ sql, args })) as T[];
 }
-export function run(sql: string, ...params: Param[]) {
-  return db().prepare(sql).run(...params);
+export async function get<T = Row>(sql: string, ...args: Param[]): Promise<T | undefined> {
+  return (await all<T>(sql, ...args))[0];
 }
-export function tx<T>(fn: () => T): T {
-  const d = db();
-  d.exec("BEGIN");
-  try {
-    const r = fn();
-    d.exec("COMMIT");
-    return r;
-  } catch (e) {
-    d.exec("ROLLBACK");
-    throw e;
-  }
+export async function run(sql: string, ...args: Param[]) {
+  const rs = await (await db()).execute({ sql, args });
+  return { changes: rs.rowsAffected, lastInsertRowid: Number(rs.lastInsertRowid ?? 0) };
+}
+/** Plusieurs écritures atomiques (transaction côté serveur). */
+export async function batch(stmts: [string, ...Param[]][]) {
+  await (await db()).batch(stmts.map(([sql, ...args]) => ({ sql, args })), "write");
 }
 
 /** Journal d'activité (traçabilité de chaque étape du workflow). */
-export function log(entity: string, entityId: number | null, action: string, detail?: string) {
-  run("INSERT INTO activity (entity, entity_id, action, detail) VALUES (?,?,?,?)", entity, entityId, action, detail ?? null);
+export async function log(entity: string, entityId: number | null, action: string, detail?: string) {
+  await run("INSERT INTO activity (entity, entity_id, action, detail) VALUES (?,?,?,?)", entity, entityId, action, detail ?? null);
 }
 
 export function parseJson<T>(s: unknown, fallback: T): T {

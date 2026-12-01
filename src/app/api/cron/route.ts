@@ -20,7 +20,7 @@ export async function POST(req: Request) {
   const qa = new URL(req.url).searchParams.get("qa");
   if (qa) {
     const report = await req.json();
-    return Response.json(runQa(Number(qa), report));
+    return Response.json(await runQa(Number(qa), report));
   }
   return Response.json({ ran: await runQueue() });
 }

@@ -10,10 +10,19 @@ Critères : utilité réelle, maintenance, licence, dépendances, permissions, c
 | React | 19.3.0 | MIT | Indispensable | — | — |
 | Tailwind CSS | 4.3.3 | MIT | Indispensable | UI mobile rapide sans librairie de composants | — |
 | TypeScript | 5.9.3 | Apache-2.0 | Indispensable | Typage | — |
-| `node:sqlite` (Node ≥ 22.13) | intégré | MIT | Indispensable | Base sans dépendance | Statut « expérimental » (avertissement au démarrage) ; API stable depuis 22.13 |
+| @libsql/client | 0.18.0 | MIT | Indispensable | SQLite local **ou** Turso distant (hébergement gratuit) | Binaire natif pour le mode fichier (linux-x64 inclus) |
 | @anthropic-ai/sdk | 1.15.0 | MIT | Utile | Seul accès IA, usage réel des tokens | Clé API en variable d'env uniquement |
 | Playwright | 1.63.0 (dev) | Apache-2.0 | Indispensable | E2E + QA navigateur des démos | Dev uniquement |
 | Skill `frontend-design` (anthropics/skills @ commit dans `SOURCE_COMMIT`) | 2026-11-16 | Apache-2.0 | Utile | Guide de design pour faire évoluer les templates avec Claude Code | Texte seul : aucune commande, aucun réseau (vérifié) |
+
+## Hébergement gratuit évalué (déc. 2026)
+| Option | Verdict |
+|---|---|
+| **Render Free + Turso Free** | ✅ retenu : 0 €, pas d'administration ; veille après 15 min |
+| Koyeb Free | ❌ pas de volume persistant sur l'instance gratuite |
+| Oracle Cloud Always Free | ⚠️ gratuit mais carte bancaire, administration serveur, VM « inactives » récupérées |
+| Fly.io | ⚠️ gratuité pour nouveaux comptes non confirmée |
+| Vercel Hobby | ❌ usage commercial interdit + pas de disque |
 
 ## Sources de données (API publiques, sans clé)
 | Source | Licence | Usage | Statut |

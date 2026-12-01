@@ -14,7 +14,7 @@ export async function cachedFetch(
   const ttl = opts.ttlHours ?? 24;
   const key = opts.init?.body ? `${url}#${String(opts.init.body)}` : url;
   if (ttl > 0) {
-    const hit = get<{ body: string }>(
+    const hit = await get<{ body: string }>(
       "SELECT body FROM http_cache WHERE url=? AND fetched_at > datetime('now', ?)",
       key,
       `-${ttl} hours`,
@@ -29,7 +29,7 @@ export async function cachedFetch(
   if (!res.ok) throw new Error(`HTTP ${res.status} sur ${new URL(url).host}`);
   const body = await res.text();
   if (ttl > 0) {
-    run(
+    await run(
       "INSERT INTO http_cache (url, body, fetched_at) VALUES (?,?,datetime('now')) ON CONFLICT(url) DO UPDATE SET body=excluded.body, fetched_at=excluded.fetched_at",
       key,
       body,

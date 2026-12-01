@@ -9,11 +9,11 @@ import { PrintButton } from "./print-button";
 
 export default async function QuotePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const q = get<Record<string, string | number>>(
+  const q = await get<Record<string, string | number>>(
     "SELECT q.*, p.name, p.address, p.postcode, p.city, p.siren FROM quotes q JOIN prospects p ON p.id=q.prospect_id WHERE q.id=?", Number(id),
   );
   if (!q) notFound();
-  const s = getSettings();
+  const s = await getSettings();
   const lines = parseJson<QuoteLine[]>(q.lines, []);
   const ht = Number(q.total_ht);
   const vat = Number(q.vat_rate);

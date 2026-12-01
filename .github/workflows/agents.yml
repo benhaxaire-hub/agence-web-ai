@@ -1,0 +1,20 @@
+# Exécute la file des agents toutes les heures (gratuit). Secrets du dépôt requis : APP_URL, CRON_SECRET.
+name: agents
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  run-queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Exécuter la file
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$CRON_SECRET" ]; then echo "Secrets APP_URL / CRON_SECRET absents : rien à faire"; exit 0; fi
+          # --retry : l'offre gratuite Render met l'app en veille, le premier appel la réveille (~1 min)
+          curl -fsS --max-time 240 --retry 2 --retry-delay 30 -X POST -H "Authorization: Bearer $CRON_SECRET" "$APP_URL/api/cron"

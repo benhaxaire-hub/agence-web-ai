@@ -16,7 +16,7 @@ const WEB: Record<string, [string, "ok" | "warn" | "bad" | "brand"]> = {
 
 export default async function Prospects({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const q = await searchParams;
-  const s = getSettings();
+  const s = await getSettings();
   const where: string[] = [];
   const params: string[] = [];
   const filter = (cond: string, v: string | undefined) => {
@@ -30,11 +30,11 @@ export default async function Prospects({ searchParams }: { searchParams: Promis
   filter("city LIKE ?", q.city && `%${q.city}%`);
   filter("web_status=?", q.web);
   filter("name LIKE ?", q.q && `%${q.q}%`);
-  const rows = all<{ id: number; name: string; trade: string; city: string | null; score: number; stage: string; web_status: string; phone: string | null }>(
+  const rows = await all<{ id: number; name: string; trade: string; city: string | null; score: number; stage: string; web_status: string; phone: string | null }>(
     `SELECT id, name, trade, city, score, stage, web_status, phone FROM prospects ${where.length ? "WHERE " + where.join(" AND ") : ""} ORDER BY score DESC, id DESC LIMIT 300`,
     ...params,
   );
-  const cities = all<{ city: string }>("SELECT DISTINCT city FROM prospects WHERE city IS NOT NULL ORDER BY city");
+  const cities = await all<{ city: string }>("SELECT DISTINCT city FROM prospects WHERE city IS NOT NULL ORDER BY city");
 
   return (
     <Page title="Prospection">

@@ -4,8 +4,8 @@ import { STAGES } from "@/lib/domain";
 import { Page } from "@/components/ui";
 import { setStage } from "../../actions";
 
-export default function Crm() {
-  const rows = all<{ id: number; name: string; city: string | null; score: number; stage: string }>(
+export default async function Crm() {
+  const rows = await all<{ id: number; name: string; city: string | null; score: number; stage: string }>(
     "SELECT id, name, city, score, stage FROM prospects ORDER BY score DESC",
   );
   return (

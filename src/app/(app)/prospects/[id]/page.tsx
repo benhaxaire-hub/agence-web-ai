@@ -12,15 +12,15 @@ type P = Record<string, string | number | null>;
 
 export default async function ProspectPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const p = get<P>("SELECT * FROM prospects WHERE id=?", Number(id));
+  const p = await get<P>("SELECT * FROM prospects WHERE id=?", Number(id));
   if (!p) notFound();
-  const s = getSettings();
+  const s = await getSettings();
   const sources = parseJson<Source[]>(p.sources, []);
   const audit = parseJson<WebAudit | null>(p.web_audit, null);
   const detail = parseJson<[string, number][]>(p.score_detail, []);
-  const sites = all<{ id: number; status: string; version: number }>("SELECT id, status, version FROM sites WHERE prospect_id=?", p.id);
-  const quotes = all<{ id: number; number: string; status: string; total_ht: number }>("SELECT id, number, status, total_ht FROM quotes WHERE prospect_id=? ORDER BY id DESC", p.id);
-  const timeline = all<{ action: string; detail: string | null; created_at: string }>(
+  const sites = await all<{ id: number; status: string; version: number }>("SELECT id, status, version FROM sites WHERE prospect_id=?", p.id);
+  const quotes = await all<{ id: number; number: string; status: string; total_ht: number }>("SELECT id, number, status, total_ht FROM quotes WHERE prospect_id=? ORDER BY id DESC", p.id);
+  const timeline = await all<{ action: string; detail: string | null; created_at: string }>(
     "SELECT action, detail, created_at FROM activity WHERE entity='prospect' AND entity_id=? ORDER BY id DESC", p.id,
   );
   const searchQuery = encodeURIComponent(`${p.name} ${p.city ?? ""}`);

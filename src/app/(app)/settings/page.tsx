@@ -5,7 +5,7 @@ import { saveSettingsAction } from "../../actions";
 
 export default async function SettingsPage({ searchParams }: { searchParams: Promise<{ saved?: string }> }) {
   const { saved } = await searchParams;
-  const s = getSettings();
+  const s = await getSettings();
   const hasKey = !!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
   return (
     <Page title="Paramètres">

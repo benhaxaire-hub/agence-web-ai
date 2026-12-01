@@ -10,14 +10,14 @@ import { SITE_STATUS } from "@/lib/domain";
 
 export default async function ProjectPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const s = get<Record<string, string | number>>("SELECT s.*, p.name FROM sites s JOIN prospects p ON p.id=s.prospect_id WHERE s.id=?", Number(id));
+  const s = await get<Record<string, string | number>>("SELECT s.*, p.name FROM sites s JOIN prospects p ON p.id=s.prospect_id WHERE s.id=?", Number(id));
   if (!s) notFound();
   const content = parseJson<SiteContent>(s.content, {} as SiteContent);
   const design = parseJson<Design>(s.design, {} as Design);
   const qa = parseJson<QaReport | null>(s.qa_report, null);
   const missing = parseJson<string[]>(s.missing, []);
-  const versions = all<{ version: number; created_at: string; note: string }>("SELECT version, created_at, note FROM site_versions WHERE site_id=? ORDER BY id DESC", s.id);
-  const leads = all<{ name: string; email: string; phone: string; message: string; created_at: string }>("SELECT * FROM contact_messages WHERE site_id=? ORDER BY id DESC", s.id);
+  const versions = await all<{ version: number; created_at: string; note: string }>("SELECT version, created_at, note FROM site_versions WHERE site_id=? ORDER BY id DESC", s.id);
+  const leads = await all<{ name: string; email: string; phone: string; message: string; created_at: string }>("SELECT * FROM contact_messages WHERE site_id=? ORDER BY id DESC", s.id);
   const status = String(s.status);
 
   return (

@@ -10,7 +10,7 @@
 | 5 Moteur de sites | ✅ 3 templates × 10 métiers, versions, export HTML |
 | 6 Agents | ✅ orchestrateur + 5 agents (déterministes, IA optionnelle pour e-mails) |
 | 7 Commercial & clients | ✅ e-mails (autorisation + mailto), devis imprimables PDF, paiements, maintenance |
-| 8 Tests & déploiement | ✅ build, typecheck, lint, E2E Playwright (8 étapes), QA navigateur · ✅ config Railway prête et simulée en local · ⏳ mise en ligne (compte Railway de l'utilisateur) |
+| 8 Tests & déploiement | ✅ build, typecheck, lint, E2E · ✅ configs Render+Turso (gratuit) et Railway · ⏳ mise en ligne (comptes de l'utilisateur) |
 
 ## Vérifié le 2026-12-01
 - `npm run build` OK, `tsc` OK, `eslint` 0 avertissement.
@@ -19,6 +19,7 @@
 - Recherche réelle SIRENE : 23 prospects créés, dédoublonnage OK.
 
 - Simulation Railway : PORT imposé + base neuve sur volume + `/api/health` OK + worker `--once` OK + `/api/cron` sans secret → 401.
+- Migration libSQL (async) : E2E 8/8 OK en mode fichier, suppression OK, lint « promesses oubliées » OK. Mode Turso distant non testé (pas de compte).
 - Code sur GitHub : `benhaxaire-hub/agence-web-ai` (branche `main`, dépôt public → à passer en privé).
 
 ## Non vérifié / limites connues

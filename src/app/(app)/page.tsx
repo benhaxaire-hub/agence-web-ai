@@ -7,32 +7,32 @@ import { dueFollowUps } from "@/lib/agents/sales";
 import { Card, Page, Stat, fmtDate, Button } from "@/components/ui";
 import { runQueueAction } from "../actions";
 
-const n = (sql: string) => get<{ n: number }>(sql)?.n ?? 0;
+const n = async (sql: string) => (await get<{ n: number }>(sql))?.n ?? 0;
 
-export default function Dashboard() {
-  const s = getSettings();
-  const revenue = get<{ t: number | null }>("SELECT SUM(amount) t FROM payments")?.t ?? 0;
-  const mrr = get<{ t: number | null }>("SELECT SUM(maintenance_price) t FROM clients WHERE maintenance_active=1")?.t ?? 0;
-  const queued = n("SELECT COUNT(*) n FROM tasks WHERE status='queued'");
-  const failed = n("SELECT COUNT(*) n FROM tasks WHERE status='failed'");
-  const toValidate = n("SELECT COUNT(*) n FROM sites WHERE status='qa_passed'");
-  const toApproveEmails = n("SELECT COUNT(*) n FROM emails WHERE status='draft'");
-  const followUps = dueFollowUps().length;
-  const leads = n("SELECT COUNT(*) n FROM contact_messages WHERE created_at >= datetime('now','-7 days')");
-  const activity = all<{ entity: string; entity_id: number; action: string; detail: string | null; created_at: string }>(
+export default async function Dashboard() {
+  const s = await getSettings();
+  const revenue = (await get<{ t: number | null }>("SELECT SUM(amount) t FROM payments"))?.t ?? 0;
+  const mrr = (await get<{ t: number | null }>("SELECT SUM(maintenance_price) t FROM clients WHERE maintenance_active=1"))?.t ?? 0;
+  const queued = await n("SELECT COUNT(*) n FROM tasks WHERE status='queued'");
+  const failed = await n("SELECT COUNT(*) n FROM tasks WHERE status='failed'");
+  const toValidate = await n("SELECT COUNT(*) n FROM sites WHERE status='qa_passed'");
+  const toApproveEmails = await n("SELECT COUNT(*) n FROM emails WHERE status='draft'");
+  const followUps = (await dueFollowUps()).length;
+  const leads = await n("SELECT COUNT(*) n FROM contact_messages WHERE created_at >= datetime('now','-7 days')");
+  const activity = await all<{ entity: string; entity_id: number; action: string; detail: string | null; created_at: string }>(
     "SELECT entity, entity_id, action, detail, created_at FROM activity ORDER BY id DESC LIMIT 12",
   );
-  const pipeline = all<{ stage: string; n: number }>("SELECT stage, COUNT(*) n FROM prospects GROUP BY stage");
+  const pipeline = await all<{ stage: string; n: number }>("SELECT stage, COUNT(*) n FROM prospects GROUP BY stage");
 
   return (
     <Page title={s.agencyName}>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label="Prospects" value={n("SELECT COUNT(*) n FROM prospects")} href="/prospects" />
-        <Stat label="Nouveaux (7 j)" value={n("SELECT COUNT(*) n FROM prospects WHERE created_at >= datetime('now','-7 days')")} href="/prospects?stage=new" />
-        <Stat label="Qualifiés" value={n("SELECT COUNT(*) n FROM prospects WHERE stage='qualified'")} href="/prospects?stage=qualified" />
-        <Stat label="Sites générés" value={n("SELECT COUNT(*) n FROM sites")} href="/projects" />
-        <Stat label="Devis envoyés" value={n("SELECT COUNT(*) n FROM quotes WHERE status IN ('sent','accepted','refused')")} href="/sales" />
-        <Stat label="Clients signés" value={n("SELECT COUNT(*) n FROM clients")} href="/clients" tone="ok" />
+        <Stat label="Prospects" value={await n("SELECT COUNT(*) n FROM prospects")} href="/prospects" />
+        <Stat label="Nouveaux (7 j)" value={await n("SELECT COUNT(*) n FROM prospects WHERE created_at >= datetime('now','-7 days')")} href="/prospects?stage=new" />
+        <Stat label="Qualifiés" value={await n("SELECT COUNT(*) n FROM prospects WHERE stage='qualified'")} href="/prospects?stage=qualified" />
+        <Stat label="Sites générés" value={await n("SELECT COUNT(*) n FROM sites")} href="/projects" />
+        <Stat label="Devis envoyés" value={await n("SELECT COUNT(*) n FROM quotes WHERE status IN ('sent','accepted','refused')")} href="/sales" />
+        <Stat label="Clients signés" value={await n("SELECT COUNT(*) n FROM clients")} href="/clients" tone="ok" />
         <Stat label="CA encaissé" value={eur(revenue)} href="/clients" />
         <Stat label="Récurrent / mois" value={eur(mrr)} href="/clients" />
       </div>
@@ -62,7 +62,7 @@ export default function Dashboard() {
           </ul>
         </Card>
         <Card title="Coûts IA (mois)">
-          <p className="text-2xl font-bold">{monthSpendUsd().toFixed(3)} $</p>
+          <p className="text-2xl font-bold">{(await monthSpendUsd()).toFixed(3)} $</p>
           <p className="text-sm text-muted">Budget : {s.ai.monthlyBudgetUsd} $ · IA {s.ai.enabled ? "activée" : "désactivée (modèles déterministes)"}</p>
         </Card>
       </div>

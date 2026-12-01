@@ -49,18 +49,18 @@ export function staticChecks(html: string, opts: { demo: boolean }): QaCheck[] {
   return c;
 }
 
-export function runQa(siteId: number, browser?: { checks: QaCheck[] } & Record<string, unknown>): QaReport {
-  const site = get<{ html: string; prospect_id: number }>("SELECT html, prospect_id FROM sites WHERE id=?", siteId);
+export async function runQa(siteId: number, browser?: { checks: QaCheck[] } & Record<string, unknown>): Promise<QaReport> {
+  const site = await get<{ html: string; prospect_id: number }>("SELECT html, prospect_id FROM sites WHERE id=?", siteId);
   if (!site) throw new Error("Site introuvable");
   const checks = [...staticChecks(site.html, { demo: true }), ...(browser?.checks ?? [])];
   const passed = checks.every((c) => c.ok || c.severity !== "bloquant");
   const score = Math.round((checks.filter((c) => c.ok).length / checks.length) * 100);
   const report: QaReport = { passed, score, checks, browser, at: new Date().toISOString() };
-  run(
+  await run(
     "UPDATE sites SET qa_report=?, status=CASE WHEN status IN ('approved','published') THEN status ELSE ? END, updated_at=datetime('now') WHERE id=?",
     JSON.stringify(report), passed ? "qa_passed" : "qa_failed", siteId,
   );
-  log("site", siteId, "Étape 7-8 — contrôle qualité", `${passed ? "OK" : "ÉCHEC"} ${score}%`);
-  log("prospect", site.prospect_id, "Étape 7-8 — rapport qualité", `${passed ? "OK" : "échec"} (${score}%)`);
+  await log("site", siteId, "Étape 7-8 — contrôle qualité", `${passed ? "OK" : "ÉCHEC"} ${score}%`);
+  await log("prospect", site.prospect_id, "Étape 7-8 — rapport qualité", `${passed ? "OK" : "échec"} (${score}%)`);
   return report;
 }

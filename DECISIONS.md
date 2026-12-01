@@ -3,7 +3,7 @@
 | # | Décision | Pourquoi | Alternatives écartées |
 |---|---|---|---|
 | D1 | **Next.js 16 (App Router) + TypeScript + Tailwind 4**, un seul projet | UI mobile + API + server actions dans une seule app ; maintenu, typé | SPA + API séparée (2 projets), Remix |
-| D2 | **SQLite intégré (`node:sqlite`)** | 0 dépendance, 0 service, 0 € ; sauvegarde = copie d'un fichier ; suffisant pour 1 utilisateur et des dizaines de milliers de prospects | Supabase/Postgres (compte + réseau + coût dès que ça grossit) — prévu en migration si multi-utilisateur |
+| D2 | ~~SQLite intégré (`node:sqlite`)~~ remplacé par D16 — | 0 dépendance, 0 service, 0 € ; sauvegarde = copie d'un fichier ; suffisant pour 1 utilisateur et des dizaines de milliers de prospects | Supabase/Postgres (compte + réseau + coût dès que ça grossit) — prévu en migration si multi-utilisateur |
 | D3 | **Auth mono-utilisateur maison** (scrypt + cookie HMAC, 30 lignes) | Un seul compte ; pas de fournisseur externe | Auth.js / Supabase Auth (surdimensionnés) |
 | D4 | **Agents = modules TypeScript déterministes + file SQLite** | Prospection, design, génération, QA sont des règles : l'IA n'apporterait que du coût et de l'aléa | Framework multi-agents LLM (LangGraph, CrewAI…) : tokens × N, non reproductible |
 | D5 | **IA limitée à la personnalisation des e-mails**, modèle économique (`claude-haiku-5-5`), effort bas, cache par empreinte, budget mensuel bloquant | Seul endroit où le style naturel a de la valeur | IA pour générer les sites (risque d'inventer des faits) |
@@ -17,3 +17,5 @@
 | D13 | `cacheComponents` désactivé | App d'admin 100 % dynamique (SQLite synchrone + session) | — |
 | D14 | Hébergement cible : **serveur Node avec disque persistant** | SQLite nécessite un disque ; Vercel (serverless) ne convient qu'après migration Postgres | Vercel dès maintenant |
 | D15 | **Railway** : service web unique + volume `/data` + service cron `worker:once` | Disque persistant, déploiement depuis GitHub, cron natif ; 1 instance (SQLite) | Vercel (serverless, pas de disque), VPS (administration système) |
+| D16 | **libSQL (`@libsql/client`)** : même SQL, fichier local OU base Turso distante ; couche `db.ts` asynchrone | Permet l'hébergement 100 % gratuit (Render n'a pas de disque permanent en gratuit) sans changer les requêtes ; transactions → `batch()` | Postgres Neon/Supabase (réécriture SQL), Oracle Always Free (carte bancaire, administration, risque de récupération des VM inactives), Koyeb Free (pas de volume) |
+| D17 | **Render Free + Turso Free + GitHub Actions (cron horaire)** | 0 €/mois ; veille après 15 min acceptée pour un outil interne | Railway (payant), Fly.io (plus de gratuité pour les nouveaux comptes, selon sources contradictoires) |

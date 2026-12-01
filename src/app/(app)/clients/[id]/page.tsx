@@ -9,15 +9,15 @@ type C = Record<string, string | number | null>;
 
 export default async function ClientPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const c = get<C>("SELECT c.*, p.name, p.email, p.phone FROM clients c JOIN prospects p ON p.id=c.prospect_id WHERE c.prospect_id=?", Number(id));
+  const c = await get<C>("SELECT c.*, p.name, p.email, p.phone FROM clients c JOIN prospects p ON p.id=c.prospect_id WHERE c.prospect_id=?", Number(id));
   if (!c) notFound();
   const pid = Number(id);
-  const quotes = all<{ id: number; number: string; total_ht: number; status: string }>("SELECT id, number, total_ht, status FROM quotes WHERE prospect_id=?", pid);
-  const payments = all<{ amount: number; kind: string; method: string | null; paid_at: string }>("SELECT amount, kind, method, paid_at FROM payments WHERE prospect_id=? ORDER BY paid_at DESC", pid);
-  const sites = all<{ id: number; status: string }>("SELECT id, status FROM sites WHERE prospect_id=?", pid);
-  const reqs = all<{ id: number; description: string; status: string; created_at: string }>("SELECT * FROM change_requests WHERE prospect_id=? ORDER BY id DESC", pid);
-  const history = all<{ action: string; detail: string | null; created_at: string }>("SELECT action, detail, created_at FROM activity WHERE entity='prospect' AND entity_id=? ORDER BY id DESC LIMIT 30", pid);
-  const emails = all<{ subject: string; status: string; sent_at: string | null }>("SELECT subject, status, sent_at FROM emails WHERE prospect_id=? ORDER BY id DESC", pid);
+  const quotes = await all<{ id: number; number: string; total_ht: number; status: string }>("SELECT id, number, total_ht, status FROM quotes WHERE prospect_id=?", pid);
+  const payments = await all<{ amount: number; kind: string; method: string | null; paid_at: string }>("SELECT amount, kind, method, paid_at FROM payments WHERE prospect_id=? ORDER BY paid_at DESC", pid);
+  const sites = await all<{ id: number; status: string }>("SELECT id, status FROM sites WHERE prospect_id=?", pid);
+  const reqs = await all<{ id: number; description: string; status: string; created_at: string }>("SELECT * FROM change_requests WHERE prospect_id=? ORDER BY id DESC", pid);
+  const history = await all<{ action: string; detail: string | null; created_at: string }>("SELECT action, detail, created_at FROM activity WHERE entity='prospect' AND entity_id=? ORDER BY id DESC LIMIT 30", pid);
+  const emails = await all<{ subject: string; status: string; sent_at: string | null }>("SELECT subject, status, sent_at FROM emails WHERE prospect_id=? ORDER BY id DESC", pid);
   const v = (k: string) => (c[k] ?? "") as string;
 
   return (

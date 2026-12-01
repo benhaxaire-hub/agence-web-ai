@@ -5,17 +5,17 @@ import { dueFollowUps } from "@/lib/agents/sales";
 import { Badge, Button, Card, Empty, Page, fmtDate } from "@/components/ui";
 import { approveEmail, deleteEmail, draftEmailAction, markEmailSent, updateEmail } from "../../actions";
 
-export default function Sales() {
-  const emails = all<{ id: number; prospect_id: number; name: string; to_email: string | null; subject: string; body: string; status: string; kind: string; ai_generated: number; created_at: string; sent_at: string | null }>(
+export default async function Sales() {
+  const emails = await all<{ id: number; prospect_id: number; name: string; to_email: string | null; subject: string; body: string; status: string; kind: string; ai_generated: number; created_at: string; sent_at: string | null }>(
     `SELECT e.*, p.name, p.email to_email FROM emails e JOIN prospects p ON p.id=e.prospect_id ORDER BY CASE e.status WHEN 'draft' THEN 0 WHEN 'approved' THEN 1 ELSE 2 END, e.id DESC LIMIT 60`,
   );
-  const quotes = all<{ id: number; number: string; name: string; total_ht: number; status: string; created_at: string }>(
+  const quotes = await all<{ id: number; number: string; name: string; total_ht: number; status: string; created_at: string }>(
     "SELECT q.id, q.number, p.name, q.total_ht, q.status, q.created_at FROM quotes q JOIN prospects p ON p.id=q.prospect_id ORDER BY q.id DESC LIMIT 50",
   );
-  const payments = all<{ name: string; amount: number; kind: string; paid_at: string }>(
+  const payments = await all<{ name: string; amount: number; kind: string; paid_at: string }>(
     "SELECT p.name, y.amount, y.kind, y.paid_at FROM payments y JOIN prospects p ON p.id=y.prospect_id ORDER BY y.id DESC LIMIT 20",
   );
-  const follow = dueFollowUps();
+  const follow = await dueFollowUps();
 
   return (
     <Page title="Commercial">

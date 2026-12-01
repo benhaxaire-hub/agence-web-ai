@@ -12,8 +12,8 @@ function merge<T>(base: T, over: unknown): T {
   return out as T;
 }
 
-export function getSettings(): Settings {
-  const row = get<{ value: string }>("SELECT value FROM settings WHERE key='app'");
+export async function getSettings(): Promise<Settings> {
+  const row = await get<{ value: string }>("SELECT value FROM settings WHERE key='app'");
   let stored: unknown = {};
   try {
     stored = row ? JSON.parse(row.value) : {};
@@ -23,8 +23,8 @@ export function getSettings(): Settings {
   return merge(DEFAULT_SETTINGS, stored);
 }
 
-export function saveSettings(s: Settings) {
-  run(
+export async function saveSettings(s: Settings) {
+  await run(
     "INSERT INTO settings (key, value) VALUES ('app', ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
     JSON.stringify(s),
   );

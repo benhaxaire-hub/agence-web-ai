@@ -5,21 +5,21 @@ import { monthSpendUsd } from "@/lib/ai";
 import { Badge, Button, Card, Empty, Page, Stat, fmtDate } from "@/components/ui";
 import { cancelTask, retryTask, runQueueAction, toggleAgent } from "../../actions";
 
-export default function Agents() {
-  const s = getSettings();
-  const stats = all<{ agent: string; status: string; n: number; last: string }>(
+export default async function Agents() {
+  const s = await getSettings();
+  const stats = await all<{ agent: string; status: string; n: number; last: string }>(
     "SELECT agent, status, COUNT(*) n, MAX(COALESCE(finished_at, created_at)) last FROM tasks GROUP BY agent, status",
   );
-  const costs = all<{ agent: string; calls: number; cached: number; tin: number | null; tout: number | null; usd: number | null }>(
+  const costs = await all<{ agent: string; calls: number; cached: number; tin: number | null; tout: number | null; usd: number | null }>(
     "SELECT agent, COUNT(*) calls, SUM(from_cache) cached, SUM(input_tokens) tin, SUM(output_tokens) tout, SUM(cost_usd) usd FROM ai_calls GROUP BY agent",
   );
-  const tasks = all<{ id: number; agent: string; type: string; status: string; attempts: number; error: string | null; result: string | null; created_at: string }>(
+  const tasks = await all<{ id: number; agent: string; type: string; status: string; attempts: number; error: string | null; result: string | null; created_at: string }>(
     "SELECT id, agent, type, status, attempts, error, result, created_at FROM tasks ORDER BY id DESC LIMIT 40",
   );
-  const totalUsd = get<{ t: number | null }>("SELECT SUM(cost_usd) t FROM ai_calls")?.t ?? 0;
-  const prospects = get<{ n: number }>("SELECT COUNT(*) n FROM prospects")!.n;
-  const sites = get<{ n: number }>("SELECT COUNT(*) n FROM sites")!.n;
-  const spent = monthSpendUsd();
+  const totalUsd = (await get<{ t: number | null }>("SELECT SUM(cost_usd) t FROM ai_calls"))?.t ?? 0;
+  const prospects = (await get<{ n: number }>("SELECT COUNT(*) n FROM prospects"))!.n;
+  const sites = (await get<{ n: number }>("SELECT COUNT(*) n FROM sites"))!.n;
+  const spent = await monthSpendUsd();
   const c = (agent: string, status: string) => stats.find((x) => x.agent === agent && x.status === status)?.n ?? 0;
 
   return (

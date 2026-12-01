@@ -30,8 +30,8 @@ function findings(p: Record<string, unknown>): string[] {
   });
 }
 
-export function templateEmail(p: Record<string, unknown>, demoUrl: string | null) {
-  const s = getSettings();
+export async function templateEmail(p: Record<string, unknown>, demoUrl: string | null) {
+  const s = await getSettings();
   const trade = tradeByKey(p.trade as string)?.label.toLowerCase() ?? "artisan";
   const f = findings(p);
   const sender = s.company.legalName || s.agencyName;
@@ -59,19 +59,19 @@ export function templateEmail(p: Record<string, unknown>, demoUrl: string | null
 }
 
 export async function draftEmail(prospectId: number, kind: "initial" | "followup" = "initial") {
-  const p = get<Record<string, unknown>>("SELECT * FROM prospects WHERE id=?", prospectId);
+  const p = await get<Record<string, unknown>>("SELECT * FROM prospects WHERE id=?", prospectId);
   if (!p) throw new Error("Prospect introuvable");
   if (p.opt_out) throw new Error("Ce prospect a demandé à ne plus être contacté");
-  const site = get<{ token: string }>("SELECT token FROM sites WHERE prospect_id=? ORDER BY id DESC LIMIT 1", prospectId);
+  const site = await get<{ token: string }>("SELECT token FROM sites WHERE prospect_id=? ORDER BY id DESC LIMIT 1", prospectId);
   const demoUrl = site ? `${appUrl()}/demo/${site.token}` : null;
 
-  let { subject, body } = templateEmail(p, demoUrl);
+  let { subject, body } = await templateEmail(p, demoUrl);
   if (kind === "followup") {
     subject = `Re: ${subject}`;
-    body = `Bonjour,\n\nJe me permets de revenir vers vous au sujet de ma proposition de site internet pour ${p.name}${demoUrl ? ` (maquette : ${demoUrl})` : ""}.\nAvez-vous eu le temps d'y jeter un œil ?\n\nBien cordialement,\n${getSettings().company.legalName || getSettings().agencyName}\n\n—\nPour ne plus être contacté, répondez « STOP ».`;
+    body = `Bonjour,\n\nJe me permets de revenir vers vous au sujet de ma proposition de site internet pour ${p.name}${demoUrl ? ` (maquette : ${demoUrl})` : ""}.\nAvez-vous eu le temps d'y jeter un œil ?\n\nBien cordialement,\n${(await getSettings()).company.legalName || (await getSettings()).agencyName}\n\n—\nPour ne plus être contacté, répondez « STOP ».`;
   }
   let ai = 0;
-  if (kind === "initial" && aiAvailable()) {
+  if (kind === "initial" && await aiAvailable()) {
     try {
       body = await complete({
         agent: "sales",
@@ -88,21 +88,21 @@ export async function draftEmail(prospectId: number, kind: "initial" | "followup
       /* repli silencieux sur le modèle déterministe */
     }
   }
-  const r = run("INSERT INTO emails (prospect_id, kind, subject, body, ai_generated) VALUES (?,?,?,?,?)", prospectId, kind, subject, body, ai);
-  log("prospect", prospectId, "Étape 10 — e-mail préparé", kind === "followup" ? "relance" : "premier contact");
+  const r = await run("INSERT INTO emails (prospect_id, kind, subject, body, ai_generated) VALUES (?,?,?,?,?)", prospectId, kind, subject, body, ai);
+  await log("prospect", prospectId, "Étape 10 — e-mail préparé", kind === "followup" ? "relance" : "premier contact");
   return Number(r.lastInsertRowid);
 }
 
-export function nextQuoteNumber() {
+export async function nextQuoteNumber() {
   const y = new Date().getFullYear();
-  const n = get<{ n: number }>("SELECT COUNT(*) n FROM quotes WHERE number LIKE ?", `DEV-${y}-%`)!.n + 1;
+  const n = (await get<{ n: number }>("SELECT COUNT(*) n FROM quotes WHERE number LIKE ?", `DEV-${y}-%`))!.n + 1;
   return `DEV-${y}-${String(n).padStart(3, "0")}`;
 }
 
 export interface QuoteLine { label: string; qty: number; unit: number; recurring?: boolean }
 
-export function createQuote(prospectId: number, offerKeys: string[], extra: QuoteLine[] = []) {
-  const s = getSettings();
+export async function createQuote(prospectId: number, offerKeys: string[], extra: QuoteLine[] = []) {
+  const s = await getSettings();
   const lines: QuoteLine[] = [
     ...offerKeys
       .map((k) => s.offers.find((o) => o.key === k))
@@ -114,17 +114,17 @@ export function createQuote(prospectId: number, offerKeys: string[], extra: Quot
   const total = lines.filter((l) => !l.recurring).reduce((t, l) => t + l.qty * l.unit, 0);
   const vat = s.company.vatMode === "normal" ? s.company.vatRate : 0;
   const valid = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
-  const r = run(
+  const r = await run(
     "INSERT INTO quotes (prospect_id, number, lines, total_ht, vat_rate, valid_until) VALUES (?,?,?,?,?,?)",
-    prospectId, nextQuoteNumber(), JSON.stringify(lines), total, vat, valid,
+    prospectId, await nextQuoteNumber(), JSON.stringify(lines), total, vat, valid,
   );
-  log("prospect", prospectId, "Étape 13 — devis créé (brouillon)", `${total} € HT`);
+  await log("prospect", prospectId, "Étape 13 — devis créé (brouillon)", `${total} € HT`);
   return Number(r.lastInsertRowid);
 }
 
 /** Prospects contactés sans réponse depuis 7 jours => relance proposée. */
-export function dueFollowUps() {
-  return all<{ id: number; name: string; sent_at: string }>(
+export async function dueFollowUps() {
+  return await all<{ id: number; name: string; sent_at: string }>(
     `SELECT p.id, p.name, MAX(e.sent_at) sent_at FROM prospects p JOIN emails e ON e.prospect_id=p.id
      WHERE p.stage IN ('contacted','follow_up') AND p.opt_out=0 AND e.status='sent'
      GROUP BY p.id HAVING MAX(e.sent_at) < datetime('now','-7 days')`,

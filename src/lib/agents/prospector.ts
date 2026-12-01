@@ -1,5 +1,5 @@
 import "server-only";
-import { all, get, log, parseJson, run } from "../db";
+import { get, log, parseJson, run } from "../db";
 import { cachedFetch, sleep } from "../http";
 import { dedupeKey, distanceKm, slugify, tradeByKey, tradeByNaf, type Trade } from "../domain";
 import { getSettings } from "../settings";
@@ -158,7 +158,7 @@ export function webStatusFromAudit(website: string | null | undefined, a: WebAud
 
 /** Recherche + enregistrement. Renvoie le nombre de nouveaux prospects. */
 export async function searchProspects(opts: { trade: string; limit?: number }) {
-  const s = getSettings();
+  const s = await getSettings();
   const trade = tradeByKey(opts.trade);
   if (!trade) throw new Error(`Métier inconnu : ${opts.trade}`);
   const { lat, lon, radiusKm } = s.base;
@@ -176,7 +176,7 @@ export async function searchProspects(opts: { trade: string; limit?: number }) {
   for (const c of mergeCandidates(sir, osm)) {
     if (c.lat && c.lon && distanceKm({ lat, lon }, { lat: c.lat, lon: c.lon }) > radiusKm) continue;
     const key = dedupeKey(c);
-    const existing = get<{ id: number; sources: string }>(
+    const existing = await get<{ id: number; sources: string }>(
       "SELECT id, sources FROM prospects WHERE dedupe_key=? OR (siren IS NOT NULL AND siren=?)", key, c.siren ?? "",
     );
     if (existing) {
@@ -184,14 +184,14 @@ export async function searchProspects(opts: { trade: string; limit?: number }) {
       const src = parseJson<Source[]>(existing.sources, []);
       const known = new Set(src.map((x) => x.source));
       const add = c.sources.filter((x) => !known.has(x.source));
-      run(
+      await run(
         `UPDATE prospects SET phone=COALESCE(phone,?), email=COALESCE(email,?), website=COALESCE(website,?), sources=?, updated_at=datetime('now') WHERE id=?`,
         c.phone ?? null, c.email ?? null, c.website ?? null, JSON.stringify([...src, ...add]), existing.id,
       );
       updated++;
       continue;
     }
-    const r = run(
+    const r = await run(
       `INSERT INTO prospects (dedupe_key,name,trade,siren,siret,naf,legal_form,created_on,staff_band,address,postcode,city,lat,lon,phone,email,website,sources,stage)
        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
       key, c.name, tradeByNaf(c.naf)?.key ?? c.trade, c.siren ?? null, c.siret ?? null, c.naf ?? null, c.legal_form ?? null,
@@ -199,8 +199,8 @@ export async function searchProspects(opts: { trade: string; limit?: number }) {
       c.phone ?? null, c.email ?? null, c.website ?? null, JSON.stringify(c.sources), c.siren ? "new" : "to_verify",
     );
     const id = Number(r.lastInsertRowid);
-    log("prospect", id, "Étape 1 — trouvé", c.sources.map((x) => x.source).join(" + "));
-    rescore(id);
+    await log("prospect", id, "Étape 1 — trouvé", c.sources.map((x) => x.source).join(" + "));
+    await rescore(id);
     newIds.push(id);
     created++;
   }
@@ -208,36 +208,29 @@ export async function searchProspects(opts: { trade: string; limit?: number }) {
 }
 
 /** Recalcule statut web + score (sans réseau). */
-export function rescore(id: number) {
-  const p = get<Record<string, string | null>>("SELECT * FROM prospects WHERE id=?", id);
+export async function rescore(id: number) {
+  const p = await get<Record<string, string | null>>("SELECT * FROM prospects WHERE id=?", id);
   if (!p) return;
   const audit = parseJson<WebAudit | null>(p.web_audit, null);
   const web_status = p.web_status === "none" ? "none" : webStatusFromAudit(p.website, audit);
   const { score, detail } = scoreProspect({ ...p, web_status, web_audit: audit, sources: parseJson(p.sources, []) });
-  run("UPDATE prospects SET web_status=?, score=?, score_detail=?, updated_at=datetime('now') WHERE id=?", web_status, score, JSON.stringify(detail), id);
+  await run("UPDATE prospects SET web_status=?, score=?, score_detail=?, updated_at=datetime('now') WHERE id=?", web_status, score, JSON.stringify(detail), id);
 }
 
 /** Étape 2-3 : audit du site existant puis qualification. */
 export async function auditProspect(id: number) {
-  const p = get<{ website: string | null; stage: string }>("SELECT website, stage FROM prospects WHERE id=?", id);
+  const p = await get<{ website: string | null; stage: string }>("SELECT website, stage FROM prospects WHERE id=?", id);
   if (!p) throw new Error("Prospect introuvable");
   if (p.website) {
     const a = await auditWebsite(p.website);
-    run("UPDATE prospects SET web_audit=? WHERE id=?", JSON.stringify(a), id);
-    log("prospect", id, "Étape 2 — site analysé", a.error ?? `score ${a.score}/100`);
+    await run("UPDATE prospects SET web_audit=? WHERE id=?", JSON.stringify(a), id);
+    await log("prospect", id, "Étape 2 — site analysé", a.error ?? `score ${a.score}/100`);
   }
-  rescore(id);
-  const q = get<{ score: number }>("SELECT score FROM prospects WHERE id=?", id)!;
+  await rescore(id);
+  const q = (await get<{ score: number }>("SELECT score FROM prospects WHERE id=?", id))!;
   if (["new", "to_verify"].includes(p.stage) && q.score >= 55) {
-    run("UPDATE prospects SET stage='qualified' WHERE id=? AND siren IS NOT NULL", id);
-    log("prospect", id, "Étape 3 — qualifié", `score ${q.score}`);
+    await run("UPDATE prospects SET stage='qualified' WHERE id=? AND siren IS NOT NULL", id);
+    await log("prospect", id, "Étape 3 — qualifié", `score ${q.score}`);
   }
   return q.score;
 }
-
-export function listTradesForSearch() {
-  const s = getSettings();
-  return s.trades.map((k) => tradeByKey(k)).filter(Boolean) as Trade[];
-}
-
-export const countProspects = () => all<{ n: number }>("SELECT COUNT(*) n FROM prospects")[0].n;
