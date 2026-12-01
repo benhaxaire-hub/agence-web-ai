@@ -1,5 +1,5 @@
 import "server-only";
-import { createClient, type Client, type InValue } from "@libsql/client";
+import type { Client, InValue } from "@libsql/client";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -168,6 +168,8 @@ type G = typeof globalThis & { __agenceDb?: Promise<Client> };
 
 async function init(): Promise<Client> {
   const url = dbUrl();
+  // Base distante : client « web » (HTTP pur, aucun binaire natif — compatible serverless).
+  const { createClient } = url.startsWith("file:") ? await import("@libsql/client") : await import("@libsql/client/web");
   const c = createClient({ url, authToken: process.env.DATABASE_AUTH_TOKEN, intMode: "number" });
   if (url.startsWith("file:")) await c.executeMultiple("PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;");
   await c.executeMultiple(SCHEMA);

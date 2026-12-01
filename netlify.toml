@@ -1,0 +1,6 @@
+# Netlify (offre gratuite) — Next.js détecté automatiquement. Base : Turso (DATABASE_URL + DATABASE_AUTH_TOKEN).
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "22"

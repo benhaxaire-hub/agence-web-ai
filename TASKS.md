@@ -1,7 +1,8 @@
 # Tâches restantes (par priorité)
 
 ## Nécessite l'utilisateur
-- [ ] Déployer gratuitement : `DEPLOY_FREE.md` (Turso + Render + secrets GitHub Actions).
+- [ ] Importer le dépôt sur Netlify : `DEPLOY_NETLIFY.md` (jeton Turso + 3 variables).
+- [ ] Vérifier sur Netlify : /api/health, recherche réelle SIRENE + OSM, fonction planifiée `agents`.
 - [ ] Passer le dépôt GitHub en privé.
 - [ ] Renseigner Paramètres > Votre entreprise (statut, SIRET, mentions validées par un comptable).
 - [ ] Optionnel : clé `ANTHROPIC_API_KEY` + activer l'IA (budget par défaut 5 $/mois).

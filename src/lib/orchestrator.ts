@@ -1,6 +1,7 @@
 import "server-only";
 import { all, get, log, parseJson, run } from "./db";
 import { getSettings } from "./settings";
+import { timeBudgetMs } from "./env";
 import { auditProspect, searchProspects } from "./agents/prospector";
 import { generateSite } from "./agents/developer";
 import { runQa } from "./agents/qa";
@@ -59,11 +60,14 @@ async function handle(type: TaskType, p: Record<string, number | string>): Promi
 export async function runQueue(max?: number) {
   const s = await getSettings();
   const limit = max ?? s.automation.maxTasksPerRun;
+  const started = Date.now();
+  const budget = timeBudgetMs(); // 0 = illimité
   const done: { id: number; type: string; ok: boolean; info: string }[] = [];
   // Récupère les tâches restées « running » après un crash.
   await run("UPDATE tasks SET status='queued' WHERE status='running' AND started_at < datetime('now','-15 minutes')");
 
   for (let i = 0; i < limit; i++) {
+    if (budget && i > 0 && Date.now() - started > budget * 0.5) break; // la suite à la prochaine exécution
     const paused = Object.entries(s.agents).filter(([, a]) => a.paused).map(([k]) => k);
     const overQuota = (await all<{ agent: string; n: number }>(
       "SELECT agent, COUNT(*) n FROM tasks WHERE started_at >= date('now') GROUP BY agent",

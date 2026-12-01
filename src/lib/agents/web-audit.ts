@@ -1,5 +1,6 @@
 import "server-only";
 import { USER_AGENT } from "../http";
+import { netTimeout } from "../env";
 
 /** Audit déterministe d'une page d'accueil (1 requête GET, respect de robots.txt). */
 export interface WebAudit {
@@ -13,7 +14,7 @@ export interface WebAudit {
 
 async function robotsAllows(u: URL): Promise<boolean> {
   try {
-    const r = await fetch(`${u.origin}/robots.txt`, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(5000) });
+    const r = await fetch(`${u.origin}/robots.txt`, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(netTimeout(3000)) });
     if (!r.ok) return true;
     const txt = await r.text();
     let applies = false;
@@ -43,7 +44,7 @@ export async function auditWebsite(raw: string): Promise<WebAudit> {
   const t0 = Date.now();
   let res: Response;
   try {
-    res = await fetch(url, { headers: { "User-Agent": USER_AGENT }, redirect: "follow", signal: AbortSignal.timeout(10000) });
+    res = await fetch(url, { headers: { "User-Agent": USER_AGENT }, redirect: "follow", signal: AbortSignal.timeout(netTimeout(10000)) });
   } catch (e) {
     return { url: url.href, score: 0, checks: [], error: `Site injoignable (${(e as Error).message})`, at };
   }

@@ -1,4 +1,5 @@
 import "server-only";
+import { appUrl } from "../env";
 import { all, get, log, parseJson, run } from "../db";
 import { tradeByKey, type Offer } from "../domain";
 import { getSettings } from "../settings";
@@ -10,9 +11,7 @@ import type { WebAudit } from "./web-audit";
  * qu'à personnaliser le ton si elle est activée et dans le budget. Jamais d'envoi automatique.
  */
 
-function appUrl() {
-  return (process.env.APP_URL || "http://localhost:3000").replace(/\/$/, "");
-}
+
 
 function findings(p: Record<string, unknown>): string[] {
   const a = parseJson<WebAudit | null>(p.web_audit, null);

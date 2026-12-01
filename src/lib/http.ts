@@ -1,5 +1,6 @@
 import "server-only";
 import { get, run } from "./db";
+import { netTimeout } from "./env";
 
 export const USER_AGENT = "AgenceWebAI/1.0 (prospection B2B locale; audit ponctuel de page d'accueil)";
 
@@ -24,7 +25,7 @@ export async function cachedFetch(
   const res = await fetch(url, {
     ...opts.init,
     headers: { "User-Agent": USER_AGENT, ...(opts.init?.headers ?? {}) },
-    signal: AbortSignal.timeout(opts.timeoutMs ?? 20000),
+    signal: AbortSignal.timeout(netTimeout(opts.timeoutMs ?? 20000)),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status} sur ${new URL(url).host}`);
   const body = await res.text();

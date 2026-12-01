@@ -1,4 +1,5 @@
 import "server-only";
+import { appUrl } from "../env";
 import crypto from "node:crypto";
 import { batch, get, parseJson, run } from "../db";
 import { tradeByKey } from "../domain";
@@ -220,9 +221,7 @@ m.textContent=r.ok?'Merci, votre demande a bien été envoyée.':'Envoi impossib
 </html>`;
 }
 
-function baseUrl() {
-  return (process.env.APP_URL || "http://localhost:3000").replace(/\/$/, "");
-}
+
 
 /** Crée (ou régénère) la démo d'un prospect. Renvoie l'id du site. */
 export async function generateSite(prospectId: number, override?: { design?: Partial<Design>; content?: Partial<SiteContent> }) {
@@ -238,7 +237,7 @@ export async function generateSite(prospectId: number, override?: { design?: Par
   const content: SiteContent = { ...fresh.content, ...parseJson<Partial<SiteContent>>(existing?.content, {}), ...override?.content };
   const design: Design = { ...designFor(p.trade as string), ...parseJson<Partial<Design>>(existing?.design, {}), ...override?.design };
   const token = existing?.token ?? crypto.randomBytes(12).toString("base64url");
-  const html = renderSite(content, design, { demo: true, agencyName: s.agencyName, formEndpoint: `${baseUrl()}/api/contact/${token}` });
+  const html = renderSite(content, design, { demo: true, agencyName: s.agencyName, formEndpoint: `${appUrl()}/api/contact/${token}` });
   const missing = fresh.missing.filter((m) => {
     if (m.startsWith("Photos") && content.photos.length) return false;
     if (m.startsWith("Téléphone") && content.phone) return false;
@@ -281,6 +280,6 @@ export async function exportHtml(siteId: number) {
   return renderSite(parseJson(site.content, {} as SiteContent), parseJson(site.design, {} as Design), {
     demo: false,
     agencyName: (await getSettings()).agencyName,
-    formEndpoint: `${baseUrl()}/api/contact/${site.token}`,
+    formEndpoint: `${appUrl()}/api/contact/${site.token}`,
   });
 }

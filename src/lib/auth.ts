@@ -2,6 +2,7 @@ import "server-only";
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { secretFor } from "./env";
 
 /**
  * Authentification mono-utilisateur (le gérant de l'agence).
@@ -13,8 +14,8 @@ const COOKIE = "awa_session";
 const MAX_AGE = 60 * 60 * 24 * 30;
 
 function secret() {
-  const s = process.env.SESSION_SECRET;
-  if (!s || s.length < 32) throw new Error("SESSION_SECRET manquant ou trop court (32 caractères minimum).");
+  const s = secretFor("SESSION_SECRET");
+  if (!s || s.length < 32) throw new Error("SESSION_SECRET (ou DATABASE_AUTH_TOKEN) manquant ou trop court.");
   return s;
 }
 

@@ -45,7 +45,9 @@ npm run qa:browser -- <siteId> <jeton>            # tests mobile/desktop d'une d
 ```
 
 ## Déploiement (serveur Node avec disque persistant)
-**Gratuit (recommandé pour démarrer)** : Render + Turso, suivre `DEPLOY_FREE.md`.
+**Gratuit (recommandé)** : Netlify + Turso, suivre `DEPLOY_NETLIFY.md` (3 variables à saisir).
+
+Autre option gratuite : Render + Turso (`DEPLOY_FREE.md`, mise en veille après 15 min).
 
 **Railway (~5 $/mois, sans mise en veille)** : suivre `DEPLOY_RAILWAY.md` (config incluse : `railway.json`, `.nvmrc`, sonde `/api/health`).
 

@@ -18,7 +18,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Pas de sous-agent pour une tâche simple ; jamais deux agents sur les mêmes fichiers.
 
 ## Architecture (1 ligne par brique)
-- `src/lib/db.ts` SQLite via libSQL, **async** (fichier local ou Turso) · `settings.ts` réglages · `auth.ts` session · `ai.ts` seul accès IA (budget+cache+usage réel).
+- `src/lib/db.ts` SQLite via libSQL, **async** (fichier local ou Turso) · `env.ts` URL publique, secrets dérivés, budget temps serverless · `settings.ts` réglages · `auth.ts` session · `ai.ts` seul accès IA (budget+cache+usage réel).
 - `src/lib/orchestrator.ts` file de tâches (dédoublonnage, quotas, 3 tentatives max, enchaînements fixes).
 - `src/lib/agents/` : `prospector` (SIRENE+OSM, scoring) · `web-audit` · `designer` (table métier→design) · `developer` (moteur HTML) · `qa` (contrôles statiques) · `sales` (e-mails, devis, relances).
 - `src/app/(app)/` pages mobiles · `src/app/actions.ts` server actions (toutes appellent `requireAuth()`).
