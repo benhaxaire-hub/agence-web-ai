@@ -16,3 +16,4 @@
 | D12 | **Tests : Playwright** (E2E + QA navigateur des démos) | Déjà présent dans l'environnement, couvre mobile/desktop | Cypress |
 | D13 | `cacheComponents` désactivé | App d'admin 100 % dynamique (SQLite synchrone + session) | — |
 | D14 | Hébergement cible : **serveur Node avec disque persistant** | SQLite nécessite un disque ; Vercel (serverless) ne convient qu'après migration Postgres | Vercel dès maintenant |
+| D15 | **Railway** : service web unique + volume `/data` + service cron `worker:once` | Disque persistant, déploiement depuis GitHub, cron natif ; 1 instance (SQLite) | Vercel (serverless, pas de disque), VPS (administration système) |

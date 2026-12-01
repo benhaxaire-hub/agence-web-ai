@@ -1,8 +1,10 @@
 // Exécute la file de tâches à intervalle régulier en appelant /api/cron.
 // Usage : APP_URL=http://localhost:3000 CRON_SECRET=... node scripts/worker.mjs [minutes]
+//         node scripts/worker.mjs --once   (une seule exécution : service cron Railway)
 const url = (process.env.APP_URL || "http://localhost:3000").replace(/\/$/, "");
 const secret = process.env.CRON_SECRET;
-const every = Number(process.argv[2] || 10) * 60_000;
+const once = process.argv.includes("--once");
+const every = Number(process.argv.find((a) => /^\d+$/.test(a)) || 10) * 60_000;
 if (!secret) { console.error("CRON_SECRET manquant"); process.exit(1); }
 async function tick() {
   try {
@@ -12,4 +14,4 @@ async function tick() {
   } catch (e) { console.error(new Date().toISOString(), e.message); }
 }
 await tick();
-setInterval(tick, every);
+if (!once) setInterval(tick, every);

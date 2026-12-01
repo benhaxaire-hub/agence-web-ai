@@ -45,6 +45,9 @@ npm run qa:browser -- <siteId> <jeton>            # tests mobile/desktop d'une d
 ```
 
 ## Déploiement (serveur Node avec disque persistant)
+**Railway (recommandé)** : suivre `DEPLOY_RAILWAY.md` (config incluse : `railway.json`, `.nvmrc`, sonde `/api/health`).
+
+Autre serveur :
 SQLite exige un disque : VPS (OVH, Hetzner, Scaleway ~4-6 €/mois), Railway ou Fly.io avec volume.
 ```bash
 git clone … && cd agence-web-ai && npm ci && npm run build

@@ -11,7 +11,8 @@
     "qa:browser": "node scripts/qa-browser.mjs",
     "secrets": "node scripts/hash-password.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/"
+    "test": "node --test tests/",
+    "worker:once": "node scripts/worker.mjs --once"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.15.0",
@@ -31,6 +32,6 @@
     "typescript": "^5"
   },
   "engines": {
-    "node": ">=22.13"
+    "node": ">=22.13 <23"
   }
 }

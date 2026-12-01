@@ -10,13 +10,16 @@
 | 5 Moteur de sites | ✅ 3 templates × 10 métiers, versions, export HTML |
 | 6 Agents | ✅ orchestrateur + 5 agents (déterministes, IA optionnelle pour e-mails) |
 | 7 Commercial & clients | ✅ e-mails (autorisation + mailto), devis imprimables PDF, paiements, maintenance |
-| 8 Tests & déploiement | ✅ build, typecheck, lint, E2E Playwright (8 étapes), QA navigateur · ⏳ déploiement (accès requis) |
+| 8 Tests & déploiement | ✅ build, typecheck, lint, E2E Playwright (8 étapes), QA navigateur · ✅ config Railway prête et simulée en local · ⏳ mise en ligne (compte Railway de l'utilisateur) |
 
 ## Vérifié le 2026-12-01
 - `npm run build` OK, `tsc` OK, `eslint` 0 avertissement.
 - `tests/e2e.mjs` : connexion → prospect → démo → QA → validation → e-mail → devis → client/paiement : OK.
 - `scripts/qa-browser.mjs` : 8/8 contrôles (mobile 375 px + desktop).
 - Recherche réelle SIRENE : 23 prospects créés, dédoublonnage OK.
+
+- Simulation Railway : PORT imposé + base neuve sur volume + `/api/health` OK + worker `--once` OK + `/api/cron` sans secret → 401.
+- Code sur GitHub : `benhaxaire-hub/agence-web-ai` (branche `main`, dépôt public → à passer en privé).
 
 ## Non vérifié / limites connues
 - Overpass (OSM) et appels IA réels : non testés ici (réseau bloqué / pas de clé).
