@@ -1,0 +1,18 @@
+# Décisions techniques
+
+| # | Décision | Pourquoi | Alternatives écartées |
+|---|---|---|---|
+| D1 | **Next.js 16 (App Router) + TypeScript + Tailwind 4**, un seul projet | UI mobile + API + server actions dans une seule app ; maintenu, typé | SPA + API séparée (2 projets), Remix |
+| D2 | **SQLite intégré (`node:sqlite`)** | 0 dépendance, 0 service, 0 € ; sauvegarde = copie d'un fichier ; suffisant pour 1 utilisateur et des dizaines de milliers de prospects | Supabase/Postgres (compte + réseau + coût dès que ça grossit) — prévu en migration si multi-utilisateur |
+| D3 | **Auth mono-utilisateur maison** (scrypt + cookie HMAC, 30 lignes) | Un seul compte ; pas de fournisseur externe | Auth.js / Supabase Auth (surdimensionnés) |
+| D4 | **Agents = modules TypeScript déterministes + file SQLite** | Prospection, design, génération, QA sont des règles : l'IA n'apporterait que du coût et de l'aléa | Framework multi-agents LLM (LangGraph, CrewAI…) : tokens × N, non reproductible |
+| D5 | **IA limitée à la personnalisation des e-mails**, modèle économique (`claude-haiku-5-5`), effort bas, cache par empreinte, budget mensuel bloquant | Seul endroit où le style naturel a de la valeur | IA pour générer les sites (risque d'inventer des faits) |
+| D6 | **Sites = HTML statique autonome** (CSS/JS inline, polices système, pas de CDN) | < 30 Ko, chargement instantané, RGPD (pas de Google Fonts), déployable partout | Un projet Next.js par client (lourd à maintenir) |
+| D7 | **Sources de prospection : API Recherche d'entreprises (SIRENE) + OpenStreetMap** | Gratuites, sans clé, licences ouvertes, légales | Scraping Google Maps/Pages Jaunes (CGU, risque juridique), Google Places API (payant) |
+| D8 | **« Pas de site trouvé » ≠ « pas de site »** : statut `unknown`, vérification humaine | Ne pas affirmer un fait non vérifié | — |
+| D9 | **Envoi d'e-mail via `mailto:` après autorisation** | Aucun envoi automatique possible ; envoi depuis la vraie boîte de l'utilisateur (délivrabilité) | SMTP intégré (prévu en option, toujours soumis à autorisation) |
+| D10 | **Devis PDF via impression navigateur** | 0 dépendance, fonctionne sur téléphone | pdf-lib / Puppeteer côté serveur |
+| D11 | **PWA sans service worker** | Installable sur l'écran d'accueil ; l'app a besoin du serveur, le hors-ligne n'apporterait rien | Workbox |
+| D12 | **Tests : Playwright** (E2E + QA navigateur des démos) | Déjà présent dans l'environnement, couvre mobile/desktop | Cypress |
+| D13 | `cacheComponents` désactivé | App d'admin 100 % dynamique (SQLite synchrone + session) | — |
+| D14 | Hébergement cible : **serveur Node avec disque persistant** | SQLite nécessite un disque ; Vercel (serverless) ne convient qu'après migration Postgres | Vercel dès maintenant |

@@ -7,3 +7,29 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+# Règles communes (tous agents, humains et IA)
+
+**Reprendre le travail** : lire `PROJECT_STATE.md` puis `TASKS.md`. Ne pas relire tout le dépôt.
+
+## Économie de contexte
+- Lire uniquement les fichiers utiles (`src/lib/agents/<agent>.ts` pour un agent). Jamais `node_modules`, `.next`, `data/`.
+- Après chaque étape : mettre à jour `PROJECT_STATE.md` / `TASKS.md` (quelques lignes), décision technique → `DECISIONS.md`.
+- Pas de sous-agent pour une tâche simple ; jamais deux agents sur les mêmes fichiers.
+
+## Architecture (1 ligne par brique)
+- `src/lib/db.ts` SQLite (node:sqlite) · `settings.ts` réglages · `auth.ts` session · `ai.ts` seul accès IA (budget+cache+usage réel).
+- `src/lib/orchestrator.ts` file de tâches (dédoublonnage, quotas, 3 tentatives max, enchaînements fixes).
+- `src/lib/agents/` : `prospector` (SIRENE+OSM, scoring) · `web-audit` · `designer` (table métier→design) · `developer` (moteur HTML) · `qa` (contrôles statiques) · `sales` (e-mails, devis, relances).
+- `src/app/(app)/` pages mobiles · `src/app/actions.ts` server actions (toutes appellent `requireAuth()`).
+- Public : `/demo/[token]` (démo privée noindex), `/api/contact/[token]` (formulaires), `/api/cron` (Bearer CRON_SECRET).
+
+## Règles métier non négociables
+- Ne jamais inventer : avis, certifications, réalisations, tarifs du client, coordonnées, ancienneté, mentions légales/fiscales. Champ inconnu → liste `missing`.
+- Chaque donnée de prospect garde sa source (`sources`). Respecter `opt_out`. Données professionnelles publiques uniquement.
+- Autorisation humaine obligatoire : envoi d'e-mail, devis définitif, publication, suppression, dépense, abonnement.
+- IA seulement si elle apporte une valeur ; sinon code déterministe. Ne jamais estimer/inventer des tokens.
+- Toute server action commence par `await requireAuth()`. Secrets uniquement en variables d'environnement.
+
+## Commandes
+`npm run dev` · `npm run build` · `npm run typecheck` · `npx eslint src` · `node tests/e2e.mjs` (instance lancée) · `npm run qa:browser -- <siteId> <token>`

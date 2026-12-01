@@ -1,0 +1,92 @@
+import "server-only";
+import { all, get, log, parseJson, run } from "./db";
+import { getSettings } from "./settings";
+import { auditProspect, searchProspects } from "./agents/prospector";
+import { generateSite } from "./agents/developer";
+import { runQa } from "./agents/qa";
+import { draftEmail } from "./agents/sales";
+
+/**
+ * ORCHESTRATEUR — file de tâches persistante (SQLite).
+ * - un seul agent par tâche, uniquement celui qui est nécessaire ;
+ * - dédoublonnage : une tâche identique déjà en file/en cours n'est pas recréée ;
+ * - limites : tâches par exécution, quota journalier par agent, agents suspendus ;
+ * - échecs : 3 tentatives max puis statut « failed » (pas de boucle infinie) ;
+ * - enchaînements fixes et bornés (jamais de tâche qui se relance elle-même).
+ */
+
+export type TaskType = "prospect.search" | "prospect.audit" | "site.generate" | "site.qa" | "sales.email";
+const AGENT_OF: Record<TaskType, string> = {
+  "prospect.search": "prospector",
+  "prospect.audit": "prospector",
+  "site.generate": "developer",
+  "site.qa": "qa",
+  "sales.email": "sales",
+};
+
+export function enqueue(type: TaskType, payload: Record<string, unknown>, dedupe?: string) {
+  const key = dedupe ?? `${type}:${JSON.stringify(payload)}`;
+  const dup = get("SELECT id FROM tasks WHERE dedupe_key=? AND status IN ('queued','running')", key);
+  if (dup) return null;
+  const r = run("INSERT INTO tasks (agent, type, payload, dedupe_key) VALUES (?,?,?,?)", AGENT_OF[type], type, JSON.stringify(payload), key);
+  return Number(r.lastInsertRowid);
+}
+
+async function handle(type: TaskType, p: Record<string, number | string>): Promise<unknown> {
+  const s = getSettings();
+  switch (type) {
+    case "prospect.search": {
+      const r = await searchProspects({ trade: String(p.trade), limit: p.limit ? Number(p.limit) : undefined });
+      for (const id of r.newIds) enqueue("prospect.audit", { prospectId: id });
+      return { ...r, newIds: r.newIds.length };
+    }
+    case "prospect.audit":
+      return { score: await auditProspect(Number(p.prospectId)) };
+    case "site.generate": {
+      const siteId = generateSite(Number(p.prospectId));
+      if (s.automation.autoQaAfterGenerate) enqueue("site.qa", { siteId });
+      return { siteId };
+    }
+    case "site.qa": {
+      const r = runQa(Number(p.siteId));
+      return { passed: r.passed, score: r.score };
+    }
+    case "sales.email":
+      return { emailId: await draftEmail(Number(p.prospectId), (p.kind as "initial" | "followup") ?? "initial") };
+  }
+}
+
+export async function runQueue(max?: number) {
+  const s = getSettings();
+  const limit = max ?? s.automation.maxTasksPerRun;
+  const done: { id: number; type: string; ok: boolean; info: string }[] = [];
+  // Récupère les tâches restées « running » après un crash.
+  run("UPDATE tasks SET status='queued' WHERE status='running' AND started_at < datetime('now','-15 minutes')");
+
+  for (let i = 0; i < limit; i++) {
+    const paused = Object.entries(s.agents).filter(([, a]) => a.paused).map(([k]) => k);
+    const overQuota = all<{ agent: string; n: number }>(
+      "SELECT agent, COUNT(*) n FROM tasks WHERE started_at >= date('now') GROUP BY agent",
+    ).filter((r) => r.n >= (s.agents[r.agent]?.dailyLimit ?? 200)).map((r) => r.agent);
+    const blocked = [...paused, ...overQuota];
+    const t = get<{ id: number; type: TaskType; payload: string; attempts: number; max_attempts: number }>(
+      `SELECT id, type, payload, attempts, max_attempts FROM tasks WHERE status='queued'
+       ${blocked.length ? `AND agent NOT IN (${blocked.map(() => "?").join(",")})` : ""} ORDER BY id LIMIT 1`,
+      ...blocked,
+    );
+    if (!t) break;
+    run("UPDATE tasks SET status='running', attempts=attempts+1, started_at=datetime('now') WHERE id=?", t.id);
+    try {
+      const result = await handle(t.type, parseJson(t.payload, {}));
+      run("UPDATE tasks SET status='done', result=?, error=NULL, finished_at=datetime('now') WHERE id=?", JSON.stringify(result ?? null), t.id);
+      done.push({ id: t.id, type: t.type, ok: true, info: JSON.stringify(result) });
+    } catch (e) {
+      const msg = (e as Error).message;
+      const final = t.attempts + 1 >= t.max_attempts;
+      run("UPDATE tasks SET status=?, error=?, finished_at=datetime('now') WHERE id=?", final ? "failed" : "queued", msg, t.id);
+      if (final) log("task", t.id, "Échec définitif", msg);
+      done.push({ id: t.id, type: t.type, ok: false, info: msg });
+    }
+  }
+  return done;
+}
