@@ -1,0 +1,5 @@
+{
+  "_doc": "Référence unique des réglages vocaux : ../VOICE_CONFIG.json (à la racine du projet). Ce fichier ne contient volontairement aucun réglage pour éviter deux sources divergentes.",
+  "see": "VOICE_CONFIG.json",
+  "official_voice_id": "xIS5V9lKfJu3LtLnlTVI"
+}

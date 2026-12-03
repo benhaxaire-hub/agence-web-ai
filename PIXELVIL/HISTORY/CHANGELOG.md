@@ -1,0 +1,34 @@
+# PIXELVIL — JOURNAL DES MODIFICATIONS
+
+Ne jamais supprimer d'entrée. Format : date · épisode · modification · raison · fichiers · retours en arrière.
+
+## 2026-12-03 · EP000 (genèse) / EP001
+
+### Création du projet
+- **Modification** : architecture complète `PIXELVIL/`, bibliothèque `SCRIPTS/pvlib/`, configuration, documentation.
+- **Raison** : lancement de la série.
+- **Fichiers** : tout le dossier `PIXELVIL/`.
+
+### Genèse du monde (`create_world.py`, exécuté une seule fois)
+- **Modification** : île flottante voxel 52×52 (rivière, étang-source, colline, cascade), 280 éléments de nature
+  (`nat_0001`–`nat_0280`), maison abandonnée `bld_0001` en (8.5, 9.5), chemin `path_0001`, terrains réservés
+  `site_A` (2, 12), `site_B` (14, 6.5), `site_C` (11.08, −2.71, rot −153.4°), 5 Mofus fondateurs
+  `mofu_0001`–`mofu_0005` (Champi, Feuillette, Galet, Braise, Plouf).
+- **Raison** : décor de départ décrit dans le cahier des charges (forêt, rivière, terrain presque vide, maison abandonnée).
+- **Fichiers** : `WORLD/village.blend`, `village_state.json`, `terrain_grid.json`, `camera_reference.json`,
+  `world_manifest.json`, `HISTORY/states/state_after_EP000_genesis.json`.
+- **Retours en arrière** : avant validation de la genèse, le monde a été régénéré une fois (correction de
+  l'inclinaison du toit, lumière, cascade) — aucune version publiée n'existait.
+
+### Incident de test (corrigé)
+- **Modification** : l'arbre `nat_0005` a été déplacé de +1 m en Y dans `WORLD/village.blend` par une commande
+  de test lancée par erreur dans le dossier officiel (copie de test échouée faute de `rsync`).
+- **Détection** : `validate_world.py` (« DÉPLACÉ : nat_0005 ») ; l'ajout de bâtiment qui suivait a été refusé.
+- **Retour en arrière** : position restaurée depuis `village_state.json` ([-5.5, -17.5, 0]) ; validation OK.
+  Les tests se font désormais uniquement dans une copie, avec chemins absolus.
+
+### EP001 — « J'ai créé un village... et vous allez décider de son avenir. »
+- **Modification** : aucune modification permanente du village pendant l'épisode (scène d'épisode séparée :
+  porte animée, hologrammes des 3 projets, cadres au sol, effets — tous temporaires).
+- **Fichiers** : `EPISODES/EP001/*`, `AUDIO/MUSIC/theme_EP001.flac`, `AUDIO/SFX/*`, `EXPORTS/EP001/*`.
+- **Vote ouvert** : 1 boulangerie (site_A) · 2 grande maison (site_B) · 3 moulin au bord de la rivière (site_C).

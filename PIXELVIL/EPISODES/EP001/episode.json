@@ -1,0 +1,58 @@
+{
+  "episode": "EP001",
+  "title": "J'ai créé un village... et vous allez décider de son avenir.",
+  "status": "en production",
+  "winning_comment": null,
+  "community_request": "Aucune (épisode de lancement). Présentation du village, des Mofus et du principe de vote.",
+  "fps": 24,
+  "duration_s": 76.0,
+  "max_duration_s": 89.0,
+  "min_duration_s": 61.0,
+  "authorized_changes": {
+    "add": ["bld_0001", "mofu_0001", "mofu_0002", "mofu_0003", "mofu_0004", "mofu_0005", "nature (genèse)", "sites A/B/C"],
+    "remove": [],
+    "move": [],
+    "change": []
+  },
+  "voice_lines": [
+    {"id": "L01", "cue": 0.30, "text": "J'ai décidé de créer un village... mais il y a un problème !"},
+    {"id": "L02", "cue": 4.80, "text": "Je ne vais pas décider de ce qui va s'y passer !"},
+    {"id": "L03", "cue": 8.40, "text": "Ce village va appartenir à vous tous !"},
+    {"id": "L04", "cue": 12.00, "text": "Ici, les habitants ne sont pas des humains. Ce sont des petites créatures appelées les Mofus !"},
+    {"id": "L05", "cue": 19.20, "text": "Et chaque personne qui s'abonne pourra avoir son propre Mofu dans le village !"},
+    {"id": "L06", "cue": 25.30, "text": "Pour l'instant, il n'y a presque rien. Juste une forêt, une rivière et quelques petites créatures qui attendent de trouver leur place !"},
+    {"id": "L07", "cue": 35.00, "text": "Mais ce village va grandir grâce à vous !"},
+    {"id": "L08", "cue": 40.50, "text": "Chaque semaine, je réaliserai l'idée qui aura obtenu le plus de likes dans les commentaires !"},
+    {"id": "L09", "cue": 47.80, "text": "Alors, pour commencer, qu'est-ce qu'on construit ?"},
+    {"id": "L10", "cue": 53.20, "text": "Une boulangerie pour nourrir les Mofus ?"},
+    {"id": "L11", "cue": 56.80, "text": "Une grande maison pour les accueillir ?"},
+    {"id": "L12", "cue": 60.30, "text": "Ou un moulin au bord de la rivière ?"},
+    {"id": "L13", "cue": 65.80, "text": "C'est vous qui décidez !"},
+    {"id": "L14", "cue": 69.00, "text": "Bienvenue à Pixelvil !"}
+  ],
+  "titles": [
+    {"t0": 0.10, "t1": 3.00, "text": "ET SI VOUS POUVIEZ\nCRÉER UN VILLAGE ?", "pos": "top", "style": "hook"},
+    {"t0": 65.70, "t1": 69.10, "text": "C'EST VOUS\nQUI DÉCIDEZ !", "pos": "top", "style": "big"},
+    {"t0": 69.10, "t1": 76.00, "text": "QU'EST-CE QU'ON\nCONSTRUIT ?", "pos": "top", "style": "big"},
+    {"t0": 70.20, "t1": 76.00, "text": "BIENVENUE À PIXELVIL !", "pos": "logo", "style": "logo"}
+  ],
+  "labels": [
+    {"track": "site_A", "t0": 53.70, "num": "1", "text": "BOULANGERIE", "color": "#ffcf6b"},
+    {"track": "site_B", "t0": 57.30, "num": "2", "text": "GRANDE MAISON", "color": "#8eeaff"},
+    {"track": "site_C", "t0": 60.80, "num": "3", "text": "MOULIN", "color": "#a8f08a"}
+  ],
+  "bubbles": [
+    {"track": "champi_head", "t0": 31.00, "t1": 32.90, "text": "?"},
+    {"track": "champi_head", "t0": 34.00, "t1": 36.00, "text": "!"},
+    {"track": "champi_head", "t0": 36.00, "t1": 38.20, "text": "VENEZ !"}
+  ],
+  "subtitles_hidden": [[65.5, 76.0]],
+  "vote": {
+    "question": "Qu'est-ce qu'on construit ?",
+    "options": [
+      {"num": 1, "label": "Une boulangerie", "type": "bakery", "site": "site_A"},
+      {"num": 2, "label": "Une grande maison", "type": "grand_house", "site": "site_B"},
+      {"num": 3, "label": "Un moulin au bord de la rivière", "type": "watermill", "site": "site_C"}
+    ]
+  }
+}

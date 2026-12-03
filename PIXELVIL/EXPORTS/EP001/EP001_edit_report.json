@@ -1,0 +1,11 @@
+{
+  "episode": "EP001",
+  "version": "APERCU_SANS_VOIX",
+  "output": "EXPORTS/EP001/PIXELVIL_EP001_APERCU_SANS_VOIX.mp4",
+  "duration_s": 8.0,
+  "frames": 192,
+  "fps": 24,
+  "voice": null,
+  "voice_drift_s": [],
+  "subtitle_chunks": 50
+}

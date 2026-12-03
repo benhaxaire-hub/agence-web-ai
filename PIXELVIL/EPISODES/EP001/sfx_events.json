@@ -1,0 +1,545 @@
+{
+  "episode": "EP001",
+  "events": [
+    {
+      "t": 0.0,
+      "sfx": "whoosh_big"
+    },
+    {
+      "t": 13.0,
+      "sfx": "pop",
+      "who": "Champi"
+    },
+    {
+      "t": 13.8,
+      "sfx": "pop",
+      "who": "Feuillette"
+    },
+    {
+      "t": 14.6,
+      "sfx": "pop_low",
+      "who": "Galet"
+    },
+    {
+      "t": 15.4,
+      "sfx": "pop_fire",
+      "who": "Braise"
+    },
+    {
+      "t": 16.0,
+      "sfx": "squeak",
+      "who": "Braise"
+    },
+    {
+      "t": 16.2,
+      "sfx": "splash",
+      "who": "Plouf"
+    },
+    {
+      "t": 16.42,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Feuillette"
+    },
+    {
+      "t": 16.76,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Feuillette"
+    },
+    {
+      "t": 17.12,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Plouf"
+    },
+    {
+      "t": 17.22,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Champi"
+    },
+    {
+      "t": 17.46,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Plouf"
+    },
+    {
+      "t": 17.54,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Galet"
+    },
+    {
+      "t": 17.56,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Champi"
+    },
+    {
+      "t": 17.8,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Plouf"
+    },
+    {
+      "t": 18.0,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Galet"
+    },
+    {
+      "t": 18.88,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Braise"
+    },
+    {
+      "t": 19.18,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Braise"
+    },
+    {
+      "t": 19.32,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Plouf"
+    },
+    {
+      "t": 19.62,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Feuillette"
+    },
+    {
+      "t": 19.66,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Plouf"
+    },
+    {
+      "t": 19.96,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Feuillette"
+    },
+    {
+      "t": 20.02,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Champi"
+    },
+    {
+      "t": 20.88,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Braise"
+    },
+    {
+      "t": 21.18,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Braise"
+    },
+    {
+      "t": 21.54,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Galet"
+    },
+    {
+      "t": 22.5,
+      "sfx": "squeak",
+      "who": "Braise"
+    },
+    {
+      "t": 23.5,
+      "sfx": "squeak",
+      "who": "Plouf"
+    },
+    {
+      "t": 26.02,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Champi"
+    },
+    {
+      "t": 26.36,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Champi"
+    },
+    {
+      "t": 26.7,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Champi"
+    },
+    {
+      "t": 27.04,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Champi"
+    },
+    {
+      "t": 28.62,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Champi"
+    },
+    {
+      "t": 28.96,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Champi"
+    },
+    {
+      "t": 29.2,
+      "sfx": "creak"
+    },
+    {
+      "t": 29.3,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Champi"
+    },
+    {
+      "t": 30.32,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Champi"
+    },
+    {
+      "t": 30.66,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Champi"
+    },
+    {
+      "t": 31.0,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Champi"
+    },
+    {
+      "t": 31.2,
+      "sfx": "clatter"
+    },
+    {
+      "t": 31.34,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Champi"
+    },
+    {
+      "t": 32.1,
+      "sfx": "clatter",
+      "gain": 0.8
+    },
+    {
+      "t": 33.0,
+      "sfx": "poof",
+      "who": "Champi"
+    },
+    {
+      "t": 33.73,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Champi"
+    },
+    {
+      "t": 34.03,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Champi"
+    },
+    {
+      "t": 34.1,
+      "sfx": "squeak",
+      "who": "Champi"
+    },
+    {
+      "t": 34.33,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Champi"
+    },
+    {
+      "t": 36.0,
+      "sfx": "chirp",
+      "who": "Champi"
+    },
+    {
+      "t": 36.75,
+      "sfx": "chirp",
+      "who": "Champi"
+    },
+    {
+      "t": 40.38,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Braise"
+    },
+    {
+      "t": 40.62,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Champi"
+    },
+    {
+      "t": 40.68,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Braise"
+    },
+    {
+      "t": 40.82,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Feuillette"
+    },
+    {
+      "t": 40.96,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Champi"
+    },
+    {
+      "t": 40.98,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Braise"
+    },
+    {
+      "t": 41.1,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Galet"
+    },
+    {
+      "t": 41.16,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Feuillette"
+    },
+    {
+      "t": 41.24,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Plouf"
+    },
+    {
+      "t": 41.28,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Braise"
+    },
+    {
+      "t": 41.5,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Feuillette"
+    },
+    {
+      "t": 41.52,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Galet"
+    },
+    {
+      "t": 41.58,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Braise"
+    },
+    {
+      "t": 41.6,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Plouf"
+    },
+    {
+      "t": 41.84,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Feuillette"
+    },
+    {
+      "t": 41.88,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Braise"
+    },
+    {
+      "t": 41.94,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Galet"
+    },
+    {
+      "t": 41.96,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Plouf"
+    },
+    {
+      "t": 42.18,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Braise"
+    },
+    {
+      "t": 42.32,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Plouf"
+    },
+    {
+      "t": 42.36,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Galet"
+    },
+    {
+      "t": 42.68,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Plouf"
+    },
+    {
+      "t": 42.78,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Galet"
+    },
+    {
+      "t": 43.04,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Plouf"
+    },
+    {
+      "t": 43.2,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Galet"
+    },
+    {
+      "t": 43.4,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Plouf"
+    },
+    {
+      "t": 43.62,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Galet"
+    },
+    {
+      "t": 43.76,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Plouf"
+    },
+    {
+      "t": 44.04,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Galet"
+    },
+    {
+      "t": 44.12,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Plouf"
+    },
+    {
+      "t": 44.46,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Galet"
+    },
+    {
+      "t": 44.48,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Plouf"
+    },
+    {
+      "t": 44.84,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Plouf"
+    },
+    {
+      "t": 45.2,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Plouf"
+    },
+    {
+      "t": 46.6,
+      "sfx": "whoosh"
+    },
+    {
+      "t": 48.6,
+      "sfx": "ding",
+      "gain": 0.8
+    },
+    {
+      "t": 49.4,
+      "sfx": "ding",
+      "gain": 0.8
+    },
+    {
+      "t": 50.2,
+      "sfx": "ding",
+      "gain": 0.8
+    },
+    {
+      "t": 53.0,
+      "sfx": "whoosh"
+    },
+    {
+      "t": 53.4,
+      "sfx": "build"
+    },
+    {
+      "t": 56.6,
+      "sfx": "whoosh"
+    },
+    {
+      "t": 57.0,
+      "sfx": "build"
+    },
+    {
+      "t": 60.1,
+      "sfx": "whoosh"
+    },
+    {
+      "t": 60.5,
+      "sfx": "build"
+    },
+    {
+      "t": 63.2,
+      "sfx": "whoosh"
+    },
+    {
+      "t": 63.8,
+      "sfx": "squeak",
+      "who": "Champi"
+    },
+    {
+      "t": 65.0,
+      "sfx": "whoosh_big"
+    },
+    {
+      "t": 69.0,
+      "sfx": "squeak",
+      "who": "Champi"
+    }
+  ]
+}

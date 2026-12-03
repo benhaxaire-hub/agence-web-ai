@@ -1,0 +1,8 @@
+# Images intermédiaires de rendu (régénérables) — ne pas versionner
+RENDERS/*/frames/
+RENDERS/*/tests/
+__pycache__/
+*.pyc
+*.blend1
+.venv/
+RENDERS/*/render_log.txt

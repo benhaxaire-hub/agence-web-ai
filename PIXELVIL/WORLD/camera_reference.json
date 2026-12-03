@@ -1,0 +1,13 @@
+{
+  "_doc": "Caméra isométrique PRINCIPALE de Pixelvil. NE JAMAIS MODIFIER. Les caméras d'épisode partent de ce rig (pivot + caméra orthographique enfant).",
+  "name": "CAM_ISO_MAIN",
+  "type": "ORTHO",
+  "target": [4.0, 2.0, 0.0],
+  "tilt_deg": 57.0,
+  "yaw_deg": 45.0,
+  "distance": 90.0,
+  "ortho_scale": 52.0,
+  "resolution_internal": [360, 640],
+  "aspect": "9:16",
+  "notes": "Pivot.rotation = (tilt, 0, yaw) ; caméra enfant en (0,0,distance). Vue depuis (+x,-y) vers (-x,+y). Écran-droite = direction monde (+x,+y)."
+}
