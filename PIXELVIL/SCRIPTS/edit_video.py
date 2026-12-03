@@ -351,9 +351,9 @@ def logo_img(fonts, t_rel):
     """« BIENVENUE À PIXELVIL ! » — PIXELVIL en lettres colorées qui ondulent."""
     small = text_block(fonts, "BIENVENUE À", 62, stroke=9)
     f = fonts.get(150)
-    word = "PIXELVIL"
+    word = "PIXELVIL!"
     cols = [(255, 107, 139), (255, 209, 102), (124, 196, 78), (123, 223, 242), (178, 141, 255),
-            (255, 138, 61), (92, 194, 255), (255, 213, 74)]
+            (255, 138, 61), (92, 194, 255), (255, 213, 74), (255, 255, 255)]
     adv = [f.getbbox(ch, stroke_width=14)[2] - f.getbbox(ch, stroke_width=14)[0] + 4 for ch in word]
     tw = sum(adv)
     im = Image.new("RGBA", (tw + 60, 330), (0, 0, 0, 0))
@@ -468,7 +468,7 @@ def main():
                 if not vis:
                     continue
                 px = min(max(x * W, img.width / 2 + 40), W - img.width / 2 - 170)
-                py = min(max((1 - y) * H - img.height / 2, 330), 1500)
+                py = min(max((1 - y) * H - img.height / 2, 330), 1180)
                 paste_center(canvas, img, px, py + 3 * math.sin(t * 3 + px), pop_factor(t - lb["t0"]))
         for bb, img in bubbles:
             if bb["t0"] <= t <= bb["t1"]:
@@ -483,12 +483,12 @@ def main():
                 alpha = min(1, (tt["t1"] - t) / 0.2) if tt["t1"] < total - 0.1 else 1
                 if tt["style"] == "logo":
                     lg = logo_img(fonts, t - tt["t0"])
-                    paste_center(canvas, lg, W / 2, 1360, pop_factor(t - tt["t0"], 0.35), alpha)
+                    paste_center(canvas, lg, W / 2, 1255, pop_factor(t - tt["t0"], 0.35), alpha)
                 else:
                     cy = 420 if tt["style"] != "hook" else 470
                     paste_center(canvas, img, W / 2, cy, pop_factor(t - tt["t0"]), alpha)
         if t >= 71.5:
-            paste_center(canvas, cta, W / 2, 1610, pop_factor(t - 71.5))
+            paste_center(canvas, cta, W / 2, 1495, pop_factor(t - 71.5))
         for c in chunks_vis:
             if c["t0"] <= t <= c["t1"]:
                 draw_subtitle(canvas, fonts, c, t)
