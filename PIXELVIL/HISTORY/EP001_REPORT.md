@@ -64,7 +64,11 @@ projets, pulsation lumineuse, 21 clés de caméra dont 4 coupes franches.
   154 → 207 Hz, plage d'intonation élargie. Prises retenues : L01 t1, L02 t2, L03 t2, L04 t2, L05 t2, L06 t1,
   L07 t2, L08 t1, L09 t2, L10 t1, L11 t2, L12 t1, L13 t1, L14 t1. Calage des mots amélioré (pauses
   expressives sans ponctuation, ex. « appelées… les Mofus ! »).
-- La vidéo FINALE actuelle utilise la v2 ; la v1 est dans l'historique Git (commit 04b9412).
+- **Version 3 (2026-12-04, utilisée)** : retour « la voix ne parle pas assez vite ». Essais `speech_rate` +20/+40
+  (`tests_debit/`), +40 retenu ; 28 nouvelles prises (`higgsfield_v3/`, ~9 crédits) ; sélection de la prise la
+  plus courte. Débit 12,2 → 17,3 lettres/s, parole totale 51,3 → 36,3 s. Prises retenues : L01 t1, L02 t2, L03 t1,
+  L04 t1, L05 t1, L06 t2, L07 t1, L08 t1, L09 t2, L10 t1, L11 t2, L12 t1, L13 t1, L14 t1.
+- La vidéo FINALE actuelle utilise la v3 ; v1 (commit 04b9412) et v2 (commit fd43014) restent dans l'historique Git.
 - Non validée à l'oreille par le propriétaire à la date du rapport.
 
 ## 10. Fichiers générés et contrôle qualité

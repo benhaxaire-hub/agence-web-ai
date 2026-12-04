@@ -7,3 +7,5 @@
 - `voice_selection.json` : prise retenue par réplique et horodatage des mots (pauses détectées + proportionnel).
 - 2026-12-04 (v2) : retour « trop grave, pas assez expressive » → `higgsfield_v2/` : 28 prises `seed_audio_1_5`,
   `voice_style` enthousiaste, `pitch_rate 2` (essais comparés dans `tests_expressivite/`). C'est la version utilisée.
+- 2026-12-04 (v3) : retour « ne parle pas assez vite » → `higgsfield_v3/` : + `speech_rate 40`, prise la plus courte
+  retenue (essais dans `tests_debit/`). C'est la version utilisée.

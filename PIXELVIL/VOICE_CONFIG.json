@@ -27,29 +27,31 @@
       "voice_id": "f6220329-670e-59b3-81c4-3583926c577e",
       "voice_style": "Présentateur de dessin animé français, très joyeux et enthousiaste, souriant, intonations très variées, pas criard",
       "pitch_rate": 2,
-      "format": "mp3"
+      "format": "mp3",
+      "speech_rate": 40
     },
     "parameters_exposed": "mode, voice_type, voice_id, voice_style (≤500 car.), format, sample_rate, speech_rate (−50..100), loudness_rate (−50..100), pitch_rate (−12..12), batch_size — d'après models_explore(get seed_audio_1_5)",
-    "why": "Le propriétaire a trouvé text2speech_v2 trop grave et pas assez expressif. Essais du 2026-12-04 (AUDIO/VOICES/EP001/tests_expressivite/essais.json) : réglage A retenu (F0 médiane ~195 Hz contre 135 Hz) ; B (pitch +4, ~207 Hz) disponible si encore trop grave.",
+    "why": "Le propriétaire a trouvé text2speech_v2 trop grave et pas assez expressif. Essais du 2026-12-04 (AUDIO/VOICES/EP001/tests_expressivite/essais.json) : réglage A retenu (F0 médiane ~195 Hz contre 135 Hz) ; B (pitch +4, ~207 Hz) disponible si encore trop grave. v3 (2026-12-04) : « ne parle pas assez vite » → speech_rate 40 après essais +20/+40 (AUDIO/VOICES/EP001/tests_debit/essais.json) : 12,2 → 15,9 lettres/s, hauteur conservée.",
     "note": "Même preset Nolan, moteur différent : le timbre peut légèrement différer de la version text2speech_v2."
   },
   "generation": {
     "how": "Génération via les outils Higgsfield : 1 requête par réplique et par prise, texte EXACT d'episode.json, model seed_audio_1_5 + paramètres de model.parameters_used. Limite : 6 tâches simultanées.",
     "cost_observed": "seed_audio_1_5 : ~0,32 crédit par prise (EP001 v2 : 28 prises ≈ 9 crédits)",
     "takes_per_line": 2,
-    "output": "AUDIO/VOICES/<EP>/higgsfield_v2/Lxx_takeN.mp3 + jobs.json",
+    "output": "AUDIO/VOICES/<EP>/higgsfield_v3/Lxx_takeN.mp3 + jobs.json",
     "download_hosts": [
       "d8j0ntlcm91z4.cloudfront.net (résultats)",
       "d1xarpci4ikg0w.cloudfront.net / cdn.higgsfield.ai (extraits)"
     ],
-    "import": "python SCRIPTS/generate_voice.py --episode EPxxx --import-higgsfield --hf-dir higgsfield_v2",
-    "selection_rule": "prise qui tient dans le créneau de la réplique ; à égalité, la plus longue. Toutes les prises sont conservées.",
+    "import": "python SCRIPTS/generate_voice.py --episode EPxxx --import-higgsfield --hf-dir higgsfield_v3",
+    "selection_rule": "prise qui tient dans le créneau de la réplique ; à égalité, la plus COURTE (selection_prefer) — débit demandé par le propriétaire. Toutes les prises sont conservées.",
     "word_timing": "pas d'horodatage fourni : mots calés sur les pauses détectées (silencedetect) puis proportionnellement au nombre de caractères",
-    "min_gap_between_lines_s": 0.15
+    "min_gap_between_lines_s": 0.15,
+    "selection_prefer": "shortest"
   },
   "direction": "Extrêmement joyeuse, enjouée, dynamique, chaleureuse et naturelle : présentateur publicitaire très enthousiaste + conteur de dessin animé. Variations d'intonation, pauses expressives, accents sur les mots importants. Jamais monotone, jamais criarde.",
   "validated_history": [],
-  "listening_status": "EP001 v2 (seed_audio_1_5) générée le 2026-12-04, NON ENCORE VALIDÉE À L'ÉCOUTE par le propriétaire.",
+  "listening_status": "EP001 v3 (seed_audio_1_5, speech_rate 40) générée le 2026-12-04, NON ENCORE VALIDÉE À L'ÉCOUTE par le propriétaire.",
   "previous_voices": [
     {
       "provider": "ElevenLabs",
@@ -135,6 +137,23 @@
       "note": "Ce modèle n'expose AUCUN réglage de stabilité / style / vitesse / langue : ne pas en inventer. L'interprétation passe par la ponctuation du texte.",
       "used_for": "EP001 v1 (2026-12-04)",
       "rejected_because": "retour du propriétaire : voix trop grave et pas assez expressive"
+    },
+    {
+      "tool": "Higgsfield generate_audio / generate_audio_batch",
+      "model_id": "seed_audio_1_5",
+      "parameters_used": {
+        "voice_type": "preset",
+        "voice_id": "f6220329-670e-59b3-81c4-3583926c577e",
+        "voice_style": "Présentateur de dessin animé français, très joyeux et enthousiaste, souriant, intonations très variées, pas criard",
+        "pitch_rate": 2,
+        "format": "mp3",
+        "speech_rate": 40
+      },
+      "parameters_exposed": "mode, voice_type, voice_id, voice_style (≤500 car.), format, sample_rate, speech_rate (−50..100), loudness_rate (−50..100), pitch_rate (−12..12), batch_size — d'après models_explore(get seed_audio_1_5)",
+      "why": "Le propriétaire a trouvé text2speech_v2 trop grave et pas assez expressif. Essais du 2026-12-04 (AUDIO/VOICES/EP001/tests_expressivite/essais.json) : réglage A retenu (F0 médiane ~195 Hz contre 135 Hz) ; B (pitch +4, ~207 Hz) disponible si encore trop grave.",
+      "note": "Même preset Nolan, moteur différent : le timbre peut légèrement différer de la version text2speech_v2.",
+      "used_for": "EP001 v2 (2026-12-04)",
+      "rejected_because": "retour du propriétaire : ne parle pas assez vite"
     }
   ]
 }

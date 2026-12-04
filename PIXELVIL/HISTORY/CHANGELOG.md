@@ -56,3 +56,10 @@ Ne jamais supprimer d'entrée. Format : date · épisode · modification · rais
 - **Fichiers** : `VOICE_CONFIG.json` (ancien réglage dans `previous_model_settings`), `generate_voice.py`
   (`--hf-dir`, meilleur calage des mots), `EXPORTS/EP001/PIXELVIL_EP001_FINAL.mp4/.srt` (remplacés ; v1 dans Git).
 - **Résultat** : contrôle qualité PUBLIABLE ; village inchangé, validation OK.
+
+### 2026-12-04 — Voix Nolan v3 : débit plus rapide
+- **Modification** : `speech_rate 40` ajouté au réglage vocal (même voix, même style, même hauteur) ; import qui
+  préfère la prise la plus courte. Narration EP001 régénérée (`AUDIO/VOICES/EP001/higgsfield_v3/`).
+- **Raison** : retour du propriétaire (« la voix ne parle pas assez vite ») ; essais +20/+40 mesurés.
+- **Fichiers** : `VOICE_CONFIG.json`, `SCRIPTS/generate_voice.py`, `EXPORTS/EP001/PIXELVIL_EP001_FINAL.mp4/.srt`.
+- **Résultat** : 17,3 lettres/s ; contrôle qualité PUBLIABLE ; village inchangé, validation OK.

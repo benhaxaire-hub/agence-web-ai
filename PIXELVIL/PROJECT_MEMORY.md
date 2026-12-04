@@ -159,10 +159,13 @@ cible (3.5, 1.5), échelle ~70–74.
   `pitch_rate 2`, `format mp3`. Motif : la v1 (`text2speech_v2`, sans réglage) était trop grave et peu expressive
   (F0 médiane 154 Hz → 207 Hz en v2). Essais comparés : `AUDIO/VOICES/EP001/tests_expressivite/essais.json`
   (B = pitch +4 si encore trop grave). Paramètres réels uniquement (`models_explore get seed_audio_1_5`).
+- **v3 (2026-12-04, réglage actuel)** : + `speech_rate 40` (retour « ne parle pas assez vite » ; essais +20/+40 dans
+  `AUDIO/VOICES/EP001/tests_debit/`) et sélection de la prise la plus COURTE (`selection_prefer: shortest`).
+  Débit 12,2 → 17,3 lettres/s. Dossier `higgsfield_v3/`.
 - **Méthode validée (EP001)** : génération avec les outils Higgsfield (`generate_audio_batch`, 1 requête par
   réplique et par prise, texte exact, ≤ 6 tâches simultanées) → téléchargement dans
   `AUDIO/VOICES/<EP>/higgsfield/` + `jobs.json` → `generate_voice.py --episode <EP> --import-higgsfield`
-  --hf-dir higgsfield_v2` (choix de prise ; mots : ponctuation accrochée aux pauses proches, puis répartition sur
+  --hf-dir higgsfield_v3` (choix de prise ; mots : ponctuation accrochée aux pauses proches, puis répartition sur
   le temps parlé). Coût : ~0,32 crédit/prise.
 - Réseau : hôtes `d8j0ntlcm91z4.cloudfront.net`, `d1xarpci4ikg0w.cloudfront.net`, `cdn.higgsfield.ai`
   autorisés dans l'environnement `agence-web-ai`.
@@ -225,7 +228,7 @@ plafonnée à 89 s.
 - **EP001** : TERMINÉ. `EXPORTS/EP001/PIXELVIL_EP001_FINAL.mp4` (+ `.srt`) — contrôle qualité **PUBLIABLE**
   (2026-12-04) : 1080×1920, 76,0 s, −14,0 LUFS, −1,2 dBTP, voix officielle Nolan (Higgsfield).
   L'ancien `…_APERCU_SANS_VOIX.mp4` est obsolète (ne pas publier).
-- **Voix** : Nolan (Higgsfield), réglage v2 plus aigu et expressif (`seed_audio_1_5`, voir § 9). À valider à l'oreille.
+- **Voix** : Nolan (Higgsfield), réglage v3 : plus aigu, expressif et rapide (`seed_audio_1_5`, voir § 9). À valider à l'oreille.
   La première version FINALE (voix v1) reste dans l'historique Git (commit 04b9412).
 - **Vote** : 1 boulangerie / 2 grande maison / 3 moulin — ouvert dès la publication d'EP001.
 - **Abonnés** : aucun CSV fourni ; `add_character.py` testé dans une copie (déduplication OK).

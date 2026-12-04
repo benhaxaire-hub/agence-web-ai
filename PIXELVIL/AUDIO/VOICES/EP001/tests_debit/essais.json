@@ -1,0 +1,4 @@
+{"date":"2026-12-04","motif":"Retour du propriétaire : « La voix ne parle pas assez vite ». Base : seed_audio_1_5, pitch_rate 2, voice_style enthousiaste.",
+ "jobs":{"L01_rate20":"10cc9815-fa92-4d6b-9257-56e30aa659f1","L01_rate40":"e0fa1345-bfd9-4e7a-83f3-64fad4b2cbc7","L06_rate20":"62ab1776-1a3c-4f09-84da-b66e08733b69","L06_rate40":"430a06a5-3ef3-46ff-83bc-e4e154e2b259"},
+ "mesures_lettres_par_s":{"L01":{"0":10.0,"20":11.3,"40":11.7},"L06":{"0":13.1,"20":15.5,"40":16.7}},
+ "decision":"speech_rate 40 retenu (le plus rapide testé ; hauteur conservée)"}

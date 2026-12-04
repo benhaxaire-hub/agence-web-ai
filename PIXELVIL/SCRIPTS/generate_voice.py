@@ -300,7 +300,9 @@ def import_higgsfield(ep, sub="higgsfield"):
         if not cands:
             raise SystemExit(f"Aucune prise pour {ln['id']} dans {hdir}")
         fit = [x for x in cands if x["duration"] <= sl[k]]
-        best = max(fit, key=lambda x: x["duration"]) if fit else min(cands, key=lambda x: x["duration"])
+        prefer = c["generation"].get("selection_prefer", "longest")   # "shortest" = débit le plus rapide
+        pick = min if prefer == "shortest" else max
+        best = pick(fit, key=lambda x: x["duration"]) if fit else min(cands, key=lambda x: x["duration"])
         sel["lines"].append({"id": ln["id"], "text": ln["text"], "cue": ln["cue"], "slot": round(sl[k], 2),
                              "chosen": best["file"], "job_id": best["job_id"], "duration": best["duration"],
                              "words": best["words"], "timing": "pauses détectées + proportionnel (Higgsfield)",
