@@ -48,3 +48,11 @@ Ne jamais supprimer d'entrée. Format : date · épisode · modification · rais
   `EXPORTS/EP001/PIXELVIL_EP001_FINAL.mp4/.srt`.
 - **Résultat** : contrôle qualité **PUBLIABLE** ; clôture relancée (`state_after_EP001.json`, sauvegardes).
   Village inchangé, validation OK.
+
+### 2026-12-04 — Voix Nolan v2 : plus aiguë et plus expressive
+- **Modification** : réglage vocal (même voix Nolan, même preset) : `text2speech_v2` → `seed_audio_1_5` avec
+  `voice_style` enthousiaste et `pitch_rate 2`. Narration EP001 régénérée (`AUDIO/VOICES/EP001/higgsfield_v2/`).
+- **Raison** : retour du propriétaire (« pas assez expressive et trop grave ») ; essai A retenu.
+- **Fichiers** : `VOICE_CONFIG.json` (ancien réglage dans `previous_model_settings`), `generate_voice.py`
+  (`--hf-dir`, meilleur calage des mots), `EXPORTS/EP001/PIXELVIL_EP001_FINAL.mp4/.srt` (remplacés ; v1 dans Git).
+- **Résultat** : contrôle qualité PUBLIABLE ; village inchangé, validation OK.

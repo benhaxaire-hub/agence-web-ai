@@ -121,9 +121,15 @@
       "at": "2026-12-04T01:59:48+00:00",
       "meshes": 45,
       "materials": 51
+    },
+    {
+      "episode": "EP001",
+      "at": "2026-12-04T07:31:35+00:00",
+      "meshes": 45,
+      "materials": 51
     }
   ],
   "village_blend_sha256": "fc61d47010bba48049c224f3d18ff7968d27d8911e32500c9fc5eea471289a5e",
-  "village_state_sha256": "0865976510e42936b1bbfe8e743d9b6dc8f9d48f8b561e5e656c6131437f0a25",
+  "village_state_sha256": "e7214ff2617ffe3921231aebe0ecf87397dde42ac732cb4e333947ec8690e31e",
   "last_episode": "EP001"
 }

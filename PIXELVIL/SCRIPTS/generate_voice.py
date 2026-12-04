@@ -3,7 +3,7 @@
 Depuis le 2026-12-04 (autorisation du propriétaire) : voix « Nolan » de Higgsfield
 (preset f6220329-670e-59b3-81c4-3583926c577e, modèle text2speech_v2 / variante elevenlabs).
 La génération se fait avec les outils Higgsfield (voir PRODUCTION_GUIDE.md § 7), puis :
-  python SCRIPTS/generate_voice.py --episode EP001 --import-higgsfield
+  python SCRIPTS/generate_voice.py --episode EP001 --import-higgsfield [--hf-dir higgsfield_v2]
         # lit AUDIO/VOICES/<EP>/higgsfield/jobs.json + Lxx_takeN.mp3, choisit les prises, cale les mots
 
 Ancien mode ElevenLabs (voix « Nolan - Dynamic advertising », bloquée en 402 ; ne fonctionne que si
@@ -232,61 +232,69 @@ def phrase_split(text):
     return phrases
 
 
-def align_words(text, segs):
-    """Mots horodatés : chaque groupe de ponctuation sur un segment parlé (pauses les plus longues), puis
-    répartition proportionnelle aux caractères. Approximation documentée (pas d'horodatage fourni)."""
+def _spread(words, segs, t0, t1):
+    """Répartit des mots sur le temps PARLÉ entre t0 et t1 (les silences internes sont sautés)."""
+    parts = [(max(a, t0), min(b, t1)) for a, b in segs if min(b, t1) > max(a, t0)] or [(t0, t1)]
+    voiced = sum(b - a for a, b in parts)
+
+    def at(x):                                         # x = temps parlé cumulé -> temps réel
+        for a, b in parts:
+            if x <= b - a + 1e-9:
+                return a + x
+            x -= b - a
+        return parts[-1][1]
+    weights = [len(w) + 1 for w in words]
+    tot, acc, out = sum(weights), 0.0, []
+    for w, wt in zip(words, weights):
+        out.append({"w": w, "t0": round(at(voiced * acc / tot), 3), "t1": round(at(voiced * (acc + wt) / tot), 3)})
+        acc += wt
+    return out
+
+
+def align_words(text, segs, snap=0.6):
+    """Mots horodatés sans horodatage fourni : chaque fin de groupe ponctué est accrochée à la pause la plus
+    proche de sa position attendue (si à moins de `snap` s) ; dans chaque groupe, mots répartis sur le temps
+    parlé proportionnellement aux caractères (les pauses expressives sans ponctuation sont sautées)."""
     phrases = phrase_split(text)
     a0, a1 = segs[0][0], segs[-1][1]
-    # position attendue de chaque fin de groupe (proportion de caractères) -> pause la plus proche, dans l'ordre
-    lens = [sum(len(w) + 1 for w in ph) for ph in phrases]
-    tot_c, acc, cut, last = sum(lens), 0, [], -1
-    for L in lens[:-1]:
-        acc += L
-        exp = a0 + (a1 - a0) * acc / tot_c
+    allw = [w for ph in phrases for w in ph]
+    # position attendue (en temps réel) de chaque fin de groupe, d'après une répartition sur le temps parlé
+    flat = _spread(allw, segs, a0, a1)
+    bounds, n, last = [], 0, -1
+    for ph in phrases[:-1]:
+        n += len(ph)
+        exp = flat[n - 1]["t1"]
         cand = [k for k in range(last + 1, len(segs) - 1)]
-        if not cand:
-            break
-        k = min(cand, key=lambda k: abs((segs[k][1] + segs[k + 1][0]) / 2 - exp))
-        cut.append(k)
-        last = k
-    spans, s0 = [], a0
-    for k in cut:
-        spans.append((s0, segs[k][1]))
-        s0 = segs[k + 1][0]
-    spans.append((s0, a1))
-    groups = phrases
-    if len(spans) < len(phrases):                      # pas assez de pauses : regrouper proportionnellement
-        flat = [w for ph in phrases for w in ph]
-        groups, spans = [flat], [(a0, a1)]
-    words = []
-    for ws, (t0, t1) in zip(groups, spans):
-        weights = [len(w) + 1 for w in ws]
-        tot, acc = sum(weights), 0.0
-        for w, wt in zip(ws, weights):
-            words.append({"w": w, "t0": round(t0 + (t1 - t0) * acc / tot, 3),
-                          "t1": round(t0 + (t1 - t0) * (acc + wt) / tot, 3)})
-            acc += wt
+        k = min(cand, key=lambda k: abs((segs[k][1] + segs[k + 1][0]) / 2 - exp)) if cand else None
+        if k is not None and abs((segs[k][1] + segs[k + 1][0]) / 2 - exp) <= snap:
+            bounds.append((n, segs[k][1], segs[k + 1][0]))
+            last = k
+    words, start_i, t = [], 0, a0
+    for n, end, nxt in bounds + [(len(allw), a1, a1)]:
+        words += _spread(allw[start_i:n], segs, t, end)
+        start_i, t = n, nxt
     return merge_punct(words)
 
 
-def import_higgsfield(ep):
+def import_higgsfield(ep, sub="higgsfield"):
     c = cfg()
     v = c["official_voice"]
     m = st.load_json(paths.episode_dir(ep) / "episode.json")
     lines = m["voice_lines"]
-    hdir = paths.AUDIO / "VOICES" / ep / "higgsfield"
+    hdir = paths.AUDIO / "VOICES" / ep / sub
     jobs = st.load_json(hdir / "jobs.json")
     if jobs["voice"]["voice_id"] != v["voice_id"]:
         raise VoiceBlocked(f"REFUS : les prises de {hdir} n'ont pas été générées avec la voix officielle.")
     sl = slots(lines, m["duration_s"])
-    sel = {"episode": ep, "voice": v, "model": c["model"], "mode": "higgsfield", "lines": []}
+    sel = {"episode": ep, "voice": v, "model": c["model"], "generation": jobs["voice"], "mode": "higgsfield",
+           "source_dir": sub, "lines": []}
     for k, ln in enumerate(lines):
         cands = []
         for key, j in sorted(jobs["jobs"].items()):
             if key.startswith(ln["id"] + "_"):
                 f = hdir / j["file"]
                 segs = voiced_segments(f)
-                cands.append({"file": "higgsfield/" + j["file"], "job_id": j["job_id"], "duration": round(duration(f), 3),
+                cands.append({"file": sub + "/" + j["file"], "job_id": j["job_id"], "duration": round(duration(f), 3),
                               "speech": [round(segs[0][0], 3), round(segs[-1][1], 3)],
                               "words": align_words(ln["text"], segs)})
         if not cands:
@@ -309,6 +317,7 @@ def main():
     ap.add_argument("--takes", type=int)
     ap.add_argument("--import", dest="imp")
     ap.add_argument("--import-higgsfield", dest="imp_hf", action="store_true")
+    ap.add_argument("--hf-dir", default="higgsfield", help="sous-dossier de AUDIO/VOICES/<EP> contenant jobs.json")
     a = ap.parse_args()
     c = cfg()
     if a.check:
@@ -316,7 +325,7 @@ def main():
         print("ACCÈS OK : la voix Nolan répond.", len(res.get("audio_base64", "")), "octets base64")
         return
     if a.imp_hf:
-        import_higgsfield(a.episode)
+        import_higgsfield(a.episode, a.hf_dir)
     elif a.imp:
         import_manual(a.episode, Path(a.imp))
     else:

@@ -54,7 +54,7 @@
     {
       "check": "Crête vraie ≤ -1 dBTP",
       "ok": true,
-      "detail": "-1.2 dBTP",
+      "detail": "-1.3 dBTP",
       "blocking": true
     },
     {
@@ -88,5 +88,5 @@
       "blocking": true
     }
   ],
-  "at": "2026-12-04T01:59:23+00:00"
+  "at": "2026-12-04T07:30:52+00:00"
 }

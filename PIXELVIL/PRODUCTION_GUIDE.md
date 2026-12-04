@@ -97,17 +97,18 @@ Reprise automatique si interrompu. Option `--start/--end` pour une plage.
 ## 7. Voix off — Nolan (Higgsfield)
 
 Voix **exclusive** depuis le 2026-12-04 : preset Higgsfield « Nolan » `f6220329-670e-59b3-81c4-3583926c577e`,
-modèle `text2speech_v2`, variante `elevenlabs` (`VOICE_CONFIG.json`). Ne jamais en changer sans autorisation.
+modèle `seed_audio_1_5` avec les paramètres de `VOICE_CONFIG.json > model.parameters_used` (`voice_style`,
+`pitch_rate 2`, `format mp3`). Ne jamais changer de voix ni de réglage sans autorisation.
 
 1. Générer avec les outils Higgsfield (`generate_audio_batch`) : une requête par réplique **et** par prise
-   (2 prises), `prompt` = texte EXACT de `episode.json`, `voice_type preset`, `voice_id` ci-dessus,
-   `use_unlim false`. Limite : 6 tâches simultanées (resoumettre les refus « Rate limit », non facturés).
-   Attendre avec `jobs_wait`. Coût : 0,3 crédit par prise.
-2. Télécharger chaque résultat dans `AUDIO/VOICES/EP002/higgsfield/Lxx_takeN.mp3` et écrire `jobs.json`
-   (modèle : `AUDIO/VOICES/EP001/higgsfield/jobs.json`, avec `job_id`, `file`, `duration`).
+   (2 prises), `model seed_audio_1_5`, `prompt` = texte EXACT de `episode.json`, `voice_type preset`,
+   `voice_id` ci-dessus + `voice_style`, `pitch_rate`, `format` de `VOICE_CONFIG.json`, `use_unlim false`.
+   Limite : 6 tâches simultanées (soumettre par lots de 6). Attendre avec `jobs_wait`. ~0,32 crédit par prise.
+2. Télécharger chaque résultat dans `AUDIO/VOICES/EP002/higgsfield_v2/Lxx_takeN.mp3` et écrire `jobs.json`
+   (modèle : `AUDIO/VOICES/EP001/higgsfield_v2/jobs.json`, avec `job_id`, `file`, `duration`).
 3. Importer :
 ```bash
-$PV SCRIPTS/generate_voice.py --episode EP002 --import-higgsfield
+$PV SCRIPTS/generate_voice.py --episode EP002 --import-higgsfield --hf-dir higgsfield_v2
 ```
    Choix automatique de la prise qui tient dans son créneau ; mots calés sur les pauses réelles puis
    proportionnellement (pas d'horodatage fourni par Higgsfield). Pour imposer une prise : `chosen` dans

@@ -57,6 +57,14 @@ projets, pulsation lumineuse, 21 clés de caméra dont 4 coupes franches.
   28 prises (2 par réplique), 8,4 crédits. Prises retenues : L01 t1, L02 t1, L03 t1, L04 t2, L05 t2, L06 t1,
   L07 t1, L08 t2, L09 t1, L10 t1, L11 t1, L12 t2, L13 t1, L14 t2 (chaque réplique tient dans son créneau,
   décalage 0,00 s). Sous-titres : mots calés sur les pauses détectées puis proportionnellement.
+- **Version 2 (2026-12-04)** : retour du propriétaire « pas assez expressive et trop grave ». 5 essais comparés
+  (`AUDIO/VOICES/EP001/tests_expressivite/`), réglage A retenu : `seed_audio_1_5`, même preset Nolan,
+  `voice_style` « Présentateur de dessin animé français, très joyeux et enthousiaste, souriant, intonations très
+  variées, pas criard », `pitch_rate 2`. 28 nouvelles prises (`higgsfield_v2/`, ~9 crédits). Hauteur médiane
+  154 → 207 Hz, plage d'intonation élargie. Prises retenues : L01 t1, L02 t2, L03 t2, L04 t2, L05 t2, L06 t1,
+  L07 t2, L08 t1, L09 t2, L10 t1, L11 t2, L12 t1, L13 t1, L14 t1. Calage des mots amélioré (pauses
+  expressives sans ponctuation, ex. « appelées… les Mofus ! »).
+- La vidéo FINALE actuelle utilise la v2 ; la v1 est dans l'historique Git (commit 04b9412).
 - Non validée à l'oreille par le propriétaire à la date du rapport.
 
 ## 10. Fichiers générés et contrôle qualité
@@ -80,7 +88,7 @@ projets, pulsation lumineuse, 21 clés de caméra dont 4 coupes franches.
 | Durée | OK — 76,00 s (cible 75–80, limites 61–89) |
 | Codecs | OK — H.264 yuv420p, AAC 48 kHz |
 | Synchronisation audio/vidéo | OK — 76,00 s / 76,00 s |
-| Loudness / crête | OK — −14,0 LUFS, −1,2 dBTP |
+| Loudness / crête | OK — −14,0 LUFS, −1,3 dBTP (v2) |
 | Voix off officielle | OK — Nolan / Higgsfield / `f6220329…` |
 | Voix calée sur l'image | OK — décalage max 0,00 s |
 | Sous-titres | OK |
