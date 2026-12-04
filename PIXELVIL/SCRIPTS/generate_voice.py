@@ -1,6 +1,13 @@
-"""NARRATION OFFICIELLE — ElevenLabs, voix « Nolan - Dynamic advertising » UNIQUEMENT.
+"""NARRATION OFFICIELLE — voix officielle définie dans VOICE_CONFIG.json UNIQUEMENT.
 
-Usage :
+Depuis le 2026-12-04 (autorisation du propriétaire) : voix « Nolan » de Higgsfield
+(preset f6220329-670e-59b3-81c4-3583926c577e, modèle text2speech_v2 / variante elevenlabs).
+La génération se fait avec les outils Higgsfield (voir PRODUCTION_GUIDE.md § 7), puis :
+  python SCRIPTS/generate_voice.py --episode EP001 --import-higgsfield
+        # lit AUDIO/VOICES/<EP>/higgsfield/jobs.json + Lxx_takeN.mp3, choisit les prises, cale les mots
+
+Ancien mode ElevenLabs (voix « Nolan - Dynamic advertising », bloquée en 402 ; ne fonctionne que si
+VOICE_CONFIG.json redevient provider=ElevenLabs avec une autorisation) :
   python SCRIPTS/generate_voice.py --check                       # teste l'accès à la voix (quelques caractères)
   python SCRIPTS/generate_voice.py --episode EP001               # génère toutes les répliques (2 prises chacune)
   python SCRIPTS/generate_voice.py --episode EP001 --import AUDIO/VOICES/EP001/manual/narration.mp3
@@ -27,7 +34,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pvlib import paths, state as st  # noqa: E402
 
-OFFICIAL_VOICE_ID = "xIS5V9lKfJu3LtLnlTVI"
+OFFICIAL_VOICE_ID = "f6220329-670e-59b3-81c4-3583926c577e"   # Higgsfield « Nolan » (autorisé 2026-12-04)
 
 
 class VoiceBlocked(SystemExit):
@@ -37,12 +44,19 @@ class VoiceBlocked(SystemExit):
 def cfg():
     c = st.load_json(paths.VOICE_CONFIG)
     if c["official_voice"]["voice_id"] != OFFICIAL_VOICE_ID:
-        raise VoiceBlocked("REFUS : VOICE_CONFIG.json ne désigne plus la voix officielle Nolan. "
+        raise VoiceBlocked("REFUS : VOICE_CONFIG.json ne désigne plus la voix officielle (Nolan, Higgsfield). "
                            "Changement de voix interdit sans autorisation.")
     return c
 
 
+def require_elevenlabs(c):
+    if c.get("provider") != "ElevenLabs":
+        raise VoiceBlocked("La voix officielle est servie par " + str(c.get("provider")) + " : générer les prises avec les "
+                           "outils Higgsfield puis lancer --import-higgsfield (PRODUCTION_GUIDE.md § 7).")
+
+
 def api(c, path, payload):
+    require_elevenlabs(c)
     key = os.environ.get(c["api_key_env"], "proxy-injected")
     req = urllib.request.Request(c["api_base"] + path, data=json.dumps(payload).encode(),
                                  headers={"xi-api-key": key, "Content-Type": "application/json"}, method="POST")
@@ -186,19 +200,124 @@ def import_manual(ep, src):
     print("OK import ->", outdir / "voice_selection.json")
 
 
+def voiced_segments(p, thr="-38dB", min_sil=0.12):
+    """Segments parlés (début, fin) d'un fichier, d'après silencedetect."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(p), "-af", f"silencedetect=n={thr}:d={min_sil}", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    starts = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", r.stderr)]
+    ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r.stderr)]
+    total = duration(p)
+    sil = list(zip(starts, ends + [total] * (len(starts) - len(ends))))
+    segs, t = [], 0.0
+    for a, b in sil:
+        if a > t + 0.02:
+            segs.append((t, a))
+        t = max(t, b)
+    if total > t + 0.02:
+        segs.append((t, total))
+    big = [g for g in segs if g[1] - g[0] >= 0.1]      # ignorer clics / respirations isolés
+    return big or segs
+
+
+def phrase_split(text):
+    """Découpe aux ponctuations fortes (, . ! ? …) en gardant la ponctuation avec le mot précédent."""
+    toks, phrases, cur = text.split(), [], []
+    for w in toks:
+        cur.append(w)
+        if re.search(r"[,.!?…]$", w) or re.fullmatch(r"[!?:;…]+|\.\.\.", w):
+            phrases.append(cur)
+            cur = []
+    if cur:
+        phrases.append(cur)
+    return phrases
+
+
+def align_words(text, segs):
+    """Mots horodatés : chaque groupe de ponctuation sur un segment parlé (pauses les plus longues), puis
+    répartition proportionnelle aux caractères. Approximation documentée (pas d'horodatage fourni)."""
+    phrases = phrase_split(text)
+    a0, a1 = segs[0][0], segs[-1][1]
+    # position attendue de chaque fin de groupe (proportion de caractères) -> pause la plus proche, dans l'ordre
+    lens = [sum(len(w) + 1 for w in ph) for ph in phrases]
+    tot_c, acc, cut, last = sum(lens), 0, [], -1
+    for L in lens[:-1]:
+        acc += L
+        exp = a0 + (a1 - a0) * acc / tot_c
+        cand = [k for k in range(last + 1, len(segs) - 1)]
+        if not cand:
+            break
+        k = min(cand, key=lambda k: abs((segs[k][1] + segs[k + 1][0]) / 2 - exp))
+        cut.append(k)
+        last = k
+    spans, s0 = [], a0
+    for k in cut:
+        spans.append((s0, segs[k][1]))
+        s0 = segs[k + 1][0]
+    spans.append((s0, a1))
+    groups = phrases
+    if len(spans) < len(phrases):                      # pas assez de pauses : regrouper proportionnellement
+        flat = [w for ph in phrases for w in ph]
+        groups, spans = [flat], [(a0, a1)]
+    words = []
+    for ws, (t0, t1) in zip(groups, spans):
+        weights = [len(w) + 1 for w in ws]
+        tot, acc = sum(weights), 0.0
+        for w, wt in zip(ws, weights):
+            words.append({"w": w, "t0": round(t0 + (t1 - t0) * acc / tot, 3),
+                          "t1": round(t0 + (t1 - t0) * (acc + wt) / tot, 3)})
+            acc += wt
+    return merge_punct(words)
+
+
+def import_higgsfield(ep):
+    c = cfg()
+    v = c["official_voice"]
+    m = st.load_json(paths.episode_dir(ep) / "episode.json")
+    lines = m["voice_lines"]
+    hdir = paths.AUDIO / "VOICES" / ep / "higgsfield"
+    jobs = st.load_json(hdir / "jobs.json")
+    if jobs["voice"]["voice_id"] != v["voice_id"]:
+        raise VoiceBlocked(f"REFUS : les prises de {hdir} n'ont pas été générées avec la voix officielle.")
+    sl = slots(lines, m["duration_s"])
+    sel = {"episode": ep, "voice": v, "model": c["model"], "mode": "higgsfield", "lines": []}
+    for k, ln in enumerate(lines):
+        cands = []
+        for key, j in sorted(jobs["jobs"].items()):
+            if key.startswith(ln["id"] + "_"):
+                f = hdir / j["file"]
+                segs = voiced_segments(f)
+                cands.append({"file": "higgsfield/" + j["file"], "job_id": j["job_id"], "duration": round(duration(f), 3),
+                              "speech": [round(segs[0][0], 3), round(segs[-1][1], 3)],
+                              "words": align_words(ln["text"], segs)})
+        if not cands:
+            raise SystemExit(f"Aucune prise pour {ln['id']} dans {hdir}")
+        fit = [x for x in cands if x["duration"] <= sl[k]]
+        best = max(fit, key=lambda x: x["duration"]) if fit else min(cands, key=lambda x: x["duration"])
+        sel["lines"].append({"id": ln["id"], "text": ln["text"], "cue": ln["cue"], "slot": round(sl[k], 2),
+                             "chosen": best["file"], "job_id": best["job_id"], "duration": best["duration"],
+                             "words": best["words"], "timing": "pauses détectées + proportionnel (Higgsfield)",
+                             "takes": [{"file": x["file"], "duration": x["duration"]} for x in cands]})
+        print(f"{ln['id']} : {best['file']} {best['duration']:.2f}s (créneau {sl[k]:.2f}s, {len(cands)} prises)")
+    st.save_json(paths.AUDIO / "VOICES" / ep / "voice_selection.json", sel)
+    print("OK import Higgsfield ->", paths.AUDIO / "VOICES" / ep / "voice_selection.json")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--takes", type=int)
     ap.add_argument("--import", dest="imp")
+    ap.add_argument("--import-higgsfield", dest="imp_hf", action="store_true")
     a = ap.parse_args()
     c = cfg()
     if a.check:
         res = tts(c, "Bienvenue à Pixelvil !")
         print("ACCÈS OK : la voix Nolan répond.", len(res.get("audio_base64", "")), "octets base64")
         return
-    if a.imp:
+    if a.imp_hf:
+        import_higgsfield(a.episode)
+    elif a.imp:
         import_manual(a.episode, Path(a.imp))
     else:
         generate(a.episode, a.takes or c["generation"]["takes_per_line"])

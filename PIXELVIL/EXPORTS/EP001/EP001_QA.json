@@ -1,7 +1,7 @@
 {
   "episode": "EP001",
-  "video": "EXPORTS/EP001/PIXELVIL_EP001_APERCU_SANS_VOIX.mp4",
-  "verdict": "NON PUBLIABLE",
+  "video": "EXPORTS/EP001/PIXELVIL_EP001_FINAL.mp4",
+  "verdict": "PUBLIABLE",
   "checks": [
     {
       "check": "Résolution 1080x1920",
@@ -48,7 +48,7 @@
     {
       "check": "Loudness -14 LUFS ±1",
       "ok": true,
-      "detail": "-13.8 LUFS",
+      "detail": "-14.0 LUFS",
       "blocking": true
     },
     {
@@ -58,15 +58,15 @@
       "blocking": true
     },
     {
-      "check": "Voix off Nolan présente",
-      "ok": false,
-      "detail": "AUCUNE VOIX",
+      "check": "Voix off officielle présente (VOICE_CONFIG.json)",
+      "ok": true,
+      "detail": "Nolan / Higgsfield / f6220329-670e-59b3-81c4-3583926c577e",
       "blocking": true
     },
     {
       "check": "Sous-titres générés",
       "ok": true,
-      "detail": "PIXELVIL_EP001_APERCU_SANS_VOIX.srt",
+      "detail": "PIXELVIL_EP001_FINAL.srt",
       "blocking": true
     },
     {
@@ -88,5 +88,5 @@
       "blocking": true
     }
   ],
-  "at": "2026-12-04T00:00:07+00:00"
+  "at": "2026-12-04T01:59:23+00:00"
 }

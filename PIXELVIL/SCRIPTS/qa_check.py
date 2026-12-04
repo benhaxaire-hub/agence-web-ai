@@ -59,7 +59,9 @@ def main():
     i, tp = loudness(video)
     chk("Loudness -14 LUFS ±1", abs(i + 14) <= 1.0, f"{i:.1f} LUFS")
     chk("Crête vraie ≤ -1 dBTP", tp <= -1.0, f"{tp:.1f} dBTP")
-    chk("Voix off Nolan présente", rep.get("voice") == "Nolan - Dynamic advertising", rep.get("voice") or "AUCUNE VOIX")
+    vc = st.load_json(paths.VOICE_CONFIG)["official_voice"]
+    chk("Voix off officielle présente (VOICE_CONFIG.json)", rep.get("voice_id") == vc["voice_id"],
+        f"{rep.get('voice')} / {rep.get('voice_provider')} / {rep.get('voice_id')}" if rep.get("voice") else "AUCUNE VOIX")
     srt = paths.EXPORTS / ep / f"PIXELVIL_{ep}_{rep['version']}.srt"
     chk("Sous-titres générés", srt.exists() and srt.stat().st_size > 100, srt.name)
     drift = rep.get("voice_drift_s") or []

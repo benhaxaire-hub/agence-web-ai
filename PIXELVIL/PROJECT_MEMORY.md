@@ -148,21 +148,22 @@ Caméras d'épisode : `CAM_EPxxx` = même rig (pivot + caméra enfant), animé (
 échelle ortho). Coupes franches = clés `cut=True` (interpolation constante). Plan large de toute l'île :
 cible (3.5, 1.5), échelle ~70–74.
 
-## 9. Voix off — ElevenLabs « Nolan - Dynamic advertising »
+## 9. Voix off — « Nolan » (Higgsfield) — voix officielle depuis le 2026-12-04
 
-- **voice_id `xIS5V9lKfJu3LtLnlTVI`** (vérifié dans la bibliothèque partagée le 2026-12-03 ; seule voix
-  portant exactement ce nom ; fr-FR, masculine, « advertisement / excited »).
-  Propriétaire public : `4029dabe…a37` (voir `VOICE_CONFIG.json`).
-- Modèle prévu : `eleven_multilingual_v2` (vérifié pour fr sur cette voix). Réglages **proposés, non
-  validés à l'écoute** : stability 0.32 · similarity_boost 0.8 · style 0.55 · speaker_boost on · speed 1.0.
-- Méthode : `generate_voice.py` → `/with-timestamps` réplique par réplique (14 pour EP001),
-  `previous_text/next_text` pour la continuité, 2 prises par réplique, choix automatique de la prise
-  qui tient dans son créneau, toutes les prises conservées. Les horodatages caractère par caractère
-  donnent les sous-titres mot à mot. Clé API : variable d'environnement `ELEVENLABS_API_KEY` uniquement.
-- **ÉTAT : BLOQUÉ.** Le compte est en offre gratuite → l'API renvoie **402 paid_plan_required**
-  (« Free users cannot use library voices via the API »). **Aucune autre voix n'a été utilisée.**
-  Déblocage : forfait payant (puis `generate_voice.py --episode EP001`) OU narration générée à la main
-  dans l'interface ElevenLabs puis `--import`.
+- **Voix officielle** : preset Higgsfield « Nolan », `voice_id f6220329-670e-59b3-81c4-3583926c577e`
+  (`voice_type preset`), modèle `text2speech_v2`, variante `elevenlabs`. Autorisée par le propriétaire le
+  2026-12-04 (« Nolan higgsfield ») après le blocage d'ElevenLabs. **Ce n'est pas** la voix ElevenLabs
+  « Nolan - Dynamic advertising » (`xIS5V9lKfJu3LtLnlTVI`, archivée dans `VOICE_CONFIG.json > previous_voices`).
+- **Aucun réglage exposé** (pas de stabilité/style/vitesse/langue) : ne pas en inventer ; l'intonation passe
+  par la ponctuation du texte.
+- **Méthode validée (EP001)** : génération avec les outils Higgsfield (`generate_audio_batch`, 1 requête par
+  réplique et par prise, texte exact, ≤ 6 tâches simultanées) → téléchargement dans
+  `AUDIO/VOICES/<EP>/higgsfield/` + `jobs.json` → `generate_voice.py --episode <EP> --import-higgsfield`
+  (choix de prise, mots calés sur les pauses détectées puis proportionnellement). Coût : 0,3 crédit/prise.
+- Réseau : hôtes `d8j0ntlcm91z4.cloudfront.net`, `d1xarpci4ikg0w.cloudfront.net`, `cdn.higgsfield.ai`
+  autorisés dans l'environnement `agence-web-ai`.
+- **Écoute** : prises EP001 pas encore validées à l'oreille par le propriétaire.
+- Le contrôle qualité vérifie que la vidéo porte l'identifiant de `VOICE_CONFIG.json > official_voice`.
 
 ## 10. Son (identité sonore)
 
@@ -217,25 +218,19 @@ plafonnée à 89 s.
 
 - **Monde** : genèse faite et figée (286 éléments). Dernière version validée du village :
   `HISTORY/backups/village_after_EP001.blend` = `WORLD/village_backup.blend` (validation OK le 2026-12-04).
-- **EP001** : rendu complet (1 824 images), musique, bruitages, montage, sous-titres et export faits.
-  Vidéo existante : `EXPORTS/EP001/PIXELVIL_EP001_APERCU_SANS_VOIX.mp4` — **NON PUBLIABLE** (voix absente).
-  Tous les autres contrôles qualité passent.
-- **Voix Nolan** : identifiant vérifié `xIS5V9lKfJu3LtLnlTVI`, mais l'API renvoie HTTP 402 (voix de bibliothèque
-  interdite aux comptes gratuits). Aucune autre voix utilisée. Réglages vocaux proposés, non validés à l'écoute.
-- **Vote** : préparé (1 boulangerie / 2 grande maison / 3 moulin), pas encore ouvert.
+- **EP001** : TERMINÉ. `EXPORTS/EP001/PIXELVIL_EP001_FINAL.mp4` (+ `.srt`) — contrôle qualité **PUBLIABLE**
+  (2026-12-04) : 1080×1920, 76,0 s, −14,0 LUFS, −1,2 dBTP, voix officielle Nolan (Higgsfield).
+  L'ancien `…_APERCU_SANS_VOIX.mp4` est obsolète (ne pas publier).
+- **Voix** : Nolan (Higgsfield) depuis le 2026-12-04 (voir § 9). Prises non encore validées à l'oreille.
+- **Vote** : 1 boulangerie / 2 grande maison / 3 moulin — ouvert dès la publication d'EP001.
 - **Abonnés** : aucun CSV fourni ; `add_character.py` testé dans une copie (déduplication OK).
 
 ## 15. ÉTAT ACTUEL & PROCHAINE TÂCHE
 
-**Bloquant (intervention du propriétaire)** : rendre la voix Nolan disponible —
-A) forfait ElevenLabs payant (Starter ou plus) sur le compte connecté, ou
-B) générer la narration EP001 à la main dans l'interface ElevenLabs avec « Nolan - Dynamic advertising »
-(texte et réglages : `EPISODES/EP001/episode.json`, `VOICE_CONFIG.json`), une pause ~0,5 s entre répliques,
-déposer le fichier dans `AUDIO/VOICES/EP001/manual/narration.mp3`.
+**À faire par le propriétaire** : écouter `PIXELVIL_EP001_FINAL.mp4` (voix, rythme, mixage) ; si une réplique
+déplaît, indiquer laquelle (l'autre prise est disponible : modifier `chosen` dans
+`AUDIO/VOICES/EP001/voice_selection.json` puis relancer `edit_video.py` + `qa_check.py`). Puis publier sur TikTok.
 
-**Prochaine tâche** : `generate_voice.py --check` → `generate_voice.py --episode EP001` (ou `--import`) →
-écouter et valider les réglages (`VOICE_CONFIG.json > validated_history`) → `edit_video.py --episode EP001` →
-`qa_check.py` (doit être PUBLIABLE) → `finalize_episode.py` → livrer `PIXELVIL_EP001_FINAL.mp4`.
-
-**Ensuite (EP002)** : le propriétaire publie EP001 et fournit le commentaire gagnant (texte + likes) et,
-s'il le souhaite, un CSV d'abonnés → suivre `PRODUCTION_GUIDE.md` étapes 2 à 11.
+**Prochaine tâche (EP002)** : recevoir le commentaire gagnant d'EP001 (texte + nombre de likes) et, en option,
+un CSV d'abonnés → `PRODUCTION_GUIDE.md` étapes 2 à 11 (ajout du bâtiment voté avec `add_building.py`,
+nouvelle chorégraphie, rendu, voix Nolan Higgsfield, montage, QA, clôture).

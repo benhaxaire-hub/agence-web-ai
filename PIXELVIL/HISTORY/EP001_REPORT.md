@@ -1,7 +1,7 @@
 # EP001 — RAPPORT DE PRODUCTION
 
 **Titre** : « J'ai créé un village... et vous allez décider de son avenir. »
-**Date** : 2026-12-03 · **Statut** : APERÇU SANS VOIX — **NON PUBLIABLE** (voix Nolan bloquée, voir § 9–10)
+**Date** : 2026-12-03 · **Statut** : **PUBLIABLE** (contrôle qualité du 2026-12-04) — `EXPORTS/EP001/PIXELVIL_EP001_FINAL.mp4`
 **Demande communautaire** : aucune (épisode de lancement).
 
 ## 1. Scénario (réalisé)
@@ -50,9 +50,14 @@ projets, pulsation lumineuse, 21 clés de caméra dont 4 coupes franches.
 `finalize_episode.py --episode EP001` ; outils annexes : `preview_still.py`, `export_assets.py`.
 
 ## 9. Paramètres vocaux
-Voix officielle Nolan - Dynamic advertising `xIS5V9lKfJu3LtLnlTVI`, `eleven_multilingual_v2`,
-stability 0.32 / similarity 0.8 / style 0.55 / speaker boost / speed 1.0 (proposés, non validés à l'écoute).
-**Non générée** : HTTP 402 « Free users cannot use library voices via the API ». Aucune autre voix utilisée.
+- **Tentative 1 (2026-12-03)** : ElevenLabs « Nolan - Dynamic advertising » `xIS5V9lKfJu3LtLnlTVI` → HTTP 402
+  (« Free users cannot use library voices via the API »). Rien généré, aucune autre voix utilisée.
+- **Voix finale (2026-12-04, autorisée par le propriétaire)** : Higgsfield « Nolan »
+  `f6220329-670e-59b3-81c4-3583926c577e`, `text2speech_v2`, variante `elevenlabs`, aucun autre réglage exposé.
+  28 prises (2 par réplique), 8,4 crédits. Prises retenues : L01 t1, L02 t1, L03 t1, L04 t2, L05 t2, L06 t1,
+  L07 t1, L08 t2, L09 t1, L10 t1, L11 t1, L12 t2, L13 t1, L14 t2 (chaque réplique tient dans son créneau,
+  décalage 0,00 s). Sous-titres : mots calés sur les pauses détectées puis proportionnellement.
+- Non validée à l'oreille par le propriétaire à la date du rapport.
 
 ## 10. Fichiers générés et contrôle qualité
 
@@ -60,43 +65,45 @@ stability 0.32 / similarity 0.8 / style 0.55 / speaker boost / speed 1.0 (propos
 | Fichier | Contenu |
 |---|---|
 | `RENDERS/EP001/frames/0001–1824.png` | 1 824 images 360×640 (Cycles CPU, 4 282 s, ~2,3 s/image) — hors Git, régénérables |
-| `EXPORTS/EP001/PIXELVIL_EP001_APERCU_SANS_VOIX.mp4` | 1080×1920, 76,0 s, H.264 CRF 17 + AAC 48 kHz, marqué « APERÇU SANS VOIX — NE PAS PUBLIER » |
-| `EXPORTS/EP001/PIXELVIL_EP001_APERCU_SANS_VOIX.srt` | sous-titres (texte exact du script, timing estimé faute de voix) |
-| `EXPORTS/EP001/EP001_mix.wav` | mixage final (musique + bruitages + ambiance, sans voix) |
+| `EXPORTS/EP001/PIXELVIL_EP001_FINAL.mp4` | **version publiable** : 1080×1920, 76,0 s, H.264 CRF 17 + AAC 48 kHz, voix Nolan |
+| `EXPORTS/EP001/PIXELVIL_EP001_FINAL.srt` | sous-titres (texte exact du script) |
+| `EXPORTS/EP001/PIXELVIL_EP001_APERCU_SANS_VOIX.mp4/.srt` | ancien aperçu sans voix (obsolète, ne pas publier) |
+| `EXPORTS/EP001/EP001_mix.wav` | mixage final (voix + musique + bruitages + ambiance) |
 | `EXPORTS/EP001/EP001_QA.json`, `EP001_validate.json`, `EP001_edit_report.json` | rapports de contrôle |
+| `AUDIO/VOICES/EP001/higgsfield/*`, `voice_selection.json` | prises vocales, provenance, sélection |
 | `EPISODES/EP001/EP001_scene.blend`, `tracks.json`, `sfx_events.json` | scène animée, pistes 2D, 97 bruitages |
 
-### Contrôle qualité (`qa_check.py`, 2026-12-04)
+### Contrôle qualité (`qa_check.py`, 2026-12-04, version FINALE)
 | Contrôle | Résultat |
 |---|---|
 | Résolution / format | OK — 1080×1920, 9:16 |
 | Durée | OK — 76,00 s (cible 75–80, limites 61–89) |
 | Codecs | OK — H.264 yuv420p, AAC 48 kHz |
 | Synchronisation audio/vidéo | OK — 76,00 s / 76,00 s |
-| Loudness / crête | OK — −13,8 LUFS, −1,2 dBTP |
-| **Voix off Nolan** | **ÉCHEC — aucune voix** (HTTP 402, plan gratuit) |
-| Sous-titres | OK (générés ; timing définitif après la voix) |
+| Loudness / crête | OK — −14,0 LUFS, −1,2 dBTP |
+| Voix off officielle | OK — Nolan / Higgsfield / `f6220329…` |
+| Voix calée sur l'image | OK — décalage max 0,00 s |
+| Sous-titres | OK |
 | Continuité du village | OK — `validate_world` ; aucun élément supprimé |
 
-**Verdict : NON PUBLIABLE.** Seul motif : absence de la narration Nolan. Aucune autre voix n'a été utilisée.
-Inspection visuelle (planche de 16 images, 1,5 → 75 s) : titres, bulles « ? / ! / VENEZ ! », étiquettes
-numérotées, fantômes des 3 projets, logo et appel au vote lisibles et dans la zone sûre ; pas de chevauchement.
+**Verdict : PUBLIABLE.** Inspection visuelle (planches 1 → 75 s) : titres, bulles, étiquettes numérotées,
+fantômes des projets, logo et appel au vote lisibles et dans la zone sûre ; marqueur d'aperçu absent ;
+sous-titres synchronisés avec la voix. Le contrôle automatique ne remplace pas l'écoute : à faire par le
+propriétaire avant publication.
 
 ### État du village après l'épisode
 Inchangé par l'épisode : 286 éléments (terrain, rivière, cascade, 280 nature, `bld_0001`, chemin, 3 terrains
 réservés, 5 Mofus). Sauvegardes : `HISTORY/backups/village_after_EP001.blend`, `WORLD/village_backup.blend`,
-`HISTORY/states/state_after_EP001.json`. Vote préparé, **pas encore ouvert** (`pending_vote.status`).
+`HISTORY/states/state_after_EP001.json`. Vote : `pending_vote` « en attente du commentaire gagnant ».
 
 ### Problèmes et solutions
+- Voix ElevenLabs bloquée (402) → voix Higgsfield « Nolan » sur autorisation du propriétaire.
+- Hôtes de fichiers Higgsfield bloqués par le réseau → ajoutés à l'environnement ; téléchargement confirmé par le propriétaire.
+- 7 requêtes refusées par la limite de 6 tâches simultanées (non facturées) → resoumises.
+- Calage des mots faussé par un bruit de 0,04 s en fin de prise (L04) → micro-segments ignorés, chaque
+  ponctuation associée à la pause la plus proche de sa position attendue.
 - Hologrammes délavés / plaques visibles avant apparition → matériaux fantômes par objet + échelle 0,001 avant `_grow`.
 - Trou musical 2–4 s → section « wonder » avancée ; audio rendu déterministe (`reseed`).
 - Logo sans « ! » et appel au vote hors zone sûre → repositionnés (logo y=1255, vote y=1495).
 - Incident de test `nat_0005` → détecté par le validateur, annulé (voir CHANGELOG).
 - Défaut connu non corrigé : légère couture (1–2 px) entre corps et pointe de Braise et Plouf.
-
-### Pour rendre l'épisode publiable
-1. Débloquer la voix Nolan (forfait ElevenLabs payant **ou** génération manuelle dans l'interface web).
-2. `generate_voice.py --episode EP001` (ou `--import …/narration.mp3`).
-3. `edit_video.py --episode EP001` → `PIXELVIL_EP001_FINAL.mp4` (les images rendues sont réutilisées si présentes,
-   sinon relancer `render_episode.py`, ~72 min).
-4. `qa_check.py --episode EP001` → doit afficher PUBLIABLE ; puis `finalize_episode.py --episode EP001`.

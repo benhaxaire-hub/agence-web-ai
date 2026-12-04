@@ -3,7 +3,7 @@
   "world_id": "pixelvil",
   "version": 1,
   "last_validated_episode": "EP001",
-  "updated_at": "2026-12-04T00:00:16+00:00",
+  "updated_at": "2026-12-04T01:59:47+00:00",
   "terrain": {
     "file": "WORLD/terrain_grid.json",
     "seed": 7,
@@ -3940,14 +3940,14 @@
         "site": "site_C"
       }
     ],
-    "status": "vote pas encore ouvert : vidéo non publiable (NON PUBLIABLE)"
+    "status": "en attente du commentaire gagnant"
   },
   "episodes": [
     {
       "episode": "EP001",
       "title": "J'ai créé un village... et vous allez décider de son avenir.",
-      "video_verdict": "NON PUBLIABLE",
-      "closed_at": "2026-12-04T00:00:16+00:00"
+      "video_verdict": "PUBLIABLE",
+      "closed_at": "2026-12-04T01:59:47+00:00"
     }
   ]
 }

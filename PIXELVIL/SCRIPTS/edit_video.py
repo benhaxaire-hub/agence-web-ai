@@ -2,7 +2,7 @@
 
 Usage : python SCRIPTS/edit_video.py --episode EP001
 
-- Si AUDIO/VOICES/<EP>/voice_selection.json existe (voix Nolan générée) -> version FINALE.
+- Si AUDIO/VOICES/<EP>/voice_selection.json existe (voix officielle générée) -> version FINALE.
 - Sinon -> APERÇU SANS VOIX, marqué comme tel à l'image (jamais publiable par erreur).
 
 Chaîne image : ciel pixel (360x640) + rendu Blender RGBA -> agrandissement x3 au plus
@@ -403,7 +403,9 @@ def main():
     voice = None
     drift = []
     if final:
-        voice, words, vend, drift = build_voice(st.load_json(sel_p), total + 15)
+        sel = st.load_json(sel_p)
+        vinfo = sel["voice"]
+        voice, words, vend, drift = build_voice(sel, total + 15)
         total = min(max(total, vend + 3.0), man["max_duration_s"])
     else:
         words = estimate_words(man)
@@ -502,7 +504,8 @@ def main():
     ff.wait()
     st.save_json(outdir / f"{ep}_edit_report.json",
                  {"episode": ep, "version": tag, "output": str(out.relative_to(paths.ROOT)), "duration_s": total,
-                  "frames": nframes, "fps": fps, "voice": "Nolan - Dynamic advertising" if final else None,
+                  "frames": nframes, "fps": fps, "voice": vinfo["name"] if final else None,
+                  "voice_id": vinfo.get("voice_id") if final else None, "voice_provider": vinfo.get("provider") if final else None,
                   "voice_drift_s": drift, "subtitle_chunks": len(chunks)})
     print("OK ->", out)
 

@@ -31,9 +31,20 @@ Ne jamais supprimer d'entrée. Format : date · épisode · modification · rais
 - **Modification** : aucune modification permanente du village pendant l'épisode (scène d'épisode séparée :
   porte animée, hologrammes des 3 projets, cadres au sol, effets — tous temporaires).
 - **Fichiers** : `EPISODES/EP001/*`, `AUDIO/MUSIC/theme_EP001.flac`, `AUDIO/SFX/*`, `EXPORTS/EP001/*`.
-- **Vote préparé** (pas encore ouvert : vidéo non publiée) : 1 boulangerie (site_A) · 2 grande maison (site_B) ·
-  3 moulin au bord de la rivière (site_C).
+- **Vote** : 1 boulangerie (site_A) · 2 grande maison (site_B) · 3 moulin au bord de la rivière (site_C) —
+  ouvert à la publication d'EP001.
 - **Clôture (2026-12-04)** : `finalize_episode.py` → `HISTORY/states/state_after_EP001.json`,
   `HISTORY/backups/village_after_EP001.blend`, `WORLD/village_backup.blend`, manifeste mis à jour.
   `validate_world.py` : OK. Vidéo : `PIXELVIL_EP001_APERCU_SANS_VOIX.mp4` — **NON PUBLIABLE** (voix Nolan
   bloquée, HTTP 402) ; tous les autres contrôles qualité passent.
+
+### 2026-12-04 — Changement de voix officielle (autorisé) et version finale EP001
+- **Modification** : voix officielle ElevenLabs « Nolan - Dynamic advertising » (bloquée, 402) remplacée par
+  Higgsfield « Nolan » (`f6220329-670e-59b3-81c4-3583926c577e`, `text2speech_v2` / `elevenlabs`).
+- **Autorisation** : propriétaire du projet, 2026-12-04 (« Nolan higgsfield »), après avoir été informé que
+  ce n'est pas forcément la même voix. Ancienne configuration archivée dans `VOICE_CONFIG.json > previous_voices`.
+- **Fichiers** : `VOICE_CONFIG.json`, `SCRIPTS/generate_voice.py` (`--import-higgsfield`), `edit_video.py`
+  (voix lue dans la sélection), `qa_check.py` (contrôle par identifiant), `AUDIO/VOICES/EP001/*`,
+  `EXPORTS/EP001/PIXELVIL_EP001_FINAL.mp4/.srt`.
+- **Résultat** : contrôle qualité **PUBLIABLE** ; clôture relancée (`state_after_EP001.json`, sauvegardes).
+  Village inchangé, validation OK.

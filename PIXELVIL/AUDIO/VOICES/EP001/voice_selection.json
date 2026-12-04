@@ -1,0 +1,1023 @@
+{
+  "episode": "EP001",
+  "voice": {
+    "name": "Nolan",
+    "provider": "Higgsfield",
+    "voice_id": "f6220329-670e-59b3-81c4-3583926c577e",
+    "voice_type": "preset",
+    "gender": "male",
+    "source": "Voix préréglée Higgsfield (list_voices), extrait : d1xarpci4ikg0w.cloudfront.net/audio_voice/f6220329-670e-59b3-81c4-3583926c577e/preview-0210a5fa5982b348.mp3",
+    "language_used": "fr (texte français ; aucun paramètre de langue exposé par le modèle)",
+    "verified_on": "2026-12-04",
+    "verified_how": "list_voices (Higgsfield) : une seule voix nommée « Nolan » sur 115 voix listées.",
+    "identity_note": "Voix DISTINCTE de « Nolan - Dynamic advertising » d'ElevenLabs (xIS5V9lKfJu3LtLnlTVI) : même prénom, aucune preuve que ce soit le même timbre. Ne pas confondre."
+  },
+  "model": {
+    "tool": "Higgsfield generate_audio / generate_audio_batch",
+    "model_id": "text2speech_v2",
+    "variant": "elevenlabs",
+    "parameters_exposed": [
+      "variant",
+      "voice_type",
+      "voice_id",
+      "prompt (texte)"
+    ],
+    "note": "Ce modèle n'expose AUCUN réglage de stabilité / style / vitesse / langue : ne pas en inventer. L'interprétation passe par la ponctuation du texte."
+  },
+  "mode": "higgsfield",
+  "lines": [
+    {
+      "id": "L01",
+      "text": "J'ai décidé de créer un village... mais il y a un problème !",
+      "cue": 0.3,
+      "slot": 4.25,
+      "chosen": "higgsfield/L01_take1.mp3",
+      "job_id": "46c8e883-130c-42e2-89b8-7ba94a483b72",
+      "duration": 3.709,
+      "words": [
+        {
+          "w": "J'ai",
+          "t0": 0.0,
+          "t1": 0.266
+        },
+        {
+          "w": "décidé",
+          "t0": 0.266,
+          "t1": 0.639
+        },
+        {
+          "w": "de",
+          "t0": 0.639,
+          "t1": 0.798
+        },
+        {
+          "w": "créer",
+          "t0": 0.798,
+          "t1": 1.117
+        },
+        {
+          "w": "un",
+          "t0": 1.117,
+          "t1": 1.277
+        },
+        {
+          "w": "village...",
+          "t0": 1.277,
+          "t1": 1.862
+        },
+        {
+          "w": "mais",
+          "t0": 2.302,
+          "t1": 2.572
+        },
+        {
+          "w": "il",
+          "t0": 2.572,
+          "t1": 2.735
+        },
+        {
+          "w": "y",
+          "t0": 2.735,
+          "t1": 2.843
+        },
+        {
+          "w": "a",
+          "t0": 2.843,
+          "t1": 2.951
+        },
+        {
+          "w": "un",
+          "t0": 2.951,
+          "t1": 3.114
+        },
+        {
+          "w": "problème !",
+          "t0": 3.114,
+          "t1": 3.709
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield/L01_take1.mp3",
+          "duration": 3.709
+        },
+        {
+          "file": "higgsfield/L01_take2.mp3",
+          "duration": 3.474
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "text": "Je ne vais pas décider de ce qui va s'y passer !",
+      "cue": 4.8,
+      "slot": 3.35,
+      "chosen": "higgsfield/L02_take1.mp3",
+      "job_id": "9f3d2995-b428-4c5d-9512-c17c6bcc21a8",
+      "duration": 2.194,
+      "words": [
+        {
+          "w": "Je",
+          "t0": 0.0,
+          "t1": 0.134
+        },
+        {
+          "w": "ne",
+          "t0": 0.134,
+          "t1": 0.269
+        },
+        {
+          "w": "vais",
+          "t0": 0.269,
+          "t1": 0.493
+        },
+        {
+          "w": "pas",
+          "t0": 0.493,
+          "t1": 0.672
+        },
+        {
+          "w": "décider",
+          "t0": 0.672,
+          "t1": 1.03
+        },
+        {
+          "w": "de",
+          "t0": 1.03,
+          "t1": 1.164
+        },
+        {
+          "w": "ce",
+          "t0": 1.164,
+          "t1": 1.299
+        },
+        {
+          "w": "qui",
+          "t0": 1.299,
+          "t1": 1.478
+        },
+        {
+          "w": "va",
+          "t0": 1.478,
+          "t1": 1.612
+        },
+        {
+          "w": "s'y",
+          "t0": 1.612,
+          "t1": 1.791
+        },
+        {
+          "w": "passer !",
+          "t0": 1.791,
+          "t1": 2.194
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield/L02_take1.mp3",
+          "duration": 2.194
+        },
+        {
+          "file": "higgsfield/L02_take2.mp3",
+          "duration": 2.116
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "text": "Ce village va appartenir à vous tous !",
+      "cue": 8.4,
+      "slot": 3.35,
+      "chosen": "higgsfield/L03_take1.mp3",
+      "job_id": "9268d089-082a-40cb-9347-e18aee84ac23",
+      "duration": 2.273,
+      "words": [
+        {
+          "w": "Ce",
+          "t0": 0.0,
+          "t1": 0.175
+        },
+        {
+          "w": "village",
+          "t0": 0.175,
+          "t1": 0.641
+        },
+        {
+          "w": "va",
+          "t0": 0.641,
+          "t1": 0.816
+        },
+        {
+          "w": "appartenir",
+          "t0": 0.816,
+          "t1": 1.457
+        },
+        {
+          "w": "à",
+          "t0": 1.457,
+          "t1": 1.573
+        },
+        {
+          "w": "vous",
+          "t0": 1.573,
+          "t1": 1.865
+        },
+        {
+          "w": "tous !",
+          "t0": 1.865,
+          "t1": 2.273
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield/L03_take1.mp3",
+          "duration": 2.273
+        },
+        {
+          "file": "higgsfield/L03_take2.mp3",
+          "duration": 2.194
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "text": "Ici, les habitants ne sont pas des humains. Ce sont des petites créatures appelées les Mofus !",
+      "cue": 12.0,
+      "slot": 6.95,
+      "chosen": "higgsfield/L04_take2.mp3",
+      "job_id": "aff3237a-a9a2-4ae8-bde6-8662d80057aa",
+      "duration": 6.269,
+      "words": [
+        {
+          "w": "Ici,",
+          "t0": 0.0,
+          "t1": 0.499
+        },
+        {
+          "w": "les",
+          "t0": 0.87,
+          "t1": 1.029
+        },
+        {
+          "w": "habitants",
+          "t0": 1.029,
+          "t1": 1.427
+        },
+        {
+          "w": "ne",
+          "t0": 1.427,
+          "t1": 1.547
+        },
+        {
+          "w": "sont",
+          "t0": 1.547,
+          "t1": 1.746
+        },
+        {
+          "w": "pas",
+          "t0": 1.746,
+          "t1": 1.905
+        },
+        {
+          "w": "des",
+          "t0": 1.905,
+          "t1": 2.065
+        },
+        {
+          "w": "humains.",
+          "t0": 2.065,
+          "t1": 2.423
+        },
+        {
+          "w": "Ce",
+          "t0": 3.012,
+          "t1": 3.159
+        },
+        {
+          "w": "sont",
+          "t0": 3.159,
+          "t1": 3.404
+        },
+        {
+          "w": "des",
+          "t0": 3.404,
+          "t1": 3.6
+        },
+        {
+          "w": "petites",
+          "t0": 3.6,
+          "t1": 3.993
+        },
+        {
+          "w": "créatures",
+          "t0": 3.993,
+          "t1": 4.483
+        },
+        {
+          "w": "appelées",
+          "t0": 4.483,
+          "t1": 4.925
+        },
+        {
+          "w": "les",
+          "t0": 4.925,
+          "t1": 5.121
+        },
+        {
+          "w": "Mofus !",
+          "t0": 5.121,
+          "t1": 5.513
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield/L04_take1.mp3",
+          "duration": 5.486
+        },
+        {
+          "file": "higgsfield/L04_take2.mp3",
+          "duration": 6.269
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "text": "Et chaque personne qui s'abonne pourra avoir son propre Mofu dans le village !",
+      "cue": 19.2,
+      "slot": 5.85,
+      "chosen": "higgsfield/L05_take2.mp3",
+      "job_id": "abd4a4f3-ffdb-4150-a373-5dfdb7cf39d6",
+      "duration": 4.206,
+      "words": [
+        {
+          "w": "Et",
+          "t0": 0.0,
+          "t1": 0.16
+        },
+        {
+          "w": "chaque",
+          "t0": 0.16,
+          "t1": 0.532
+        },
+        {
+          "w": "personne",
+          "t0": 0.532,
+          "t1": 1.012
+        },
+        {
+          "w": "qui",
+          "t0": 1.012,
+          "t1": 1.224
+        },
+        {
+          "w": "s'abonne",
+          "t0": 1.224,
+          "t1": 1.704
+        },
+        {
+          "w": "pourra",
+          "t0": 1.704,
+          "t1": 2.076
+        },
+        {
+          "w": "avoir",
+          "t0": 2.076,
+          "t1": 2.396
+        },
+        {
+          "w": "son",
+          "t0": 2.396,
+          "t1": 2.609
+        },
+        {
+          "w": "propre",
+          "t0": 2.609,
+          "t1": 2.981
+        },
+        {
+          "w": "Mofu",
+          "t0": 2.981,
+          "t1": 3.247
+        },
+        {
+          "w": "dans",
+          "t0": 3.247,
+          "t1": 3.514
+        },
+        {
+          "w": "le",
+          "t0": 3.514,
+          "t1": 3.673
+        },
+        {
+          "w": "village !",
+          "t0": 3.673,
+          "t1": 4.206
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield/L05_take1.mp3",
+          "duration": 4.127
+        },
+        {
+          "file": "higgsfield/L05_take2.mp3",
+          "duration": 4.206
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "text": "Pour l'instant, il n'y a presque rien. Juste une forêt, une rivière et quelques petites créatures qui attendent de trouver leur place !",
+      "cue": 25.3,
+      "slot": 9.45,
+      "chosen": "higgsfield/L06_take1.mp3",
+      "job_id": "dc5df31b-dd1b-4790-b7cc-b5a35d1ec9d0",
+      "duration": 7.628,
+      "words": [
+        {
+          "w": "Pour",
+          "t0": 0.0,
+          "t1": 0.548
+        },
+        {
+          "w": "l'instant,",
+          "t0": 0.548,
+          "t1": 1.753
+        },
+        {
+          "w": "il",
+          "t0": 2.281,
+          "t1": 2.41
+        },
+        {
+          "w": "n'y",
+          "t0": 2.41,
+          "t1": 2.581
+        },
+        {
+          "w": "a",
+          "t0": 2.581,
+          "t1": 2.667
+        },
+        {
+          "w": "presque",
+          "t0": 2.667,
+          "t1": 3.011
+        },
+        {
+          "w": "rien.",
+          "t0": 3.011,
+          "t1": 3.268
+        },
+        {
+          "w": "Juste",
+          "t0": 3.592,
+          "t1": 3.888
+        },
+        {
+          "w": "une",
+          "t0": 3.888,
+          "t1": 4.086
+        },
+        {
+          "w": "forêt,",
+          "t0": 4.086,
+          "t1": 4.431
+        },
+        {
+          "w": "une",
+          "t0": 4.641,
+          "t1": 4.79
+        },
+        {
+          "w": "rivière",
+          "t0": 4.79,
+          "t1": 5.089
+        },
+        {
+          "w": "et",
+          "t0": 5.089,
+          "t1": 5.201
+        },
+        {
+          "w": "quelques",
+          "t0": 5.201,
+          "t1": 5.537
+        },
+        {
+          "w": "petites",
+          "t0": 5.537,
+          "t1": 5.835
+        },
+        {
+          "w": "créatures",
+          "t0": 5.835,
+          "t1": 6.209
+        },
+        {
+          "w": "qui",
+          "t0": 6.209,
+          "t1": 6.358
+        },
+        {
+          "w": "attendent",
+          "t0": 6.358,
+          "t1": 6.732
+        },
+        {
+          "w": "de",
+          "t0": 6.732,
+          "t1": 6.844
+        },
+        {
+          "w": "trouver",
+          "t0": 6.844,
+          "t1": 7.142
+        },
+        {
+          "w": "leur",
+          "t0": 7.142,
+          "t1": 7.329
+        },
+        {
+          "w": "place !",
+          "t0": 7.329,
+          "t1": 7.628
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield/L06_take1.mp3",
+          "duration": 7.628
+        },
+        {
+          "file": "higgsfield/L06_take2.mp3",
+          "duration": 7.001
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "text": "Mais ce village va grandir grâce à vous !",
+      "cue": 35.0,
+      "slot": 5.25,
+      "chosen": "higgsfield/L07_take1.mp3",
+      "job_id": "ac18e646-7f25-4f94-b941-2cbd6ce25c31",
+      "duration": 2.351,
+      "words": [
+        {
+          "w": "Mais",
+          "t0": 0.0,
+          "t1": 0.28
+        },
+        {
+          "w": "ce",
+          "t0": 0.28,
+          "t1": 0.448
+        },
+        {
+          "w": "village",
+          "t0": 0.448,
+          "t1": 0.896
+        },
+        {
+          "w": "va",
+          "t0": 0.896,
+          "t1": 1.064
+        },
+        {
+          "w": "grandir",
+          "t0": 1.064,
+          "t1": 1.511
+        },
+        {
+          "w": "grâce",
+          "t0": 1.511,
+          "t1": 1.847
+        },
+        {
+          "w": "à",
+          "t0": 1.847,
+          "t1": 1.959
+        },
+        {
+          "w": "vous !",
+          "t0": 1.959,
+          "t1": 2.351
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield/L07_take1.mp3",
+          "duration": 2.351
+        },
+        {
+          "file": "higgsfield/L07_take2.mp3",
+          "duration": 2.194
+        }
+      ]
+    },
+    {
+      "id": "L08",
+      "text": "Chaque semaine, je réaliserai l'idée qui aura obtenu le plus de likes dans les commentaires !",
+      "cue": 40.5,
+      "slot": 7.05,
+      "chosen": "higgsfield/L08_take2.mp3",
+      "job_id": "0834f8f5-7156-42b6-b32f-f3247bb7d5bf",
+      "duration": 4.519,
+      "words": [
+        {
+          "w": "Chaque",
+          "t0": 0.0,
+          "t1": 0.337
+        },
+        {
+          "w": "semaine,",
+          "t0": 0.337,
+          "t1": 0.769
+        },
+        {
+          "w": "je",
+          "t0": 0.769,
+          "t1": 0.913
+        },
+        {
+          "w": "réaliserai",
+          "t0": 0.913,
+          "t1": 1.442
+        },
+        {
+          "w": "l'idée",
+          "t0": 1.442,
+          "t1": 1.779
+        },
+        {
+          "w": "qui",
+          "t0": 1.779,
+          "t1": 1.971
+        },
+        {
+          "w": "aura",
+          "t0": 1.971,
+          "t1": 2.212
+        },
+        {
+          "w": "obtenu",
+          "t0": 2.212,
+          "t1": 2.548
+        },
+        {
+          "w": "le",
+          "t0": 2.548,
+          "t1": 2.692
+        },
+        {
+          "w": "plus",
+          "t0": 2.692,
+          "t1": 2.933
+        },
+        {
+          "w": "de",
+          "t0": 2.933,
+          "t1": 3.077
+        },
+        {
+          "w": "likes",
+          "t0": 3.077,
+          "t1": 3.365
+        },
+        {
+          "w": "dans",
+          "t0": 3.365,
+          "t1": 3.606
+        },
+        {
+          "w": "les",
+          "t0": 3.606,
+          "t1": 3.798
+        },
+        {
+          "w": "commentaires !",
+          "t0": 3.798,
+          "t1": 4.519
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield/L08_take1.mp3",
+          "duration": 4.284
+        },
+        {
+          "file": "higgsfield/L08_take2.mp3",
+          "duration": 4.519
+        }
+      ]
+    },
+    {
+      "id": "L09",
+      "text": "Alors, pour commencer, qu'est-ce qu'on construit ?",
+      "cue": 47.8,
+      "slot": 5.15,
+      "chosen": "higgsfield/L09_take1.mp3",
+      "job_id": "5de922dc-cc17-4636-9a17-30fa4c8a3a73",
+      "duration": 2.429,
+      "words": [
+        {
+          "w": "Alors,",
+          "t0": 0.0,
+          "t1": 0.333
+        },
+        {
+          "w": "pour",
+          "t0": 0.333,
+          "t1": 0.572
+        },
+        {
+          "w": "commencer,",
+          "t0": 0.572,
+          "t1": 1.096
+        },
+        {
+          "w": "qu'est-ce",
+          "t0": 1.096,
+          "t1": 1.572
+        },
+        {
+          "w": "qu'on",
+          "t0": 1.572,
+          "t1": 1.858
+        },
+        {
+          "w": "construit ?",
+          "t0": 1.858,
+          "t1": 2.429
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield/L09_take1.mp3",
+          "duration": 2.429
+        },
+        {
+          "file": "higgsfield/L09_take2.mp3",
+          "duration": 1.959
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "text": "Une boulangerie pour nourrir les Mofus ?",
+      "cue": 53.2,
+      "slot": 3.35,
+      "chosen": "higgsfield/L10_take1.mp3",
+      "job_id": "b8f4f18a-3483-4e57-bc1a-65956bcbc61a",
+      "duration": 2.273,
+      "words": [
+        {
+          "w": "Une",
+          "t0": 0.0,
+          "t1": 0.222
+        },
+        {
+          "w": "boulangerie",
+          "t0": 0.222,
+          "t1": 0.887
+        },
+        {
+          "w": "pour",
+          "t0": 0.887,
+          "t1": 1.164
+        },
+        {
+          "w": "nourrir",
+          "t0": 1.164,
+          "t1": 1.607
+        },
+        {
+          "w": "les",
+          "t0": 1.607,
+          "t1": 1.829
+        },
+        {
+          "w": "Mofus ?",
+          "t0": 1.829,
+          "t1": 2.273
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield/L10_take1.mp3",
+          "duration": 2.273
+        },
+        {
+          "file": "higgsfield/L10_take2.mp3",
+          "duration": 2.116
+        }
+      ]
+    },
+    {
+      "id": "L11",
+      "text": "Une grande maison pour les accueillir ?",
+      "cue": 56.8,
+      "slot": 3.25,
+      "chosen": "higgsfield/L11_take1.mp3",
+      "job_id": "9fdee257-05d7-4b60-ba75-6de8e32b2988",
+      "duration": 2.116,
+      "words": [
+        {
+          "w": "Une",
+          "t0": 0.0,
+          "t1": 0.212
+        },
+        {
+          "w": "grande",
+          "t0": 0.212,
+          "t1": 0.582
+        },
+        {
+          "w": "maison",
+          "t0": 0.582,
+          "t1": 0.952
+        },
+        {
+          "w": "pour",
+          "t0": 0.952,
+          "t1": 1.217
+        },
+        {
+          "w": "les",
+          "t0": 1.217,
+          "t1": 1.428
+        },
+        {
+          "w": "accueillir ?",
+          "t0": 1.428,
+          "t1": 2.116
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield/L11_take1.mp3",
+          "duration": 2.116
+        },
+        {
+          "file": "higgsfield/L11_take2.mp3",
+          "duration": 1.959
+        }
+      ]
+    },
+    {
+      "id": "L12",
+      "text": "Ou un moulin au bord de la rivière ?",
+      "cue": 60.3,
+      "slot": 5.25,
+      "chosen": "higgsfield/L12_take2.mp3",
+      "job_id": "75554554-51ce-492a-908e-11324f497b20",
+      "duration": 2.116,
+      "words": [
+        {
+          "w": "Ou",
+          "t0": 0.0,
+          "t1": 0.172
+        },
+        {
+          "w": "un",
+          "t0": 0.172,
+          "t1": 0.343
+        },
+        {
+          "w": "moulin",
+          "t0": 0.343,
+          "t1": 0.743
+        },
+        {
+          "w": "au",
+          "t0": 0.743,
+          "t1": 0.915
+        },
+        {
+          "w": "bord",
+          "t0": 0.915,
+          "t1": 1.201
+        },
+        {
+          "w": "de",
+          "t0": 1.201,
+          "t1": 1.372
+        },
+        {
+          "w": "la",
+          "t0": 1.372,
+          "t1": 1.544
+        },
+        {
+          "w": "rivière ?",
+          "t0": 1.544,
+          "t1": 2.116
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield/L12_take1.mp3",
+          "duration": 2.038
+        },
+        {
+          "file": "higgsfield/L12_take2.mp3",
+          "duration": 2.116
+        }
+      ]
+    },
+    {
+      "id": "L13",
+      "text": "C'est vous qui décidez !",
+      "cue": 65.8,
+      "slot": 2.95,
+      "chosen": "higgsfield/L13_take1.mp3",
+      "job_id": "cf0c8cac-5ad8-410e-9ade-b8f076ac5750",
+      "duration": 1.411,
+      "words": [
+        {
+          "w": "C'est",
+          "t0": 0.0,
+          "t1": 0.339
+        },
+        {
+          "w": "vous",
+          "t0": 0.339,
+          "t1": 0.621
+        },
+        {
+          "w": "qui",
+          "t0": 0.621,
+          "t1": 0.846
+        },
+        {
+          "w": "décidez !",
+          "t0": 0.846,
+          "t1": 1.411
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield/L13_take1.mp3",
+          "duration": 1.411
+        },
+        {
+          "file": "higgsfield/L13_take2.mp3",
+          "duration": 1.411
+        }
+      ]
+    },
+    {
+      "id": "L14",
+      "text": "Bienvenue à Pixelvil !",
+      "cue": 69.0,
+      "slot": 4.75,
+      "chosen": "higgsfield/L14_take2.mp3",
+      "job_id": "9eaf22a1-4032-4132-9ee5-e34e357d15de",
+      "duration": 2.194,
+      "words": [
+        {
+          "w": "Bienvenue",
+          "t0": 0.0,
+          "t1": 0.737
+        },
+        {
+          "w": "à",
+          "t0": 0.737,
+          "t1": 0.884
+        },
+        {
+          "w": "Pixelvil !",
+          "t0": 0.884,
+          "t1": 1.694
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield/L14_take1.mp3",
+          "duration": 1.881
+        },
+        {
+          "file": "higgsfield/L14_take2.mp3",
+          "duration": 2.194
+        }
+      ]
+    }
+  ]
+}

@@ -13,8 +13,7 @@ cd PIXELVIL && export PV=/opt/pixelvil-venv/bin/python
 python3 -m venv /opt/pixelvil-venv
 /opt/pixelvil-venv/bin/pip install bpy==5.3.0 numpy pillow scipy
 ```
-Prérequis : `ffmpeg`/`ffprobe` dans le PATH. Clé ElevenLabs : `export ELEVENLABS_API_KEY=...`
-(jamais dans un fichier). Les images rendues (`RENDERS/*/frames`) ne sont pas dans Git : les régénérer
+Prérequis : `ffmpeg`/`ffprobe` dans le PATH ; connecteur Higgsfield pour la voix (aucune clé dans un fichier). Les images rendues (`RENDERS/*/frames`) ne sont pas dans Git : les régénérer
 avec l'étape 6 si besoin.
 
 ## 1. Début de session (obligatoire)
@@ -95,23 +94,25 @@ $PV SCRIPTS/render_episode.py --episode EP002 > RENDERS/EP002/render_log.txt 2>&
 ```
 Reprise automatique si interrompu. Option `--start/--end` pour une plage.
 
-## 7. Voix off Nolan (ElevenLabs)
+## 7. Voix off — Nolan (Higgsfield)
 
+Voix **exclusive** depuis le 2026-12-04 : preset Higgsfield « Nolan » `f6220329-670e-59b3-81c4-3583926c577e`,
+modèle `text2speech_v2`, variante `elevenlabs` (`VOICE_CONFIG.json`). Ne jamais en changer sans autorisation.
+
+1. Générer avec les outils Higgsfield (`generate_audio_batch`) : une requête par réplique **et** par prise
+   (2 prises), `prompt` = texte EXACT de `episode.json`, `voice_type preset`, `voice_id` ci-dessus,
+   `use_unlim false`. Limite : 6 tâches simultanées (resoumettre les refus « Rate limit », non facturés).
+   Attendre avec `jobs_wait`. Coût : 0,3 crédit par prise.
+2. Télécharger chaque résultat dans `AUDIO/VOICES/EP002/higgsfield/Lxx_takeN.mp3` et écrire `jobs.json`
+   (modèle : `AUDIO/VOICES/EP001/higgsfield/jobs.json`, avec `job_id`, `file`, `duration`).
+3. Importer :
 ```bash
-$PV SCRIPTS/generate_voice.py --check                 # vérifie l'accès à la voix officielle
-$PV SCRIPTS/generate_voice.py --episode EP002         # 2 prises par réplique + horodatage
+$PV SCRIPTS/generate_voice.py --episode EP002 --import-higgsfield
 ```
-- Voix **exclusive** : « Nolan - Dynamic advertising », `xIS5V9lKfJu3LtLnlTVI` (`VOICE_CONFIG.json`).
-  Le script refuse toute autre voix et s'arrête en cas d'erreur (aucun repli).
-- Les répliques suivent le texte exact de `episode.json`. Pas d'accélération artificielle (speed 1.0) :
-  la durée s'ajuste par les repères `cue` et les pauses.
-- Écouter les prises (`AUDIO/VOICES/EP002/Lxx_takeN.mp3`) ; pour imposer une prise, modifier `chosen`
-  dans `voice_selection.json`. Une fois des réglages validés à l'écoute, les inscrire dans
-  `VOICE_CONFIG.json > validated_history`.
-- **Plan gratuit (402)** : générer dans l'interface web ElevenLabs avec la même voix et les mêmes réglages,
-  en laissant ~0,5 s de silence entre les répliques, enregistrer dans `AUDIO/VOICES/EP002/manual/`, puis
-  `$PV SCRIPTS/generate_voice.py --episode EP002 --import AUDIO/VOICES/EP002/manual/narration.mp3`
-  (sous-titres alors calés proportionnellement, moins précis qu'avec l'API).
+   Choix automatique de la prise qui tient dans son créneau ; mots calés sur les pauses réelles puis
+   proportionnellement (pas d'horodatage fourni par Higgsfield). Pour imposer une prise : `chosen` dans
+   `voice_selection.json`.
+- Ancien mode ElevenLabs (`--check`, `--episode`) : désactivé tant que `VOICE_CONFIG.json` désigne Higgsfield.
 
 ## 8. Musique et bruitages
 
@@ -138,7 +139,7 @@ $PV SCRIPTS/qa_check.py --episode EP002
 ```
 Résolution 1080×1920, 9:16, durée 61–89 s (cible 75–80), H.264/AAC 48 kHz, synchro audio/vidéo,
 −14 LUFS ±1, crête ≤ −1 dBTP, voix Nolan présente, sous-titres, continuité du village, éléments
-précédents conservés. Verdict **PUBLIABLE** seulement si tout passe. Regarder aussi la vidéo en entier
+précédents conservés (dont la voix : identifiant de `VOICE_CONFIG.json`). Verdict **PUBLIABLE** seulement si tout passe. Regarder aussi la vidéo en entier
 (animations, cohérence graphique, lisibilité des sous-titres, mixage).
 
 ## 11. Clôture

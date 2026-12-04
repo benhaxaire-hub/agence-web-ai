@@ -1,5 +1,7 @@
 # Voix EP001
 
-État 2026-12-03 : **non générée** — ElevenLabs renvoie 402 (voix de bibliothèque interdite via l API en offre gratuite).
-Aucune autre voix n a été utilisée. Dès déblocage : `python SCRIPTS/generate_voice.py --episode EP001` puis `python SCRIPTS/edit_video.py --episode EP001`.
-Import manuel possible : déposer la narration dans `manual/` puis `--import` (voir PRODUCTION_GUIDE.md § 7).
+- 2026-12-03 : ElevenLabs « Nolan - Dynamic advertising » bloquée (HTTP 402, compte gratuit). Aucune voix utilisée.
+- 2026-12-04 : voix officielle remplacée, **avec l'autorisation du propriétaire**, par « Nolan » de Higgsfield
+  (`f6220329-670e-59b3-81c4-3583926c577e`, `text2speech_v2` / `elevenlabs`).
+- `higgsfield/` : 28 prises (14 répliques × 2) + `jobs.json` (job Higgsfield de chaque fichier).
+- `voice_selection.json` : prise retenue par réplique et horodatage des mots (pauses détectées + proportionnel).
