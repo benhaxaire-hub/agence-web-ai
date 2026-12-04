@@ -27,7 +27,9 @@ def main():
     state["last_validated_episode"] = ep
     state["updated_at"] = st.now_iso()
     if man.get("vote"):
-        state["pending_vote"] = {"asked_in": ep, **man["vote"], "status": "en attente du commentaire gagnant"}
+        status = ("en attente du commentaire gagnant" if qa["verdict"] == "PUBLIABLE"
+                  else "vote pas encore ouvert : vidéo non publiable (" + qa["verdict"] + ")")
+        state["pending_vote"] = {"asked_in": ep, **man["vote"], "status": status}
     entry = {"episode": ep, "title": man["title"], "video_verdict": qa["verdict"], "closed_at": st.now_iso()}
     state["episodes"] = [e for e in state["episodes"] if e["episode"] != ep] + [entry]
     st.save_json(paths.VILLAGE_STATE, state)

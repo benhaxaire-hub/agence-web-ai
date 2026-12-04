@@ -31,4 +31,9 @@ Ne jamais supprimer d'entrée. Format : date · épisode · modification · rais
 - **Modification** : aucune modification permanente du village pendant l'épisode (scène d'épisode séparée :
   porte animée, hologrammes des 3 projets, cadres au sol, effets — tous temporaires).
 - **Fichiers** : `EPISODES/EP001/*`, `AUDIO/MUSIC/theme_EP001.flac`, `AUDIO/SFX/*`, `EXPORTS/EP001/*`.
-- **Vote ouvert** : 1 boulangerie (site_A) · 2 grande maison (site_B) · 3 moulin au bord de la rivière (site_C).
+- **Vote préparé** (pas encore ouvert : vidéo non publiée) : 1 boulangerie (site_A) · 2 grande maison (site_B) ·
+  3 moulin au bord de la rivière (site_C).
+- **Clôture (2026-12-04)** : `finalize_episode.py` → `HISTORY/states/state_after_EP001.json`,
+  `HISTORY/backups/village_after_EP001.blend`, `WORLD/village_backup.blend`, manifeste mis à jour.
+  `validate_world.py` : OK. Vidéo : `PIXELVIL_EP001_APERCU_SANS_VOIX.mp4` — **NON PUBLIABLE** (voix Nolan
+  bloquée, HTTP 402) ; tous les autres contrôles qualité passent.

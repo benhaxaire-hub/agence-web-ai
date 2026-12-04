@@ -1,7 +1,7 @@
 # EP001 — RAPPORT DE PRODUCTION
 
 **Titre** : « J'ai créé un village... et vous allez décider de son avenir. »
-**Date** : 2026-12-03 · **Statut** : voir § 10 (contrôle qualité)
+**Date** : 2026-12-03 · **Statut** : APERÇU SANS VOIX — **NON PUBLIABLE** (voix Nolan bloquée, voir § 9–10)
 **Demande communautaire** : aucune (épisode de lancement).
 
 ## 1. Scénario (réalisé)
@@ -55,4 +55,48 @@ stability 0.32 / similarity 0.8 / style 0.55 / speaker boost / speed 1.0 (propos
 **Non générée** : HTTP 402 « Free users cannot use library voices via the API ». Aucune autre voix utilisée.
 
 ## 10. Fichiers générés et contrôle qualité
-_(complété après export — voir ci-dessous)_
+
+### Fichiers générés
+| Fichier | Contenu |
+|---|---|
+| `RENDERS/EP001/frames/0001–1824.png` | 1 824 images 360×640 (Cycles CPU, 4 282 s, ~2,3 s/image) — hors Git, régénérables |
+| `EXPORTS/EP001/PIXELVIL_EP001_APERCU_SANS_VOIX.mp4` | 1080×1920, 76,0 s, H.264 CRF 17 + AAC 48 kHz, marqué « APERÇU SANS VOIX — NE PAS PUBLIER » |
+| `EXPORTS/EP001/PIXELVIL_EP001_APERCU_SANS_VOIX.srt` | sous-titres (texte exact du script, timing estimé faute de voix) |
+| `EXPORTS/EP001/EP001_mix.wav` | mixage final (musique + bruitages + ambiance, sans voix) |
+| `EXPORTS/EP001/EP001_QA.json`, `EP001_validate.json`, `EP001_edit_report.json` | rapports de contrôle |
+| `EPISODES/EP001/EP001_scene.blend`, `tracks.json`, `sfx_events.json` | scène animée, pistes 2D, 97 bruitages |
+
+### Contrôle qualité (`qa_check.py`, 2026-12-04)
+| Contrôle | Résultat |
+|---|---|
+| Résolution / format | OK — 1080×1920, 9:16 |
+| Durée | OK — 76,00 s (cible 75–80, limites 61–89) |
+| Codecs | OK — H.264 yuv420p, AAC 48 kHz |
+| Synchronisation audio/vidéo | OK — 76,00 s / 76,00 s |
+| Loudness / crête | OK — −13,8 LUFS, −1,2 dBTP |
+| **Voix off Nolan** | **ÉCHEC — aucune voix** (HTTP 402, plan gratuit) |
+| Sous-titres | OK (générés ; timing définitif après la voix) |
+| Continuité du village | OK — `validate_world` ; aucun élément supprimé |
+
+**Verdict : NON PUBLIABLE.** Seul motif : absence de la narration Nolan. Aucune autre voix n'a été utilisée.
+Inspection visuelle (planche de 16 images, 1,5 → 75 s) : titres, bulles « ? / ! / VENEZ ! », étiquettes
+numérotées, fantômes des 3 projets, logo et appel au vote lisibles et dans la zone sûre ; pas de chevauchement.
+
+### État du village après l'épisode
+Inchangé par l'épisode : 286 éléments (terrain, rivière, cascade, 280 nature, `bld_0001`, chemin, 3 terrains
+réservés, 5 Mofus). Sauvegardes : `HISTORY/backups/village_after_EP001.blend`, `WORLD/village_backup.blend`,
+`HISTORY/states/state_after_EP001.json`. Vote préparé, **pas encore ouvert** (`pending_vote.status`).
+
+### Problèmes et solutions
+- Hologrammes délavés / plaques visibles avant apparition → matériaux fantômes par objet + échelle 0,001 avant `_grow`.
+- Trou musical 2–4 s → section « wonder » avancée ; audio rendu déterministe (`reseed`).
+- Logo sans « ! » et appel au vote hors zone sûre → repositionnés (logo y=1255, vote y=1495).
+- Incident de test `nat_0005` → détecté par le validateur, annulé (voir CHANGELOG).
+- Défaut connu non corrigé : légère couture (1–2 px) entre corps et pointe de Braise et Plouf.
+
+### Pour rendre l'épisode publiable
+1. Débloquer la voix Nolan (forfait ElevenLabs payant **ou** génération manuelle dans l'interface web).
+2. `generate_voice.py --episode EP001` (ou `--import …/narration.mp3`).
+3. `edit_video.py --episode EP001` → `PIXELVIL_EP001_FINAL.mp4` (les images rendues sont réutilisées si présentes,
+   sinon relancer `render_episode.py`, ~72 min).
+4. `qa_check.py --episode EP001` → doit afficher PUBLIABLE ; puis `finalize_episode.py --episode EP001`.

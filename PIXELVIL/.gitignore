@@ -6,3 +6,4 @@ __pycache__/
 *.blend1
 .venv/
 RENDERS/*/render_log.txt
+EXPORTS/*/*_mix_raw.wav

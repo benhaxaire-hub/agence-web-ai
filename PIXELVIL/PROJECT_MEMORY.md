@@ -215,8 +215,27 @@ plafonnée à 89 s.
 
 ## 14. État actuel du projet
 
-Voir la fin du fichier (§ 15), mise à jour en fin de session.
+- **Monde** : genèse faite et figée (286 éléments). Dernière version validée du village :
+  `HISTORY/backups/village_after_EP001.blend` = `WORLD/village_backup.blend` (validation OK le 2026-12-04).
+- **EP001** : rendu complet (1 824 images), musique, bruitages, montage, sous-titres et export faits.
+  Vidéo existante : `EXPORTS/EP001/PIXELVIL_EP001_APERCU_SANS_VOIX.mp4` — **NON PUBLIABLE** (voix absente).
+  Tous les autres contrôles qualité passent.
+- **Voix Nolan** : identifiant vérifié `xIS5V9lKfJu3LtLnlTVI`, mais l'API renvoie HTTP 402 (voix de bibliothèque
+  interdite aux comptes gratuits). Aucune autre voix utilisée. Réglages vocaux proposés, non validés à l'écoute.
+- **Vote** : préparé (1 boulangerie / 2 grande maison / 3 moulin), pas encore ouvert.
+- **Abonnés** : aucun CSV fourni ; `add_character.py` testé dans une copie (déduplication OK).
 
 ## 15. ÉTAT ACTUEL & PROCHAINE TÂCHE
 
-_(section mise à jour en fin de session — voir ci-dessous)_
+**Bloquant (intervention du propriétaire)** : rendre la voix Nolan disponible —
+A) forfait ElevenLabs payant (Starter ou plus) sur le compte connecté, ou
+B) générer la narration EP001 à la main dans l'interface ElevenLabs avec « Nolan - Dynamic advertising »
+(texte et réglages : `EPISODES/EP001/episode.json`, `VOICE_CONFIG.json`), une pause ~0,5 s entre répliques,
+déposer le fichier dans `AUDIO/VOICES/EP001/manual/narration.mp3`.
+
+**Prochaine tâche** : `generate_voice.py --check` → `generate_voice.py --episode EP001` (ou `--import`) →
+écouter et valider les réglages (`VOICE_CONFIG.json > validated_history`) → `edit_video.py --episode EP001` →
+`qa_check.py` (doit être PUBLIABLE) → `finalize_episode.py` → livrer `PIXELVIL_EP001_FINAL.mp4`.
+
+**Ensuite (EP002)** : le propriétaire publie EP001 et fournit le commentaire gagnant (texte + likes) et,
+s'il le souhaite, un CSV d'abonnés → suivre `PRODUCTION_GUIDE.md` étapes 2 à 11.
