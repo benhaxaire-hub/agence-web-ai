@@ -1,0 +1,90 @@
+{
+  "episode": "EP002",
+  "title": "Vous avez demandé un parc aquatique... mais la caisse est presque vide !",
+  "status": "en production",
+  "winning_comment": {
+    "author": "@Rbz04ⵣ 🎭",
+    "text": "Un Park aquatique au départ de la rivière",
+    "likes": "non communiqué (aucun nombre affiché ni inventé)",
+    "source": "transmis par le créateur le 2026-12-05 (commentaire le plus liké sous l'EP001)",
+    "note": "Hors des 3 options proposées dans l'EP001 : la règle « le commentaire le plus liké décide » prime. Les terrains A/B/C restent libres."
+  },
+  "community_request": "Un parc aquatique au départ de la rivière. Consigne du créateur : expliquer dans l'histoire qu'il manque un peu d'argent et qu'il faut beaucoup d'abonnés pour le finir. 6 abonnés à ce jour -> 6 Mofus « Abonné n°1..6 » (pseudos non communiqués).",
+  "fps": 24,
+  "duration_s": 77.0,
+  "max_duration_s": 89.0,
+  "min_duration_s": 61.0,
+  "authorized_changes": {
+    "add": ["bld_0002", "mofu_0006", "mofu_0007", "mofu_0008", "mofu_0009", "mofu_0010", "mofu_0011"],
+    "remove": [],
+    "move": [],
+    "change": []
+  },
+  "story_rules_introduced": [
+    "Caisse du village : chaque nouveau Mofu (= chaque nouvel abonné) apporte une pièce. Jauge visuelle SANS chiffre.",
+    "Parc aquatique bld_0002 : étape 1 construite (bassin + tour inachevée). Le grand toboggan sera terminé dans un épisode futur quand la communauté aura grandi."
+  ],
+  "voice_lines": [
+    {"id": "L01", "cue": 0.30, "text": "Vous avez demandé un parc aquatique... alors on le construit !"},
+    {"id": "L02", "cue": 4.20, "text": "Le commentaire le plus liké, c'est celui de Rbz04 !",
+     "speak": "Le commentaire le plus liké, c'est celui de Erre-Bé-Zède zéro quatre !"},
+    {"id": "L03", "cue": 7.90, "text": "Un parc aquatique au départ de la rivière !"},
+    {"id": "L04", "cue": 12.20, "text": "Direction la source de la rivière... et voilà le premier bassin du parc aquatique !"},
+    {"id": "L05", "cue": 18.40, "text": "Plouf l'adore déjà !"},
+    {"id": "L06", "cue": 22.60, "text": "Et ce n'est pas tout : vous êtes déjà six abonnés !"},
+    {"id": "L07", "cue": 25.70, "text": "Alors six nouveaux Mofus débarquent au village !"},
+    {"id": "L08", "cue": 31.20, "text": "Ils n'ont pas encore de nom... À vous de les baptiser en commentaire !"},
+    {"id": "L09", "cue": 37.00, "text": "Mais il y a un petit problème..."},
+    {"id": "L10", "cue": 39.60, "text": "Un parc aquatique, ça coûte très cher ! Et la caisse du village est presque vide !"},
+    {"id": "L11", "cue": 45.80, "text": "Résultat : le grand toboggan va devoir attendre..."},
+    {"id": "L12", "cue": 51.20, "text": "Mais j'ai une idée ! Chaque nouveau Mofu apporte une pièce dans la caisse du village !"},
+    {"id": "L13", "cue": 57.20, "text": "Alors plus on sera nombreux, plus vite on finira le toboggan ! Abonne-toi pour avoir ton propre Mofu !"},
+    {"id": "L14", "cue": 64.40, "text": "Et maintenant, qu'est-ce qu'on ajoute à Pixelvil ?"},
+    {"id": "L15", "cue": 67.60, "text": "Le commentaire le plus liké décidera du prochain épisode !"},
+    {"id": "L16", "cue": 71.20, "text": "À très vite à Pixelvil !"}
+  ],
+  "titles": [
+    {"t0": 0.10, "t1": 3.70, "text": "VOUS L'AVEZ\nDEMANDÉ...", "pos": "top", "style": "hook"},
+    {"t0": 13.40, "t1": 18.20, "text": "LE PARC\nAQUATIQUE !", "pos": "top", "style": "big"},
+    {"t0": 25.60, "t1": 30.90, "text": "6 ABONNÉS =\n6 MOFUS !", "pos": "top", "style": "big"},
+    {"t0": 37.00, "t1": 39.50, "text": "PETIT\nPROBLÈME...", "pos": "top", "style": "big"},
+    {"t0": 45.90, "t1": 50.80, "text": "LE TOBOGGAN\nATTENDRA...", "pos": "top", "style": "big"},
+    {"t0": 51.20, "t1": 57.00, "text": "1 MOFU =\n1 PIÈCE !", "pos": "top", "style": "big"},
+    {"t0": 57.20, "t1": 64.10, "text": "ABONNE-TOI\nPOUR AIDER !", "pos": "top", "style": "big"},
+    {"t0": 64.30, "t1": 70.90, "text": "QU'EST-CE\nQU'ON AJOUTE ?", "pos": "top", "style": "big"},
+    {"t0": 70.90, "t1": 77.00, "text": "À VOUS DE\nDÉCIDER !", "pos": "top", "style": "big"}
+  ],
+  "comment_card": {"t0": 4.00, "t1": 11.60, "y": 780, "header": "LE COMMENTAIRE LE PLUS LIKÉ",
+                   "author": "@Rbz04ⵣ 🎭", "text": "Un Park aquatique au départ de la rivière"},
+  "gauge": {"t0": 40.20, "t1": 64.00, "y": 700, "label": "CAISSE DU VILLAGE",
+            "keys": [[40.2, 0.0], [40.9, 0.09], [42.9, 0.09], [43.3, 0.05], [52.0, 0.05], [52.4, 0.07],
+                     [52.9, 0.07], [53.3, 0.09], [53.8, 0.09], [54.2, 0.11], [54.7, 0.11], [55.1, 0.13],
+                     [55.6, 0.13], [56.0, 0.15], [56.5, 0.15], [56.9, 0.17]],
+            "status": [[40.9, 51.9, "PRESQUE VIDE !", "#ff5d5d", true],
+                       [52.0, 57.0, "+1 PIÈCE PAR NOUVEAU MOFU", "#3f9443", false],
+                       [57.0, 64.0, "ON A BESOIN DE TOI !", "#d65a4a", false]]},
+  "labels": [
+    {"track": "ab1", "t0": 26.20, "t1": 36.60, "num": "1", "text": "ABONNÉ", "color": "#ffcf6b", "scale": 0.72},
+    {"track": "ab2", "t0": 26.60, "t1": 36.60, "num": "2", "text": "ABONNÉ", "color": "#8eeaff", "scale": 0.72},
+    {"track": "ab3", "t0": 27.00, "t1": 36.60, "num": "3", "text": "ABONNÉ", "color": "#a8f08a", "scale": 0.72},
+    {"track": "ab4", "t0": 27.40, "t1": 36.60, "num": "4", "text": "ABONNÉ", "color": "#ff8fb4", "scale": 0.72},
+    {"track": "ab5", "t0": 27.80, "t1": 36.60, "num": "5", "text": "ABONNÉ", "color": "#b69cf0", "scale": 0.72},
+    {"track": "ab6", "t0": 28.20, "t1": 36.60, "num": "6", "text": "ABONNÉ", "color": "#ffd94f", "scale": 0.72},
+    {"track": "free_spot", "t0": 59.20, "t1": 64.00, "num": "?", "text": "TON MOFU ICI ?", "color": "#fff0b0", "scale": 0.8}
+  ],
+  "bubbles": [
+    {"track": "plouf_head", "t0": 18.60, "t1": 20.80, "text": "YOUPI !"},
+    {"track": "ab1_head", "t0": 31.60, "t1": 33.60, "text": "?"},
+    {"track": "champi_head", "t0": 37.30, "t1": 39.30, "text": "?"},
+    {"track": "champi_head", "t0": 46.20, "t1": 48.90, "text": "OH NON..."},
+    {"track": "champi_head", "t0": 51.30, "t1": 53.00, "text": "!"}
+  ],
+  "subtitles_hidden": [],
+  "cta": {"t0": 71.20, "text": "TON IDÉE EN COMMENTAIRE\n+ ABONNE-TOI !"},
+  "vote": {
+    "question": "Qu'est-ce qu'on ajoute ensuite à Pixelvil ?",
+    "type": "libre",
+    "options": [],
+    "also_asked": "Noms pour les 6 Mofus « Abonné n°1..6 »"
+  }
+}

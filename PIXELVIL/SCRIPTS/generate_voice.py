@@ -276,6 +276,30 @@ def align_words(text, segs, snap=0.6):
     return merge_punct(words)
 
 
+def words_for_line(ln, segs):
+    """Mots horodatés du texte AFFICHÉ. Si la ligne a un champ 'speak' (prononciation différente,
+    ex. pseudo épelé), on aligne le texte PRONONCÉ puis on reporte : préfixe commun mot à mot,
+    le reste du texte affiché couvre l'intervalle des mots prononcés restants."""
+    if not ln.get("speak"):
+        return align_words(ln["text"], segs)
+    sw = align_words(ln["speak"], segs)
+    tw = [w["w"] for w in align_words(ln["text"], segs)]      # même découpage (ponctuation collée)
+    out, k = [], 0
+    while k < len(tw) and k < len(sw) and tw[k] == sw[k]["w"]:
+        out.append(dict(sw[k]))
+        k += 1
+    rest_t, rest_s = tw[k:], sw[k:]
+    if rest_t:
+        t0, t1 = (rest_s[0]["t0"], rest_s[-1]["t1"]) if rest_s else (out[-1]["t1"], out[-1]["t1"] + 0.3)
+        tot = sum(len(w) for w in rest_t)
+        acc = 0
+        for w in rest_t:
+            a, acc = acc, acc + len(w)
+            out.append({**(rest_s[0] if rest_s else out[-1]), "w": w,
+                        "t0": round(t0 + (t1 - t0) * a / tot, 3), "t1": round(t0 + (t1 - t0) * acc / tot, 3)})
+    return out
+
+
 def import_higgsfield(ep, sub="higgsfield"):
     c = cfg()
     v = c["official_voice"]
@@ -296,7 +320,7 @@ def import_higgsfield(ep, sub="higgsfield"):
                 segs = voiced_segments(f)
                 cands.append({"file": sub + "/" + j["file"], "job_id": j["job_id"], "duration": round(duration(f), 3),
                               "speech": [round(segs[0][0], 3), round(segs[-1][1], 3)],
-                              "words": align_words(ln["text"], segs)})
+                              "words": words_for_line(ln, segs)})
         if not cands:
             raise SystemExit(f"Aucune prise pour {ln['id']} dans {hdir}")
         fit = [x for x in cands if x["duration"] <= sl[k]]

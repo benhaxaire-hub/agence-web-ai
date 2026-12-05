@@ -27,6 +27,8 @@ def main():
     ap.add_argument("--rot", type=float, default=0.0)
     ap.add_argument("--name", required=True)
     ap.add_argument("--reason", required=True)
+    ap.add_argument("--status", default="construit",
+                    help="ex. 'en chantier (étape 1)' pour un bâtiment pas encore terminé")
     a = ap.parse_args()
 
     ok, out = safety.validate()
@@ -47,7 +49,7 @@ def main():
     z = world.height_at(grid, x, y) or 0.0
     n = 1 + max([int(b["id"].split("_")[1]) for b in state["permanent"]["buildings"]] + [0])
     item = {"id": f"bld_{n:04d}", "type": a.type, "name": a.name, "pos": [x, y, max(z, 0.0)], "rot": rot,
-            "status": "construit", "added_in": a.episode, "reason": a.reason}
+            "status": a.status, "added_in": a.episode, "reason": a.reason}
     blend_b, state_b = safety.backup(f"before_{a.episode}_{item['id']}")
 
     bl.open_blend(paths.VILLAGE_BLEND)

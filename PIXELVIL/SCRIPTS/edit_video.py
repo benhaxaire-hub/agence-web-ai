@@ -34,7 +34,11 @@ WHITE = (255, 255, 255)
 
 SFX_GAIN = {"hop": 0.16, "pop": 0.55, "pop_low": 0.6, "pop_fire": 0.6, "splash": 0.6, "squeak": 0.45,
             "chirp": 0.6, "creak": 0.7, "clatter": 0.55, "poof": 0.5, "ding": 0.45, "build": 0.7,
-            "whoosh": 0.35, "whoosh_big": 0.45}
+            "whoosh": 0.35, "whoosh_big": 0.45, "coin": 0.5, "sad": 0.55}
+# Polices de secours (système, licences libres) pour les caractères absents de la police pixel :
+# DejaVu Sans (licence Bitstream Vera/DejaVu, libre) et Noto Color Emoji (SIL OFL 1.1).
+FALLBACK_FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+EMOJI_FONT = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
 
 
 # ───────────────────────── audio ─────────────────────────
@@ -381,6 +385,155 @@ def badge_img(fonts, text):
     return im
 
 
+def _has_glyph(font, ch):
+    """La police pixel couvre le latin (jusqu'au Latin étendu-A) ; le reste passe en police de secours."""
+    return ord(ch) < 0x250 or ch in "«»…’“”°€"
+
+
+def rich_text(fonts, text, size, fill=INK):
+    """Texte mêlant police pixel, police de secours (ex. ⵣ) et emoji couleur. Retourne une image RGBA."""
+    f = fonts.get(size)
+    pieces = []
+    for ch in text:
+        if ch == " " or _has_glyph(f, ch):
+            kind = "pix"
+        elif ord(ch) >= 0x1F000 or 0x2600 <= ord(ch) < 0x2800:
+            kind = "emoji"
+        else:
+            kind = "fb"
+        if pieces and pieces[-1][0] == kind:
+            pieces[-1][1] += ch
+        else:
+            pieces.append([kind, ch])
+    imgs = []
+    for kind, txt in pieces:
+        if kind == "emoji":
+            try:
+                ef = ImageFont.truetype(EMOJI_FONT, 109)
+                for ch in txt:
+                    if ch in ("\ufe0f",):
+                        continue
+                    b = ef.getbbox(ch)
+                    im = Image.new("RGBA", (b[2] + 8, 140), (0, 0, 0, 0))
+                    ImageDraw.Draw(im).text((4, 4), ch, font=ef, embedded_color=True)
+                    im = im.crop(im.getbbox())
+                    k = size * 0.95 / im.height
+                    imgs.append(im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS))
+            except Exception:
+                pass
+            continue
+        ff = f if kind == "pix" else ImageFont.truetype(FALLBACK_FONT, int(size * 0.92))
+        b = ff.getbbox(txt)
+        im = Image.new("RGBA", (max(1, b[2] - min(b[0], 0) + 4), int(size * 1.4)), (0, 0, 0, 0))
+        asc = ff.getmetrics()[0]
+        ImageDraw.Draw(im).text((-min(b[0], 0), int(size * 1.05) - asc), txt, font=ff, fill=fill)
+        imgs.append(im)
+    w = sum(i.width for i in imgs) + 6 * (len(imgs) - 1)
+    out = Image.new("RGBA", (max(1, w), int(size * 1.4)), (0, 0, 0, 0))
+    x = 0
+    for i in imgs:
+        out.alpha_composite(i, (x, (out.height - i.height) // 2))
+        x += i.width + 6
+    return out
+
+
+def heart_img(px=9, color=(255, 92, 120)):
+    rows = ["01100110", "11111111", "11111111", "11111111", "01111110", "00111100", "00011000"]
+    im = Image.new("RGBA", (8 * px + 8, 7 * px + 8), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for y, r in enumerate(rows):
+        for x, c in enumerate(r):
+            if c == "1":
+                d.rectangle((4 + x * px - 3, 4 + y * px - 3, 4 + x * px + px + 2, 4 + y * px + px + 2), fill=INK)
+    for y, r in enumerate(rows):
+        for x, c in enumerate(r):
+            if c == "1":
+                d.rectangle((4 + x * px, 4 + y * px, 4 + x * px + px - 1, 4 + y * px + px - 1), fill=color)
+    d.rectangle((4 + 1 * px, 4 + 1 * px, 4 + 2 * px - 1, 4 + 2 * px - 1), fill=(255, 220, 228))
+    return im
+
+
+def wrap_text(font, text, maxw):
+    lines, cur = [], ""
+    for w in text.split():
+        t = (cur + " " + w).strip()
+        if cur and font.getbbox(t)[2] > maxw:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = t
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def comment_card_img(fonts, cc):
+    """Carte « commentaire gagnant » (pseudo public + texte exact, sans nombre de likes inventé)."""
+    Wc = 900
+    fh, ft = fonts.get(40), fonts.get(58)
+    lines = wrap_text(ft, f"« {cc['text']} »", Wc - 90)
+    author = rich_text(fonts, cc["author"], 54)
+    h = 150 + author.height + len(lines) * 70 + 40
+    im = Image.new("RGBA", (Wc + 12, h + 14), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    rounded(d, (6, 12, Wc + 6, h + 12), 30, (20, 12, 36, 140))
+    rounded(d, (0, 0, Wc, h), 30, (255, 252, 244, 255), outline=INK, width=7)
+    rounded(d, (0, 0, Wc, 96), 30, (255, 213, 74, 255), outline=INK, width=7)
+    d.rectangle((7, 60, Wc - 7, 92), fill=(255, 213, 74, 255))
+    d.line((0, 96, Wc, 96), fill=INK, width=7)
+    hi = heart_img(7)
+    im.alpha_composite(hi, (34, 48 - hi.height // 2))
+    b = fh.getbbox(cc["header"])
+    d.text((34 + hi.width + 18 - b[0], 48 - (b[3] - b[1]) / 2 - b[1]), cc["header"], font=fh, fill=INK)
+    d.ellipse((40, 122, 40 + 70, 122 + 70), fill=(178, 141, 255), outline=INK, width=5)
+    im.alpha_composite(author, (130, 157 - author.height // 2))
+    y = 122 + max(70, author.height) + 14
+    for ln in lines:
+        b = ft.getbbox(ln)
+        d.text((44 - b[0], y), ln, font=ft, fill=INK)
+        y += 70
+    return im
+
+
+def gauge_img(fonts, g, fill, t, status):
+    """Jauge « caisse du village » (pas de chiffres : niveau visuel seulement)."""
+    Wg, Hg = 780, 226
+    im = Image.new("RGBA", (Wg + 12, Hg + 14), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    rounded(d, (6, 12, Wg + 6, Hg + 12), 26, (20, 12, 36, 140))
+    rounded(d, (0, 0, Wg, Hg), 26, (255, 252, 244, 255), outline=INK, width=7)
+    d.ellipse((26, 26, 26 + 74, 26 + 74), fill=(255, 213, 74), outline=INK, width=6)
+    d.ellipse((44, 44, 44 + 38, 44 + 38), outline=(214, 150, 40), width=6)
+    f = fonts.get(46)
+    b = f.getbbox(g["label"])
+    d.text((124 - b[0], 63 - (b[3] - b[1]) / 2 - b[1]), g["label"], font=f, fill=INK)
+    x0, x1, y0, y1 = 30, Wg - 30, 116, 156
+    rounded(d, (x0, y0, x1, y1), 12, (226, 220, 210), outline=INK, width=5)
+    fw = int((x1 - x0 - 10) * max(0.0, min(1.0, fill)))
+    if fw > 6:
+        col = (255, 93, 93) if fill < 0.15 else (255, 190, 60)
+        rounded(d, (x0 + 5, y0 + 5, x0 + 5 + fw, y1 - 5), 8, col)
+    if status:
+        txt, color, blink = status
+        if not blink or int(t * 3) % 2 == 0:
+            fs = fonts.get(40)
+            bs = fs.getbbox(txt)
+            rgb = tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
+            d.text(((Wg - (bs[2] - bs[0])) / 2 - bs[0], 192 - (bs[3] - bs[1]) / 2 - bs[1]), txt, font=fs, fill=rgb)
+    return im
+
+
+def interp_keys(keys, t):
+    if t <= keys[0][0]:
+        return keys[0][1]
+    for (ta, va), (tb, vb) in zip(keys, keys[1:]):
+        if ta <= t <= tb:
+            x = (t - ta) / max(1e-6, tb - ta)
+            x = x * x * (3 - 2 * x)
+            return va + (vb - va) * x
+    return keys[-1][1]
+
+
 def srt_time(t):
     ms = int(round(t * 1000))
     return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
@@ -434,10 +587,19 @@ def main():
         colors = [WHITE, YELLOW] if tt["style"] == "hook" else [YELLOW, WHITE]
         titles.append((tt, text_block(fonts, tt["text"], 104 if tt["style"] == "hook" else 112, stroke=12,
                                       line_colors=colors[: tt["text"].count("\n") + 1])))
-    labels = [(lb, label_img(fonts, lb["num"], lb["text"], lb["color"])) for lb in man["labels"]]
+    labels = []
+    for lb in man["labels"]:
+        li = label_img(fonts, lb["num"], lb["text"], lb["color"])
+        if lb.get("scale", 1.0) != 1.0:
+            li = li.resize((int(li.width * lb["scale"]), int(li.height * lb["scale"])), Image.LANCZOS)
+        labels.append((lb, li))
     bubbles = [(bb, bubble_img(fonts, bb["text"])) for bb in man["bubbles"]]
     badge = badge_img(fonts, f"PIXELVIL · ÉPISODE {int(ep[2:])}")
-    cta = text_block(fonts, "RÉPONDS 1, 2 OU 3\nEN COMMENTAIRE !", 54, stroke=8, line_colors=[WHITE, YELLOW])
+    cta_spec = man.get("cta", {"t0": 71.5, "text": "RÉPONDS 1, 2 OU 3\nEN COMMENTAIRE !"})
+    cta = text_block(fonts, cta_spec["text"], 54, stroke=8, line_colors=[WHITE, YELLOW])
+    cc = man.get("comment_card")
+    cc_img = comment_card_img(fonts, cc) if cc else None
+    gauge = man.get("gauge")
     preview_tag = None if final else badge_img(fonts, "APERÇU SANS VOIX — NE PAS PUBLIER")
 
     out = outdir / f"PIXELVIL_{ep}_{tag}.mp4"
@@ -465,13 +627,14 @@ def main():
 
         # étiquettes de vote (suivent les bâtiments en 3D)
         for lb, img in labels:
-            if t >= lb["t0"]:
+            if t >= lb["t0"] and t <= lb.get("t1", 1e9):
                 x, y, vis = tr[lb["track"]]
                 if not vis:
                     continue
                 px = min(max(x * W, img.width / 2 + 40), W - img.width / 2 - 170)
                 py = min(max((1 - y) * H - img.height / 2, 330), 1180)
-                paste_center(canvas, img, px, py + 3 * math.sin(t * 3 + px), pop_factor(t - lb["t0"]))
+                fade = min(1, (lb["t1"] - t) / 0.2) if "t1" in lb else 1
+                paste_center(canvas, img, px, py + 3 * math.sin(t * 3 + px), pop_factor(t - lb["t0"]), fade)
         for bb, img in bubbles:
             if bb["t0"] <= t <= bb["t1"]:
                 x, y, vis = tr[bb["track"]]
@@ -489,8 +652,16 @@ def main():
                 else:
                     cy = 420 if tt["style"] != "hook" else 470
                     paste_center(canvas, img, W / 2, cy, pop_factor(t - tt["t0"]), alpha)
-        if t >= 71.5:
-            paste_center(canvas, cta, W / 2, 1495, pop_factor(t - 71.5))
+        if cc_img is not None and cc["t0"] <= t <= cc["t1"]:
+            paste_center(canvas, cc_img, W / 2, cc.get("y", 760) + 4 * math.sin(t * 2.2),
+                         pop_factor(t - cc["t0"], 0.35), min(1, (cc["t1"] - t) / 0.25))
+        if gauge and gauge["t0"] <= t <= gauge["t1"]:
+            st_ = next(((s_[2], s_[3], s_[4]) for s_ in gauge.get("status", []) if s_[0] <= t <= s_[1]), None)
+            gi = gauge_img(fonts, gauge, interp_keys(gauge["keys"], t), t, st_)
+            paste_center(canvas, gi, W / 2, gauge.get("y", 680), pop_factor(t - gauge["t0"], 0.3),
+                         min(1, (gauge["t1"] - t) / 0.25))
+        if t >= cta_spec["t0"]:
+            paste_center(canvas, cta, W / 2, 1495, pop_factor(t - cta_spec["t0"]))
         for c in chunks_vis:
             if c["t0"] <= t <= c["t1"]:
                 draw_subtitle(canvas, fonts, c, t)

@@ -3,6 +3,11 @@
 Usage :
   python SCRIPTS/add_character.py --episode EP002 --csv CONFIG/abonnes_EP002.csv
   python SCRIPTS/add_character.py --episode EP002 --csv ... --dry-run     # simulation
+  python SCRIPTS/add_character.py --episode EP002 --anonymous 6           # abonnés sans pseudo connu
+
+Mode --anonymous N : crée N Mofus « Abonné n°k » (k continue la numérotation existante),
+owner = null (pseudo inconnu), apparence dérivée de façon stable du numéro. Renommage
+ultérieur possible = changement autorisé ('change') dans l'épisode concerné.
 
 CSV (UTF-8, séparateur virgule) : pseudo,date_abonnement[,espece]
   - espece facultative : champignon | feuille | caillou | flamme | goutte
@@ -64,15 +69,35 @@ def free_spot(state, grid):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", required=True)
-    ap.add_argument("--csv", required=True)
+    src = ap.add_mutually_exclusive_group(required=True)
+    src.add_argument("--csv")
+    src.add_argument("--anonymous", type=int, help="nombre d'abonnés au pseudo inconnu")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     state = st.load_state()
     grid = st.load_json(paths.TERRAIN_GRID)
     known = {norm_pseudo(m["owner"]) for m in state["mofus"] if m.get("owner")}
     new = []
-    with open(a.csv, encoding="utf-8-sig") as f:
-        for row in csv.DictReader(f):
+    if a.anonymous:
+        k0 = sum(1 for m in state["mofus"] if m.get("anonymous_index"))
+        for i in range(k0 + 1, k0 + a.anonymous + 1):
+            h = zlib.crc32(f"pixelvil-abonne-{i}".encode())
+            n = 1 + max(int(m["id"].split("_")[1]) for m in state["mofus"])
+            x, y = free_spot(state, grid)
+            m = {"id": f"mofu_{n:04d}", "name": f"Abonné n°{i}", "owner": None, "anonymous_index": i,
+                 "role": "habitant", "species": SPECIES[h % len(SPECIES)],
+                 "appearance": {"color_variant": (h >> 8) % 5, "accessory": ACCESSORIES[(h >> 16) % 4]},
+                 "personality": None, "home": [x, y, 0.0], "facing_deg": 45, "added_in": a.episode,
+                 "joined_at": None, "source": f"abonné n°{i} (pseudo non communiqué, {a.episode})"}
+            state["mofus"].append(m)
+            new.append(m)
+            print(f"+ {m['id']} {m['name']} ({m['species']}) en ({x}, {y})")
+    rows = []
+    if a.csv:
+        with open(a.csv, encoding="utf-8-sig") as f:
+            rows = list(csv.DictReader(f))
+    if rows:
+        for row in rows:
             pseudo = (row.get("pseudo") or "").strip()
             if not pseudo:
                 continue

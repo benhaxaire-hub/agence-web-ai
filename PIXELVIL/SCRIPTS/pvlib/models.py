@@ -324,6 +324,119 @@ def watermill_wheel(mb):
     mb.cyl(0.25, 0.25, 0.7, (0, 0, 0), "metal", segs=8, rot=(0, R(90), 0))
 
 
+
+# ── EP002 : parc aquatique (étape 1, chantier) ── AJOUT, aucun modèle existant modifié.
+def _slide_segment(mb, frame, seg_len, mat_bed, mat_side):
+    """Tronçon de toboggan (gouttière) dans le repère local 'frame' (X = sens de la descente)."""
+    from mathutils import Matrix
+    old = mb.base
+    mb.base = old @ frame
+    mb.box((seg_len, 0.62, 0.07), (0, 0, 0), mat_bed)
+    for sy in (-1, 1):
+        mb.box((seg_len, 0.07, 0.24), (0, sy * 0.31, 0.1), mat_side)
+    mb.base = old
+
+
+def water_park_stage1(mb):
+    """Parc aquatique au départ de la rivière — ÉTAPE 1 (EP002).
+    Bassin en pierre posé sur l'étang source, tour du grand toboggan à moitié construite,
+    toboggan inachevé (trou au milieu), barrière de chantier. Origine = centre de l'étang.
+    Couleurs : uniquement des clés EXISTANTES de la palette (palette inchangée)."""
+    from mathutils import Matrix
+    rng = _rng("water_park_stage1")
+    H = 1.9                                   # demi-côté extérieur du bassin
+    rim = 0.35
+    # margelle en blocs de pierre (aspect pixel), du fond de l'étang jusqu'au-dessus du sable
+    n = 8
+    blk = 2 * H / n
+    for k in range(n):
+        c = -H + blk * (k + 0.5)
+        for sx in (-1, 1):
+            mat = "stone_light" if (k + (sx > 0)) % 2 == 0 else "stone"
+            mb.box((blk * 0.98, rim, 0.5), (c, sx * (H - rim / 2), 0.05), mat)
+            mat = "stone" if (k + (sx > 0)) % 2 == 0 else "stone_light"
+            mb.box((rim, blk * 0.98, 0.5), (sx * (H - rim / 2), c, 0.05), mat)
+    # bordure carrelée blanche
+    for sx in (-1, 1):
+        mb.box((2 * H + 0.06, rim + 0.06, 0.06), (0, sx * (H - rim / 2), 0.33), "awning_white")
+        mb.box((rim + 0.06, 2 * H + 0.06, 0.06), (sx * (H - rim / 2), 0, 0.33), "awning_white")
+    # eau du bassin (turquoise) + reflets
+    inner = 2 * (H - rim)
+    mb.box((inner, inner, 0.36), (0, 0, 0.02), "accessory_3")
+    for k in range(9):
+        x, y = rng.uniform(-1.3, 1.3), rng.uniform(-1.3, 1.3)
+        mb.box((rng.choice((0.32, 0.48)), 0.1, 0.02), (x, y, 0.205), "drop_shine")
+    # ligne d'eau flottante (rouge / blanc)
+    for k in range(10):
+        x = -H + rim + (k + 0.5) * inner / 10
+        mb.box((inner / 10 * 0.9, 0.12, 0.08), (x, -0.35, 0.22), "flower_red" if k % 2 else "awning_white")
+    # bouée
+    for k in range(12):
+        a = k / 12 * 2 * math.pi
+        mb.box((0.17, 0.12, 0.1), (-0.45 + 0.3 * math.cos(a), -1.0 + 0.3 * math.sin(a), 0.24),
+               "flower_red" if k % 2 else "awning_white", rot=(0, 0, a + R(90)))
+    # échelle de bassin (côté caméra +X)
+    for dy in (-0.22, 0.22):
+        mb.box((0.06, 0.06, 0.7), (H - rim - 0.08, -0.9 + dy, 0.42), "metal")
+        mb.box((0.34, 0.06, 0.06), (H - rim + 0.06, -0.9 + dy, 0.78), "metal")
+    # tour du grand toboggan (coin du fond, contre la colline), à moitié construite
+    tx, ty, tw = -1.25, 1.25, 0.95
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            hgt = 2.7 if (sx, sy) != (1, -1) else 2.0             # un poteau pas encore à hauteur
+            mb.box((0.17, 0.17, hgt), (tx + sx * tw / 2, ty + sy * tw / 2, 0.3 + hgt / 2 - 0.3), "wood")
+    for z in (0.9, 1.6):                                         # traverses
+        mb.box((tw + 0.17, 0.1, 0.1), (tx, ty + tw / 2, z), "wood_dark")
+        mb.box((0.1, tw + 0.17, 0.1), (tx - tw / 2, ty, z), "wood_dark")
+    mb.box((0.08, 1.25, 0.08), (tx - tw / 2 - 0.02, ty, 1.25), "wood_dark", rot=(R(40), 0, 0))
+    for k in range(3):                                           # plancher : 3 planches sur 6
+        mb.box((tw + 0.1, tw / 6 * 0.92, 0.07), (tx, ty + tw / 2 - (k + 0.5) * tw / 6, 2.2), "wood_light")
+    for k in range(6):                                           # échelle côté -Y (face caméra)
+        mb.box((0.5, 0.08, 0.07), (tx - 0.05, ty - tw / 2 - 0.06, 0.45 + k * 0.3), "wood_light")
+    mb.box((0.06, 0.06, 0.9), (tx - tw / 2, ty + tw / 2, 2.65), "wood_light")   # garde-corps entamé
+    mb.box((tw, 0.06, 0.06), (tx, ty + tw / 2, 2.55), "wood_light")
+    # toboggan : de la tour vers le bassin, avec un TROU au milieu (pas encore payé !)
+    p0 = Vector((tx + 0.55, ty - 0.05, 2.15))                   # descend vers +X : vu de profil
+    p1 = Vector((1.15, 0.95, 0.42))
+    d = p1 - p0
+    horiz = math.hypot(d.x, d.y)
+    pitch = math.atan2(-d.z, horiz)
+    yaw = math.atan2(d.y, d.x)
+    N = 9
+    seg = d.length / N
+    rotm = Matrix.Rotation(yaw, 4, "Z") @ Matrix.Rotation(pitch, 4, "Y")
+    for k in range(N):
+        if k in (3, 4, 5):
+            continue
+        c = p0 + d * ((k + 0.5) / N)
+        frame = Matrix.Translation(c) @ rotm
+        _slide_segment(mb, frame, seg * 1.02, "accessory_2", "flower_yellow")
+    # piliers du bas du toboggan
+    for k in (6, 8):
+        c = p0 + d * ((k + 0.5) / N)
+        mb.box((0.12, 0.12, c.z - 0.15), (c.x, c.y, (c.z + 0.15) / 2), "wood_dark")
+    # tronçons en attente posés au sol (côté -X, sur le sable)
+    for k in range(3):
+        mb.box((1.0, 0.62, 0.07), (-2.35, 0.25 + k * 0.05, 0.05 + k * 0.08), "accessory_2", rot=(0, 0, R(80 + k * 6)))
+    for k in range(4):                                           # pile de planches
+        mb.box((1.2, 0.18, 0.1), (-2.3, -0.75 + (k % 2) * 0.03, 0.05 + k * 0.1), "wood_light" if k % 2 else "wood",
+               rot=(0, 0, R(88 + k * 3)))
+    # barrière de chantier jaune / noir (devant, côté -Y)
+    bx0, bx1, by = -1.3, 0.7, -H - 0.35
+    for x in (bx0, bx1):
+        mb.box((0.1, 0.1, 0.8), (x, by, 0.4), "metal")
+        mb.box((0.32, 0.32, 0.08), (x, by, 0.04), "rock_dark")
+    nst = 8
+    for k in range(nst):
+        x = bx0 + (k + 0.5) * (bx1 - bx0) / nst
+        mb.box(((bx1 - bx0) / nst, 0.07, 0.2), (x, by - 0.06, 0.62), "flower_yellow" if k % 2 == 0 else "window_dark")
+    # petit panneau de chantier (planche vierge + bandes)
+    mb.box((0.08, 0.08, 1.0), (1.5, -2.35, 0.5), "wood_dark")
+    mb.box((0.7, 0.07, 0.5), (1.5, -2.41, 0.95), "wood_light")
+    for k in range(4):
+        mb.box((0.16, 0.08, 0.08), (1.24 + k * 0.17, -2.43, 0.74), "flower_yellow" if k % 2 == 0 else "window_dark")
+
+
 BUILDINGS = {
     "abandoned_house": dict(fn=abandoned_house, footprint=(4.4, 4.4),
                             parts={"door": dict(fn=abandoned_door, loc=(-0.5, -1.96, 0.3))}),
@@ -331,6 +444,7 @@ BUILDINGS = {
     "grand_house": dict(fn=grand_house, footprint=(7.4, 6.4), parts={}),
     "watermill": dict(fn=watermill, footprint=(5.0, 5.4),
                       parts={"wheel": dict(fn=watermill_wheel, loc=(2.6, 0, 1.2))}),
+    "water_park_stage1": dict(fn=water_park_stage1, footprint=(5.0, 5.0), parts={}),
 }
 
 

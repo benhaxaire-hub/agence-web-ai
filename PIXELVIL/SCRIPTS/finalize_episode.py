@@ -26,6 +26,13 @@ def main():
     state = st.load_state()
     state["last_validated_episode"] = ep
     state["updated_at"] = st.now_iso()
+    prev = state.get("pending_vote")
+    wc = man.get("winning_comment")
+    if prev and wc and prev.get("asked_in") != ep:          # archive du vote précédent et de son résultat
+        hist = state.setdefault("vote_history", [])
+        if not any(h.get("asked_in") == prev.get("asked_in") for h in hist):
+            hist.append({**{k: v for k, v in prev.items() if k != "status"},
+                         "status": "résolu", "resolved_in": ep, "winning_comment": wc})
     if man.get("vote"):
         status = ("en attente du commentaire gagnant" if qa["verdict"] == "PUBLIABLE"
                   else "vote pas encore ouvert : vidéo non publiable (" + qa["verdict"] + ")")

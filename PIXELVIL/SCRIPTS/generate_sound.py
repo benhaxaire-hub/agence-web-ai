@@ -296,6 +296,32 @@ def ambience(d):
     return buf
 
 
+def sfx_additions():
+    """Bruitages AJOUTÉS après l'EP001 (les sons existants ne sont jamais régénérés différemment)."""
+    reseed(202)
+    L = {}
+    # coin : deux notes vives (Si5 -> Mi6), timbre carré adouci
+    parts = []
+    for f0, d in ((hz("B5"), 0.07), (hz("E6"), 0.32)):
+        t = t_axis(d)
+        sq = np.sign(np.sin(2 * np.pi * f0 * t)) * 0.35 + np.sin(2 * np.pi * f0 * t) * 0.65
+        parts.append(lp(sq, 7000) * np.exp(-t / (0.5 if d > 0.1 else 1.0)))
+    L["coin"] = fade(np.concatenate(parts), 0.001, 0.04)
+    # sad : « wah wah wah waaah » (trombone synthétique descendant, avec vibrato sur la dernière)
+    seq = [("G3", 0.36), ("F#3", 0.36), ("F3", 0.36), ("E3", 1.1)]
+    out = []
+    for k, (n, d) in enumerate(seq):
+        t = t_axis(d)
+        vib = 1 + (0.012 * np.sin(2 * np.pi * 5.5 * t) * np.clip(t / 0.3, 0, 1) if k == 3 else 0)
+        ph = 2 * np.pi * np.cumsum(hz(n) * vib) / SR
+        saw = sum(np.sin(k2 * ph) / k2 for k2 in range(1, 12))
+        env = np.clip(t / 0.05, 0, 1) * np.clip((d - t) / 0.08, 0, 1)
+        wah = lp(saw, 600 + 1400 * np.clip(t / 0.15, 0, 1).mean())
+        out.append(wah * env)
+    L["sad"] = fade(norm(np.concatenate(out), 0.8), 0.005, 0.1)
+    return L
+
+
 # ───────────────────────── musique d'épisode ─────────────────────────
 BPM = 112
 BEAT = 60 / BPM
@@ -368,6 +394,13 @@ EPISODE_MUSIC = {
                   extras=[("riser", 0.0, 3.0), ("crash", 2.95), ("riser", 51.0, 2.0), ("crash", 53.0),
                           ("jingle", 71.0), ("crash", 71.52), ("riser", 63.0, 2.0)],
                   end_fade=(73.0, 76.0)),
+    # EP002 : même thème (Fa majeur, 112 BPM, signature « Pi-xel-vil ») ; passage « curious » = le problème d'argent
+    "EP002": dict(total=77.0,
+                  sections=[(0.0, "intro"), (3.6, "wonder"), (11.6, "build"), (22.3, "groove"),
+                            (36.8, "curious"), (51.0, "build"), (64.0, "finale")],
+                  extras=[("riser", 9.6, 2.0), ("crash", 11.6), ("riser", 49.0, 2.0), ("crash", 51.0),
+                          ("riser", 62.0, 2.0), ("crash", 64.0), ("jingle", 71.0), ("crash", 71.52)],
+                  end_fade=(74.0, 77.0)),
 }
 
 
@@ -399,6 +432,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--library", action="store_true")
     ap.add_argument("--music")
+    ap.add_argument("--additions", action="store_true", help="n'écrit que les bruitages ajoutés (coin, sad...)")
     a = ap.parse_args()
     if a.library:
         for name, sig in sfx_library().items():
@@ -407,6 +441,10 @@ def main():
         write_wav(paths.AUDIO / "SFX" / "ambience_village.wav", norm(ambience(90.0), 0.7))
         to_flac(paths.AUDIO / "SFX" / "ambience_village.wav")
         print("OK bibliothèque sonore ->", paths.AUDIO)
+    if a.library or a.additions:
+        for name, sig in sfx_additions().items():
+            write_wav(paths.AUDIO / "SFX" / f"{name}.wav", sig)
+        print("OK bruitages ajoutés :", ", ".join(sfx_additions()))
     if a.music:
         write_wav(paths.AUDIO / "MUSIC" / f"theme_{a.music}.wav", episode_music(a.music))
         print("OK musique ->", to_flac(paths.AUDIO / "MUSIC" / f"theme_{a.music}.wav"))

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "world_id": "pixelvil",
-  "version": 1,
+  "version": 3,
   "last_validated_episode": "EP001",
-  "updated_at": "2026-12-04T09:20:21+00:00",
+  "updated_at": "2026-12-05T09:20:51+00:00",
   "terrain": {
     "file": "WORLD/terrain_grid.json",
     "seed": 7,
@@ -92,6 +92,20 @@
         "status": "abandonnée",
         "added_in": "EP001",
         "notes": "Découverte par Champi dans l'EP001. Porte = sous-objet 'door' (charnière à gauche)."
+      },
+      {
+        "id": "bld_0002",
+        "type": "water_park_stage1",
+        "name": "Le parc aquatique de la source",
+        "pos": [
+          -11.0,
+          12.5,
+          0.0
+        ],
+        "rot": 0.0,
+        "status": "en chantier (étape 1)",
+        "added_in": "EP002",
+        "reason": "Commentaire le plus liké sous l'EP001 (@Rbz04ⵣ 🎭) : « Un Park aquatique au départ de la rivière » (nombre de likes non communiqué). Étape 1 seulement : les caisses du village sont presque vides, le grand toboggan est inachevé."
       }
     ],
     "nature": [
@@ -3915,6 +3929,138 @@
       "added_in": "EP001",
       "joined_at": "2026-12-03",
       "source": "personnage officiel (fondateur)"
+    },
+    {
+      "id": "mofu_0006",
+      "name": "Abonné n°1",
+      "owner": null,
+      "anonymous_index": 1,
+      "role": "habitant",
+      "species": "caillou",
+      "appearance": {
+        "color_variant": 3,
+        "accessory": "fleur"
+      },
+      "personality": null,
+      "home": [
+        8.09,
+        4.94,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP002",
+      "joined_at": null,
+      "source": "abonné n°1 (pseudo non communiqué, EP002)"
+    },
+    {
+      "id": "mofu_0007",
+      "name": "Abonné n°2",
+      "owner": null,
+      "anonymous_index": 2,
+      "role": "habitant",
+      "species": "goutte",
+      "appearance": {
+        "color_variant": 2,
+        "accessory": "aucun"
+      },
+      "personality": null,
+      "home": [
+        9.01,
+        3.85,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP002",
+      "joined_at": null,
+      "source": "abonné n°2 (pseudo non communiqué, EP002)"
+    },
+    {
+      "id": "mofu_0008",
+      "name": "Abonné n°3",
+      "owner": null,
+      "anonymous_index": 3,
+      "role": "habitant",
+      "species": "champignon",
+      "appearance": {
+        "color_variant": 3,
+        "accessory": "echarpe"
+      },
+      "personality": null,
+      "home": [
+        7.63,
+        3.12,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP002",
+      "joined_at": null,
+      "source": "abonné n°3 (pseudo non communiqué, EP002)"
+    },
+    {
+      "id": "mofu_0009",
+      "name": "Abonné n°4",
+      "owner": null,
+      "anonymous_index": 4,
+      "role": "habitant",
+      "species": "caillou",
+      "appearance": {
+        "color_variant": 1,
+        "accessory": "echarpe"
+      },
+      "personality": null,
+      "home": [
+        4.91,
+        6.13,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP002",
+      "joined_at": null,
+      "source": "abonné n°4 (pseudo non communiqué, EP002)"
+    },
+    {
+      "id": "mofu_0010",
+      "name": "Abonné n°5",
+      "owner": null,
+      "anonymous_index": 5,
+      "role": "habitant",
+      "species": "feuille",
+      "appearance": {
+        "color_variant": 0,
+        "accessory": "aucun"
+      },
+      "personality": null,
+      "home": [
+        5.11,
+        8.01,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP002",
+      "joined_at": null,
+      "source": "abonné n°5 (pseudo non communiqué, EP002)"
+    },
+    {
+      "id": "mofu_0011",
+      "name": "Abonné n°6",
+      "owner": null,
+      "anonymous_index": 6,
+      "role": "habitant",
+      "species": "caillou",
+      "appearance": {
+        "color_variant": 0,
+        "accessory": "fleur"
+      },
+      "personality": null,
+      "home": [
+        8.79,
+        2.49,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP002",
+      "joined_at": null,
+      "source": "abonné n°6 (pseudo non communiqué, EP002)"
     }
   ],
   "pending_vote": {
