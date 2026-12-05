@@ -20,6 +20,12 @@ Boucle communautaire : chaque épisode se termine par une question → les spect
 commentaire → **le commentaire le plus liké devient le sujet de l'épisode suivant** → le village
 évolue réellement et définitivement (fichiers `WORLD/`).
 
+**Règle de la caisse du village** (introduite en EP002, **validée par le propriétaire le 2026-12-05**) :
+chaque nouveau Mofu (= chaque nouvel abonné) apporte **une pièce** dans la caisse du village. Les gros projets
+(ex. le grand toboggan du parc aquatique `bld_0002`) avancent quand la caisse se remplit. Toujours une jauge
+visuelle **sans chiffre ni objectif chiffré**, jamais de montant inventé ; s'abonner reste gratuit (aucun
+appel au don ou à l'achat). La jauge n'avance que d'après le nombre d'abonnés réellement communiqué.
+
 Les cinq espèces de Mofus (proportions verrouillées, `pvlib/models.py > SPECIES_SPEC`) :
 
 | Espèce | Silhouette | Fondateur (EP001) | Personnalité |
@@ -230,8 +236,8 @@ plafonnée à 89 s.
 - **EP001** : TERMINÉ, PUBLIABLE (`EXPORTS/EP001/PIXELVIL_EP001_FINAL.mp4`, voix v3).
 - **EP002** : TERMINÉ, PUBLIABLE (2026-12-05) — `EXPORTS/EP002/PIXELVIL_EP002_FINAL.mp4` (+ `.srt`) :
   1080×1920, 77,0 s, −14,0 LUFS, −1,4 dBTP. Rapport : `HISTORY/EP002_REPORT.md`.
-- **Règle d'histoire (EP002)** : caisse du village — chaque nouveau Mofu (= abonné) apporte une pièce ;
-  jauge SANS chiffre. Le grand toboggan sera fini quand la communauté aura grandi (type `water_park_stage2`
+- **Règle d'histoire (EP002, VALIDÉE le 2026-12-05)** : caisse du village — chaque nouveau Mofu (= abonné)
+  apporte une pièce ; jauge SANS chiffre (voir § 1). Le grand toboggan sera fini quand la communauté aura grandi (type `water_park_stage2`
   à créer, ne jamais modifier `water_park_stage1`).
 - **Voix** : Nolan (Higgsfield) réglage v3 (§ 9) ; champ `speak` pour les pseudos difficiles à lire.
 - **Vote en cours** : question libre « Qu'est-ce qu'on ajoute ensuite à Pixelvil ? » + noms pour les 6 Mofus
@@ -242,7 +248,7 @@ plafonnée à 89 s.
 ## 15. ÉTAT ACTUEL & PROCHAINE TÂCHE
 
 **À faire par le propriétaire** : regarder/écouter `EXPORTS/EP002/PIXELVIL_EP002_FINAL.mp4` (notamment la
-prononciation de « Rbz04 » en L02 et la règle « 1 Mofu = 1 pièce ») puis publier. Si une réplique déplaît :
+prononciation de « Rbz04 » en L02) puis publier. (Règle « 1 Mofu = 1 pièce » : validée le 2026-12-05.) Si une réplique déplaît :
 l'autre prise existe (`chosen` dans `AUDIO/VOICES/EP002/voice_selection.json`, puis `edit_video.py` + `qa_check.py`).
 
 **Prochaine tâche (EP003)** : recevoir le commentaire le plus liké sous l'EP002 (texte + auteur, likes si

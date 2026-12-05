@@ -21,7 +21,7 @@ les terrains `site_A/B/C` restent libres.
 | 51–64 s | Au village : « 1 MOFU = 1 PIÈCE ! » — chaque nouvel abonné saute et une pièce jaillit (6 tintements), la jauge remonte un peu. « ABONNE-TOI POUR AIDER ! » ; une case libre s'illumine : « ? TON MOFU ICI ? » ; tout le monde saute. | L12 51,2 · L13 57,2 |
 | 64–77 s | Plan large : le parc à la source + le village. « QU'EST-CE QU'ON AJOUTE ? » → « À VOUS DE DÉCIDER ! », signature sonore, « TON IDÉE EN COMMENTAIRE + ABONNE-TOI ! ». | L14 64,4 · L15 67,6 · L16 71,2 |
 
-## 2. Règle d'histoire introduite (à garder dans les épisodes suivants)
+## 2. Règle d'histoire introduite (à garder dans les épisodes suivants) — **validée par le propriétaire le 2026-12-05**
 - **Caisse du village** : chaque nouveau Mofu (= chaque nouvel abonné) apporte une pièce. Jauge visuelle, **jamais de chiffre ni d'objectif chiffré**.
 - **Parc aquatique** `bld_0002` : étape 1 (bassin + tour inachevée + toboggan troué). Le grand toboggan sera
   terminé dans un épisode futur, quand la communauté aura grandi (nouveau type `water_park_stage2`, jamais

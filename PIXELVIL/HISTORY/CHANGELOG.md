@@ -100,3 +100,10 @@ Ne jamais supprimer d'entrée. Format : date · épisode · modification · rais
 - Incident : un test de montage de 12 s a été commité sous le nom FINAL (commit f5767bd) → retiré aussitôt (390d822).
 - **Résultat** : `EXPORTS/EP002/PIXELVIL_EP002_FINAL.mp4` — 77,0 s, −14,0 LUFS, −1,4 dBTP — contrôle qualité
   **PUBLIABLE** ; clôture : `state_after_EP002.json`, `village_after_EP002.blend`.
+
+### 2026-12-05 — Règle « caisse du village » validée
+- **Modification** : la règle d'histoire de l'EP002 (« chaque nouveau Mofu = une pièce dans la caisse du
+  village », jauge sans chiffre) devient une règle permanente de la série.
+- **Raison** : validation du propriétaire (« je valide la règle des pièces »).
+- **Fichiers** : `PROJECT_MEMORY.md` (§ 1, § 14, § 15), `HISTORY/EP002_REPORT.md`, `EPISODES/EP002/episode.json`
+  (métadonnée seulement ; vidéo et village inchangés).
