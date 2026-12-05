@@ -223,22 +223,28 @@ plafonnée à 89 s.
 
 ## 14. État actuel du projet
 
-- **Monde** : genèse faite et figée (286 éléments). Dernière version validée du village :
-  `HISTORY/backups/village_after_EP001.blend` = `WORLD/village_backup.blend` (validation OK le 2026-12-04).
-- **EP001** : TERMINÉ. `EXPORTS/EP001/PIXELVIL_EP001_FINAL.mp4` (+ `.srt`) — contrôle qualité **PUBLIABLE**
-  (2026-12-04) : 1080×1920, 76,0 s, −14,0 LUFS, −1,2 dBTP, voix officielle Nolan (Higgsfield).
-  L'ancien `…_APERCU_SANS_VOIX.mp4` est obsolète (ne pas publier).
-- **Voix** : Nolan (Higgsfield), réglage v3 : plus aigu, expressif et rapide (`seed_audio_1_5`, voir § 9). À valider à l'oreille.
-  La première version FINALE (voix v1) reste dans l'historique Git (commit 04b9412).
-- **Vote** : 1 boulangerie / 2 grande maison / 3 moulin — ouvert dès la publication d'EP001.
-- **Abonnés** : aucun CSV fourni ; `add_character.py` testé dans une copie (déduplication OK).
+- **Monde** : 280 éléments de nature, 2 bâtiments (`bld_0001` maison abandonnée ; `bld_0002` parc aquatique
+  de la source, **en chantier, étape 1**), 11 Mofus (5 fondateurs + « Abonné n°1 » à « Abonné n°6 »),
+  terrains A/B/C libres. Dernière version validée : `HISTORY/backups/village_after_EP002.blend`
+  = `WORLD/village_backup.blend` (validation OK le 2026-12-05).
+- **EP001** : TERMINÉ, PUBLIABLE (`EXPORTS/EP001/PIXELVIL_EP001_FINAL.mp4`, voix v3).
+- **EP002** : TERMINÉ, PUBLIABLE (2026-12-05) — `EXPORTS/EP002/PIXELVIL_EP002_FINAL.mp4` (+ `.srt`) :
+  1080×1920, 77,0 s, −14,0 LUFS, −1,4 dBTP. Rapport : `HISTORY/EP002_REPORT.md`.
+- **Règle d'histoire (EP002)** : caisse du village — chaque nouveau Mofu (= abonné) apporte une pièce ;
+  jauge SANS chiffre. Le grand toboggan sera fini quand la communauté aura grandi (type `water_park_stage2`
+  à créer, ne jamais modifier `water_park_stage1`).
+- **Voix** : Nolan (Higgsfield) réglage v3 (§ 9) ; champ `speak` pour les pseudos difficiles à lire.
+- **Vote en cours** : question libre « Qu'est-ce qu'on ajoute ensuite à Pixelvil ? » + noms pour les 6 Mofus
+  « Abonné n°k ». Vote EP001 archivé dans `village_state.json > vote_history`.
+- **Abonnés** : 6 au 2026-12-05, pseudos inconnus (`owner: null`). Renommer = changement autorisé
+  (`authorized_changes.change`) dans l'épisode où le nom est donné.
 
 ## 15. ÉTAT ACTUEL & PROCHAINE TÂCHE
 
-**À faire par le propriétaire** : écouter `PIXELVIL_EP001_FINAL.mp4` (voix, rythme, mixage) ; si une réplique
-déplaît, indiquer laquelle (l'autre prise est disponible : modifier `chosen` dans
-`AUDIO/VOICES/EP001/voice_selection.json` puis relancer `edit_video.py` + `qa_check.py`). Puis publier sur TikTok.
+**À faire par le propriétaire** : regarder/écouter `EXPORTS/EP002/PIXELVIL_EP002_FINAL.mp4` (notamment la
+prononciation de « Rbz04 » en L02 et la règle « 1 Mofu = 1 pièce ») puis publier. Si une réplique déplaît :
+l'autre prise existe (`chosen` dans `AUDIO/VOICES/EP002/voice_selection.json`, puis `edit_video.py` + `qa_check.py`).
 
-**Prochaine tâche (EP002)** : recevoir le commentaire gagnant d'EP001 (texte + nombre de likes) et, en option,
-un CSV d'abonnés → `PRODUCTION_GUIDE.md` étapes 2 à 11 (ajout du bâtiment voté avec `add_building.py`,
-nouvelle chorégraphie, rendu, voix Nolan Higgsfield, montage, QA, clôture).
+**Prochaine tâche (EP003)** : recevoir le commentaire le plus liké sous l'EP002 (texte + auteur, likes si
+connus), le nombre d'abonnés (et leurs pseudos ou des noms proposés pour les Mofus « Abonné n°k » si
+disponibles) → `PRODUCTION_GUIDE.md` étapes 2 à 11.

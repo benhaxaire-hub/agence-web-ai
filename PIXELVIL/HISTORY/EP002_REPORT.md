@@ -1,7 +1,7 @@
 # EP002 — RAPPORT DE PRODUCTION
 
 **Titre** : « Vous avez demandé un parc aquatique... mais la caisse est presque vide ! »
-**Date** : 2026-12-05 · **Statut** : __STATUT__
+**Date** : 2026-12-05 · **Statut** : **PUBLIABLE** (contrôle qualité du 2026-12-05) — `EXPORTS/EP002/PIXELVIL_EP002_FINAL.mp4`
 **Demande communautaire** : commentaire le plus liké sous l'EP001, de **@Rbz04ⵣ 🎭** :
 « Un Park aquatique au départ de la rivière » (nombre de likes **non communiqué** : rien d'affiché ni d'inventé).
 Hors des 3 options proposées dans l'EP001 : la règle « le commentaire le plus liké décide » prime ;
@@ -65,7 +65,32 @@ Voix officielle inchangée : Higgsfield « Nolan » `f6220329-670e-59b3-81c4-358
 « Erre-Bé-Zède zéro quatre » (champ `speak`) — **prononciation à vérifier à l'oreille**.
 
 ## 8. Fichiers générés et contrôle qualité
-__QA__
+### Fichiers générés
+- `EXPORTS/EP002/PIXELVIL_EP002_FINAL.mp4` (1080×1920, 77,0 s, H.264 + AAC 48 kHz) et `.srt`.
+- `EXPORTS/EP002/EP002_QA.json`, `EP002_validate.json`, `EP002_edit_report.json`, `EP002_mix.wav`.
+- `EPISODES/EP002/` : `episode.json`, `choreography.py`, `EP002_scene.blend`, `tracks.json`, `sfx_events.json`.
+- `AUDIO/VOICES/EP002/higgsfield_v3/` (32 prises + `jobs.json`), `AUDIO/VOICES/EP002/voice_selection.json`.
+  Prises retenues : L01 t2, L02 t2, L03 t1, L04 t2, L05 t1, L06 t1, L07 t1, L08 t2, L09 t1, L10 t1, L11 t2,
+  L12 t1, L13 t2, L14 t1, L15 t2, L16 t1.
+- `AUDIO/MUSIC/theme_EP002.flac`, `AUDIO/SFX/coin.wav`, `AUDIO/SFX/sad.wav`.
+- Sauvegardes : `HISTORY/backups/village_before_EP002_bld_0002.blend`, `village_before_EP002_mofus.blend`,
+  `village_after_EP002.blend` (= `WORLD/village_backup.blend`) ; états `HISTORY/states/state_before_EP002_*.json`,
+  `state_after_EP002.json`.
+
+### Contrôle qualité (`qa_check.py`, 2026-12-05) — **PUBLIABLE**
+Résolution 1080×1920 (9:16) · durée 77,00 s (cible 75–80) · H.264 yuv420p · AAC 48 kHz · synchro audio/vidéo
+77,00/77,00 s · −14,0 LUFS · crête −1,4 dBTP · voix officielle Nolan/Higgsfield · sous-titres générés ·
+décalage voix/image max 0,00 s · `validate_world` OK · aucun bâtiment ni Mofu supprimé.
+
+### Vérification visuelle
+Planche de 16 images de la vidéo finale contrôlée (titres, carte du commentaire, étiquettes, jauge, bulles,
+plan final + appel à l'action). La voix n'a **pas** pu être écoutée ici : prononciation de « Rbz04 »
+(L02) et naturel général à valider à l'oreille par le propriétaire.
+
+### État du village après l'épisode
+2 bâtiments (`bld_0001` abandonnée, `bld_0002` en chantier étape 1), 11 Mofus, 280 éléments de nature,
+terrains A/B/C libres. Vote EP001 archivé dans `vote_history` (résolu en EP002 par le commentaire gagnant).
+Nouveau vote : « Qu'est-ce qu'on ajoute ensuite à Pixelvil ? » (libre) + noms des 6 Mofus « Abonné n°k ».
 
 ## 9. Problèmes et solutions
 | Problème | Solution |

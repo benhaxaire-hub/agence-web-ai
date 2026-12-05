@@ -1,0 +1,30 @@
+{
+  "episode": "EP002",
+  "version": "FINAL",
+  "output": "EXPORTS/EP002/PIXELVIL_EP002_FINAL.mp4",
+  "duration_s": 77.0,
+  "frames": 1848,
+  "fps": 24,
+  "voice": "Nolan",
+  "voice_id": "f6220329-670e-59b3-81c4-3583926c577e",
+  "voice_provider": "Higgsfield",
+  "voice_drift_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "subtitle_chunks": 59
+}

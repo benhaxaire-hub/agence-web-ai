@@ -2,8 +2,8 @@
   "schema_version": 1,
   "world_id": "pixelvil",
   "version": 3,
-  "last_validated_episode": "EP001",
-  "updated_at": "2026-12-05T09:20:51+00:00",
+  "last_validated_episode": "EP002",
+  "updated_at": "2026-12-05T11:25:40+00:00",
   "terrain": {
     "file": "WORLD/terrain_grid.json",
     "seed": 7,
@@ -4064,28 +4064,11 @@
     }
   ],
   "pending_vote": {
-    "asked_in": "EP001",
-    "question": "Qu'est-ce qu'on construit ?",
-    "options": [
-      {
-        "num": 1,
-        "label": "Une boulangerie",
-        "type": "bakery",
-        "site": "site_A"
-      },
-      {
-        "num": 2,
-        "label": "Une grande maison",
-        "type": "grand_house",
-        "site": "site_B"
-      },
-      {
-        "num": 3,
-        "label": "Un moulin au bord de la rivière",
-        "type": "watermill",
-        "site": "site_C"
-      }
-    ],
+    "asked_in": "EP002",
+    "question": "Qu'est-ce qu'on ajoute ensuite à Pixelvil ?",
+    "type": "libre",
+    "options": [],
+    "also_asked": "Noms pour les 6 Mofus « Abonné n°1..6 »",
     "status": "en attente du commentaire gagnant"
   },
   "episodes": [
@@ -4094,6 +4077,47 @@
       "title": "J'ai créé un village... et vous allez décider de son avenir.",
       "video_verdict": "PUBLIABLE",
       "closed_at": "2026-12-04T09:20:21+00:00"
+    },
+    {
+      "episode": "EP002",
+      "title": "Vous avez demandé un parc aquatique... mais la caisse est presque vide !",
+      "video_verdict": "PUBLIABLE",
+      "closed_at": "2026-12-05T11:25:40+00:00"
+    }
+  ],
+  "vote_history": [
+    {
+      "asked_in": "EP001",
+      "question": "Qu'est-ce qu'on construit ?",
+      "options": [
+        {
+          "num": 1,
+          "label": "Une boulangerie",
+          "type": "bakery",
+          "site": "site_A"
+        },
+        {
+          "num": 2,
+          "label": "Une grande maison",
+          "type": "grand_house",
+          "site": "site_B"
+        },
+        {
+          "num": 3,
+          "label": "Un moulin au bord de la rivière",
+          "type": "watermill",
+          "site": "site_C"
+        }
+      ],
+      "status": "résolu",
+      "resolved_in": "EP002",
+      "winning_comment": {
+        "author": "@Rbz04ⵣ 🎭",
+        "text": "Un Park aquatique au départ de la rivière",
+        "likes": "non communiqué (aucun nombre affiché ni inventé)",
+        "source": "transmis par le créateur le 2026-12-05 (commentaire le plus liké sous l'EP001)",
+        "note": "Hors des 3 options proposées dans l'EP001 : la règle « le commentaire le plus liké décide » prime. Les terrains A/B/C restent libres."
+      }
     }
   ]
 }

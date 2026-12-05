@@ -1,7 +1,7 @@
 {
   "episode": "EP002",
   "title": "Vous avez demandé un parc aquatique... mais la caisse est presque vide !",
-  "status": "en production",
+  "status": "terminé (PUBLIABLE, 2026-12-05)",
   "winning_comment": {
     "author": "@Rbz04ⵣ 🎭",
     "text": "Un Park aquatique au départ de la rivière",
@@ -56,13 +56,13 @@
   ],
   "comment_card": {"t0": 4.00, "t1": 11.60, "y": 600, "header": "LE COMMENTAIRE LE PLUS LIKÉ",
                    "author": "@Rbz04ⵣ 🎭", "text": "Un Park aquatique au départ de la rivière"},
-  "gauge": {"t0": 40.20, "t1": 64.00, "y": 700, "label": "CAISSE DU VILLAGE", "hidden": [[45.70, 51.95]],
+  "gauge": {"t0": 40.20, "t1": 58.90, "y": 700, "label": "CAISSE DU VILLAGE", "hidden": [[45.70, 51.95]],
             "keys": [[40.2, 0.0], [40.9, 0.09], [42.9, 0.09], [43.3, 0.05], [52.0, 0.05], [52.4, 0.07],
                      [52.9, 0.07], [53.3, 0.09], [53.8, 0.09], [54.2, 0.11], [54.7, 0.11], [55.1, 0.13],
                      [55.6, 0.13], [56.0, 0.15], [56.5, 0.15], [56.9, 0.17]],
             "status": [[40.9, 51.9, "PRESQUE VIDE !", "#ff5d5d", true],
                        [52.0, 57.0, "+1 PIÈCE PAR NOUVEAU MOFU", "#3f9443", false],
-                       [57.0, 64.0, "ON A BESOIN DE TOI !", "#d65a4a", false]]},
+                       [57.0, 58.9, "ON A BESOIN DE TOI !", "#d65a4a", false]]},
   "labels": [
     {"track": "ab1", "t0": 26.20, "t1": 36.60, "num": "1", "text": "ABONNÉ", "color": "#ffcf6b", "scale": 0.72},
     {"track": "ab2", "t0": 26.60, "t1": 36.60, "num": "2", "text": "ABONNÉ", "color": "#8eeaff", "scale": 0.72},

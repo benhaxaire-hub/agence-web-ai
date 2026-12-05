@@ -63,3 +63,40 @@ Ne jamais supprimer d'entrée. Format : date · épisode · modification · rais
 - **Raison** : retour du propriétaire (« la voix ne parle pas assez vite ») ; essais +20/+40 mesurés.
 - **Fichiers** : `VOICE_CONFIG.json`, `SCRIPTS/generate_voice.py`, `EXPORTS/EP001/PIXELVIL_EP001_FINAL.mp4/.srt`.
 - **Résultat** : 17,3 lettres/s ; contrôle qualité PUBLIABLE ; village inchangé, validation OK.
+
+## 2026-12-05 · EP002 — « Vous avez demandé un parc aquatique... mais la caisse est presque vide ! »
+
+### Demande communautaire
+- Commentaire le plus liké sous l'EP001 (transmis par le propriétaire) : **@Rbz04ⵣ 🎭** « Un Park aquatique au
+  départ de la rivière » — nombre de likes non communiqué (rien d'affiché ni d'inventé). Hors des 3 options :
+  la règle « le commentaire le plus liké décide » prime ; terrains A/B/C laissés libres.
+- Consigne : expliquer qu'il manque de l'argent et qu'il faut beaucoup d'abonnés. 6 abonnés, pseudos inconnus.
+
+### Village (ajouts uniquement, sauvegarde + contrôle automatiques)
+- **`bld_0002`** « Le parc aquatique de la source », type `water_park_stage1`, (−11, 12.5, 0), statut
+  « en chantier (étape 1) » — posé sur l'étang-source (seule emprise libre ; aucune nature touchée).
+  Sauvegarde : `HISTORY/backups/village_before_EP002_bld_0002.blend`.
+- **`mofu_0006`–`mofu_0011`** « Abonné n°1 » à « Abonné n°6 » (`owner: null`), placement automatique.
+  Sauvegarde : `HISTORY/backups/village_before_EP002_mofus.blend`.
+- Aucun élément déplacé, modifié ou supprimé ; palette inchangée ; validation OK ; manifeste complété
+  (nouveaux maillages/matériaux seulement).
+
+### Scripts (ajouts compatibles, EP001 reproductible à l'identique)
+- `pvlib/models.py` : nouveau modèle `water_park_stage1` (aucune fonction existante modifiée).
+- `add_building.py --status` ; `add_character.py --anonymous N`.
+- `edit_video.py` : `comment_card`, `gauge` (+ plages `hidden`), étiquettes `t1`/`scale`, `cta` configurable,
+  polices de secours (DejaVu Sans, Noto Color Emoji) pour « ⵣ » et les emoji.
+- `generate_sound.py` : bruitages ajoutés `coin`, `sad` (`--additions`) ; musique EP002. Anciens sons identiques (MD5).
+- `generate_voice.py` : champ `speak` (texte prononcé ≠ texte affiché).
+- `finalize_episode.py` : archive le vote précédent dans `vote_history`.
+
+### Règle d'histoire introduite
+- Caisse du village : chaque nouveau Mofu (abonné) apporte une pièce ; jauge sans chiffre. Le grand toboggan
+  sera terminé plus tard (nouveau type `water_park_stage2`, jamais modifier l'étape 1).
+
+### Production
+- Voix Nolan v3 (inchangée) : 32 prises (~10 crédits). Rendu 1 848 images ; images 86–288 puis 883–1225
+  re-rendues après corrections de cadrage (carte du commentaire, tirelire masquée par un buisson).
+- Incident : un test de montage de 12 s a été commité sous le nom FINAL (commit f5767bd) → retiré aussitôt (390d822).
+- **Résultat** : `EXPORTS/EP002/PIXELVIL_EP002_FINAL.mp4` — 77,0 s, −14,0 LUFS, −1,4 dBTP — contrôle qualité
+  **PUBLIABLE** ; clôture : `state_after_EP002.json`, `village_after_EP002.blend`.
