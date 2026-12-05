@@ -46,7 +46,7 @@
   "titles": [
     {"t0": 0.10, "t1": 3.70, "text": "VOUS L'AVEZ\nDEMANDÉ...", "pos": "top", "style": "hook"},
     {"t0": 13.40, "t1": 18.20, "text": "LE PARC\nAQUATIQUE !", "pos": "top", "style": "big"},
-    {"t0": 25.60, "t1": 30.90, "text": "6 ABONNÉS =\n6 MOFUS !", "pos": "top", "style": "big"},
+    {"t0": 25.60, "t1": 29.20, "text": "6 ABONNÉS =\n6 MOFUS !", "pos": "top", "style": "big"},
     {"t0": 37.00, "t1": 39.50, "text": "PETIT\nPROBLÈME...", "pos": "top", "style": "big"},
     {"t0": 45.90, "t1": 50.80, "text": "LE TOBOGGAN\nATTENDRA...", "pos": "top", "style": "big"},
     {"t0": 51.20, "t1": 57.00, "text": "1 MOFU =\n1 PIÈCE !", "pos": "top", "style": "big"},
@@ -56,7 +56,7 @@
   ],
   "comment_card": {"t0": 4.00, "t1": 11.60, "y": 600, "header": "LE COMMENTAIRE LE PLUS LIKÉ",
                    "author": "@Rbz04ⵣ 🎭", "text": "Un Park aquatique au départ de la rivière"},
-  "gauge": {"t0": 40.20, "t1": 64.00, "y": 700, "label": "CAISSE DU VILLAGE",
+  "gauge": {"t0": 40.20, "t1": 64.00, "y": 700, "label": "CAISSE DU VILLAGE", "hidden": [[45.70, 51.95]],
             "keys": [[40.2, 0.0], [40.9, 0.09], [42.9, 0.09], [43.3, 0.05], [52.0, 0.05], [52.4, 0.07],
                      [52.9, 0.07], [53.3, 0.09], [53.8, 0.09], [54.2, 0.11], [54.7, 0.11], [55.1, 0.13],
                      [55.6, 0.13], [56.0, 0.15], [56.5, 0.15], [56.9, 0.17]],
@@ -74,7 +74,6 @@
   ],
   "bubbles": [
     {"track": "plouf_head", "t0": 18.60, "t1": 20.80, "text": "YOUPI !"},
-    {"track": "ab1_head", "t0": 31.60, "t1": 33.60, "text": "?"},
     {"track": "champi_head", "t0": 37.30, "t1": 39.30, "text": "?"},
     {"track": "champi_head", "t0": 46.20, "t1": 48.90, "text": "OH NON..."},
     {"track": "champi_head", "t0": 51.30, "t1": 53.00, "text": "!"}

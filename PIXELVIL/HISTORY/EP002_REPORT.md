@@ -1,0 +1,79 @@
+# EP002 — RAPPORT DE PRODUCTION
+
+**Titre** : « Vous avez demandé un parc aquatique... mais la caisse est presque vide ! »
+**Date** : 2026-12-05 · **Statut** : __STATUT__
+**Demande communautaire** : commentaire le plus liké sous l'EP001, de **@Rbz04ⵣ 🎭** :
+« Un Park aquatique au départ de la rivière » (nombre de likes **non communiqué** : rien d'affiché ni d'inventé).
+Hors des 3 options proposées dans l'EP001 : la règle « le commentaire le plus liké décide » prime ;
+les terrains `site_A/B/C` restent libres.
+**Consigne du propriétaire** : faire comprendre qu'il manque un peu d'argent et qu'il faut beaucoup d'abonnés.
+**Abonnés** : 6 à ce jour, pseudos non communiqués → 6 Mofus « Abonné n°1 » à « Abonné n°6 » (choix du propriétaire).
+
+## 1. Scénario (réalisé)
+
+| Temps | Image | Voix (repère) |
+|---|---|---|
+| 0–3,6 s | Vue large de l'île, plongée vers l'étang à la source de la rivière (encore vide). « VOUS L'AVEZ DEMANDÉ... » | L01 0,3 |
+| 3,6–11,6 s | Au village : carte « LE COMMENTAIRE LE PLUS LIKÉ — @Rbz04ⵣ 🎭 — « Un Park aquatique au départ de la rivière » ». Les fondateurs s'emballent, Plouf saute plus haut que tout le monde. | L02 4,2 · L03 7,9 |
+| 11,6–22,3 s | À la source : le parc aquatique sort de terre (13,5 s, étincelles, poussière). « LE PARC AQUATIQUE ! ». Plouf arrive en bondissant, plonge dans le bassin (éclaboussures) et flotte, bulle « YOUPI ! ». | L04 12,2 · L05 18,4 |
+| 22,3–36,8 s | Au village : « 6 ABONNÉS = 6 MOFUS ! », les 6 nouveaux Mofus apparaissent un par un (26,0 → 28,0) avec étiquettes « 1 ABONNÉ » … « 6 ABONNÉ » ; ils penchent la tête (pas encore de nom) puis sautent. | L06 22,6 · L07 25,7 · L08 31,2 |
+| 36,8–51 s | Au chantier : Champi regarde la tour inachevée (« ? »), une tirelire apparaît, il la secoue : une seule pièce tombe. Jauge « CAISSE DU VILLAGE — PRESQUE VIDE ! » (sans chiffre). Gros plan sur le toboggan troué : « LE TOBOGGAN ATTENDRA... », bulle « OH NON... », trombone triste, Champi et Plouf s'affaissent. | L09 37,0 · L10 39,6 · L11 45,8 |
+| 51–64 s | Au village : « 1 MOFU = 1 PIÈCE ! » — chaque nouvel abonné saute et une pièce jaillit (6 tintements), la jauge remonte un peu. « ABONNE-TOI POUR AIDER ! » ; une case libre s'illumine : « ? TON MOFU ICI ? » ; tout le monde saute. | L12 51,2 · L13 57,2 |
+| 64–77 s | Plan large : le parc à la source + le village. « QU'EST-CE QU'ON AJOUTE ? » → « À VOUS DE DÉCIDER ! », signature sonore, « TON IDÉE EN COMMENTAIRE + ABONNE-TOI ! ». | L14 64,4 · L15 67,6 · L16 71,2 |
+
+## 2. Règle d'histoire introduite (à garder dans les épisodes suivants)
+- **Caisse du village** : chaque nouveau Mofu (= chaque nouvel abonné) apporte une pièce. Jauge visuelle, **jamais de chiffre ni d'objectif chiffré**.
+- **Parc aquatique** `bld_0002` : étape 1 (bassin + tour inachevée + toboggan troué). Le grand toboggan sera
+  terminé dans un épisode futur, quand la communauté aura grandi (nouveau type `water_park_stage2`, jamais
+  modifier `water_park_stage1`).
+
+## 3. Éléments créés (permanents)
+- `bld_0002` « Le parc aquatique de la source » — type `water_park_stage1`, position (−11, 12.5, 0), rot 0,
+  statut « en chantier (étape 1) ». Posé sur l'étang-source : seule emprise 4×4 m libre de toute nature,
+  site, bâtiment ou Mofu (aucun arbre/rocher/roseau touché). Couleurs : uniquement des clés EXISTANTES de la
+  palette (palette inchangée).
+- Mofus `mofu_0006` à `mofu_0011` « Abonné n°1 » à « Abonné n°6 » (`owner: null`, `anonymous_index` 1–6) :
+  n°1 caillou (8.09, 4.94), n°2 goutte (9.01, 3.85), n°3 champignon (7.63, 3.12), n°4 caillou (4.91, 6.13),
+  n°5 feuille (5.11, 8.01), n°6 caillou (8.79, 2.49). Apparence dérivée de façon stable du numéro.
+
+## 4. Éléments modifiés / supprimés / déplacés
+Aucun. (`authorized_changes` : ajouts seulement.)
+
+## 5. Éléments temporaires (scène d'épisode uniquement)
+Caméra `CAM_EP002`, apparition animée du parc (échelle, dans la scène d'épisode seulement), tirelire
+`EP002_piggy`, 7 pièces, repère « ton Mofu ici » (case libre calculée par la même règle que `add_character.py`),
+gerbes d'étincelles / éclaboussures / poussière.
+
+## 6. Scripts utilisés / modifiés
+- Nouveaux réglages : `add_building.py --status`, `add_character.py --anonymous N`.
+- `pvlib/models.py` : AJOUT de `water_park_stage1` (+ `_slide_segment`) ; aucune fonction existante modifiée.
+- `edit_video.py` : carte du commentaire (`comment_card`, polices de secours DejaVu Sans / Noto Color Emoji
+  pour « ⵣ » et « 🎭 »), jauge (`gauge`), étiquettes `t1`/`scale`, `cta` configurable — EP001 inchangé par défaut.
+- `generate_sound.py` : bruitages ajoutés `coin`, `sad` (`--additions`, les anciens sons sont identiques —
+  vérifié par somme MD5) ; musique `EPISODE_MUSIC["EP002"]` (même thème, 112 BPM, Fa majeur, signature).
+- `generate_voice.py` : champ `speak` (prononciation) distinct du texte affiché.
+- `finalize_episode.py` : archive le vote précédent et son résultat dans `vote_history`.
+- Chaîne : `add_building.py` → `add_character.py` → `animate_scene.py` → `render_episode.py` →
+  `generate_sound.py --additions --music EP002` → voix Higgsfield → `generate_voice.py --import-higgsfield` →
+  `edit_video.py` → `qa_check.py` → `finalize_episode.py`.
+
+## 7. Paramètres vocaux
+Voix officielle inchangée : Higgsfield « Nolan » `f6220329-670e-59b3-81c4-3583926c577e`, `seed_audio_1_5`,
+`voice_style` officiel, `pitch_rate 2`, `speech_rate 40`, mp3. 16 répliques × 2 prises = 32 prises
+(~10 crédits ; solde avant : 49,66). Prise la plus courte qui tient dans son créneau
+(`AUDIO/VOICES/EP002/voice_selection.json`). L02 : texte affiché « Rbz04 », texte prononcé
+« Erre-Bé-Zède zéro quatre » (champ `speak`) — **prononciation à vérifier à l'oreille**.
+
+## 8. Fichiers générés et contrôle qualité
+__QA__
+
+## 9. Problèmes et solutions
+| Problème | Solution |
+|---|---|
+| Palette verrouillée : ajouter des couleurs aurait changé son empreinte | Parc construit uniquement avec des couleurs existantes (`accessory_3` turquoise pour l'eau du bassin, etc.) |
+| Toboggan vu de face (il descendait vers la caméra) | Réorienté vers +X : vu de profil, trou bien lisible |
+| Carte du commentaire puis sous-titres masquant les Mofus | Carte remontée (y 600) et plan recadré : Mofus entre la carte et les sous-titres ; images 86–288 re-rendues |
+| Étiquettes « ABONNÉ » trop hautes (ambiguës) et n°5 sous le titre | Ancrage abaissé (0,8 m), titre raccourci, bulle « ? » superflue retirée (pistes 2D seulement) |
+| Plouf immergé dans le bassin | Remonte à la surface après le plongeon (flotte) |
+| `getbbox(embedded_color=…)` non supporté par Pillow | Emoji rendu puis recadré à sa boîte réelle |
+| Test de montage de 12 s commité sous le nom FINAL | Retiré immédiatement (commit 390d822) |

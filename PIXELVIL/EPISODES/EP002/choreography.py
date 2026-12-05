@@ -123,21 +123,25 @@ def run(ctx):
 
     # ───────── 36.8–51 : la caisse presque vide ─────────
     ch.hold(36.7)
-    ch.place(36.8, (-8.35, 12.35))
+    ch.place(36.8, (-8.2, 12.25))
     ch.face_point(37.2, TOWER)
     ch.tilt_head(37.5)
     pl.face_point(37.6, TOWER)
     piggy = _piggy(col)
-    piggy.location = (-7.85, 13.05, 0.0)
+    piggy.location = (-8.65, 13.0, 0.0)                  # devant les roseaux, pas derrière le buisson
     piggy.rotation_euler = (0, 0, math.radians(200))
     _pop(piggy, tl, 40.4)
+    for f, sc in ((tl.f(51.0) - 1, 1.0), (tl.f(51.0), 0.001)):   # rangée pendant le panoramique (plan large final)
+        piggy.scale = (sc, sc, sc)
+        piggy.keyframe_insert("scale", frame=f)
     ev.append({"t": 40.4, "sfx": "pop"})
-    ch.face_point(40.8, (-7.85, 13.05))
-    t = ch.hop_to(41.4, (-8.1, 12.6), hop_dur=0.28)
+    ch.face_point(40.8, (-8.65, 13.0))
+    t = ch.hop_to(41.4, (-8.4, 12.55), hop_dur=0.28)
+    ch.face_point(t + 0.05, (-8.65, 13.0))
     _shake(piggy, tl, 42.2, 1.0)
     ev += [{"t": 42.25, "sfx": "clatter", "gain": 0.6}, {"t": 42.75, "sfx": "clatter", "gain": 0.5}]
     coin = _coin(col, "EP002_coin_piggy")
-    _coin_drop(coin, tl, 43.0, (-7.85, 13.05, 0.55), (-7.6, 12.6, 0.06))
+    _coin_drop(coin, tl, 43.0, (-8.65, 13.0, 0.55), (-8.95, 12.55, 0.06))
     ev.append({"t": 43.05, "sfx": "coin"})
     ch.face_camera(43.8)
     _sad(ch, 44.1, 45.6)
@@ -190,7 +194,7 @@ def run(ctx):
     ctx.track("plouf_head", lambda: pl.root.matrix_world.translation + _v(0, 0, 1.0))
     ctx.track("ab1_head", lambda: abos[0].root.matrix_world.translation + _v(0, 0, 1.0))
     for k, mo in enumerate(abos):
-        ctx.track(f"ab{k + 1}", lambda mo=mo: mo.root.matrix_world.translation + _v(0, 0, 1.25))
+        ctx.track(f"ab{k + 1}", lambda mo=mo: mo.root.matrix_world.translation + _v(0, 0, 0.8))
     ctx.track("free_spot", lambda: _v(spot[0], spot[1], 1.0))
 
 

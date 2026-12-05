@@ -656,10 +656,18 @@ def main():
             paste_center(canvas, cc_img, W / 2, cc.get("y", 760) + 4 * math.sin(t * 2.2),
                          pop_factor(t - cc["t0"], 0.35), min(1, (cc["t1"] - t) / 0.25))
         if gauge and gauge["t0"] <= t <= gauge["t1"]:
-            st_ = next(((s_[2], s_[3], s_[4]) for s_ in gauge.get("status", []) if s_[0] <= t <= s_[1]), None)
-            gi = gauge_img(fonts, gauge, interp_keys(gauge["keys"], t), t, st_)
-            paste_center(canvas, gi, W / 2, gauge.get("y", 680), pop_factor(t - gauge["t0"], 0.3),
-                         min(1, (gauge["t1"] - t) / 0.25))
+            # fenêtres d'affichage = [t0, t1] moins les plages "hidden" (ex. gros plan à ne pas masquer)
+            wins, start = [], gauge["t0"]
+            for h0, h1 in sorted(gauge.get("hidden", [])):
+                wins.append((start, h0))
+                start = h1
+            wins.append((start, gauge["t1"]))
+            win = next(((a0, a1) for a0, a1 in wins if a0 <= t <= a1), None)
+            if win:
+                st_ = next(((s_[2], s_[3], s_[4]) for s_ in gauge.get("status", []) if s_[0] <= t <= s_[1]), None)
+                gi = gauge_img(fonts, gauge, interp_keys(gauge["keys"], t), t, st_)
+                paste_center(canvas, gi, W / 2, gauge.get("y", 680), pop_factor(t - win[0], 0.3),
+                             min(1, (win[1] - t) / 0.25))
         if t >= cta_spec["t0"]:
             paste_center(canvas, cta, W / 2, 1495, pop_factor(t - cta_spec["t0"]))
         for c in chunks_vis:
