@@ -1,0 +1,153 @@
+{
+ "voice": {
+  "provider": "Higgsfield",
+  "model": "text2speech_v2",
+  "variant": "elevenlabs",
+  "voice_type": "preset",
+  "voice_id": "f6220329-670e-59b3-81c4-3583926c577e",
+  "name": "Nolan"
+ },
+ "generated_at": "2026-12-04",
+ "jobs": {
+  "L01_take1": {
+   "job_id": "46c8e883-130c-42e2-89b8-7ba94a483b72",
+   "file": "L01_take1.mp3",
+   "duration": 3.709388
+  },
+  "L01_take2": {
+   "job_id": "f604e929-2518-4285-ad4a-2cacb11f70a8",
+   "file": "L01_take2.mp3",
+   "duration": 3.474286
+  },
+  "L02_take1": {
+   "job_id": "9f3d2995-b428-4c5d-9512-c17c6bcc21a8",
+   "file": "L02_take1.mp3",
+   "duration": 2.194286
+  },
+  "L02_take2": {
+   "job_id": "63bd1e79-231b-4b75-bc0e-e8d7ecd57823",
+   "file": "L02_take2.mp3",
+   "duration": 2.115918
+  },
+  "L03_take1": {
+   "job_id": "9268d089-082a-40cb-9347-e18aee84ac23",
+   "file": "L03_take1.mp3",
+   "duration": 2.272653
+  },
+  "L03_take2": {
+   "job_id": "2372768d-d64d-4395-8ea7-032203f8e9c4",
+   "file": "L03_take2.mp3",
+   "duration": 2.194286
+  },
+  "L04_take1": {
+   "job_id": "e18cb8ad-4c2a-41f8-be9d-ce83fc030c19",
+   "file": "L04_take1.mp3",
+   "duration": 5.485714
+  },
+  "L04_take2": {
+   "job_id": "aff3237a-a9a2-4ae8-bde6-8662d80057aa",
+   "file": "L04_take2.mp3",
+   "duration": 6.269388
+  },
+  "L05_take1": {
+   "job_id": "513b7f08-c21c-4495-afe1-347c09ab7664",
+   "file": "L05_take1.mp3",
+   "duration": 4.127347
+  },
+  "L05_take2": {
+   "job_id": "abd4a4f3-ffdb-4150-a373-5dfdb7cf39d6",
+   "file": "L05_take2.mp3",
+   "duration": 4.205714
+  },
+  "L06_take1": {
+   "job_id": "dc5df31b-dd1b-4790-b7cc-b5a35d1ec9d0",
+   "file": "L06_take1.mp3",
+   "duration": 7.627755
+  },
+  "L06_take2": {
+   "job_id": "52d2b308-42a2-4aeb-82ea-7f684c3ea3b6",
+   "file": "L06_take2.mp3",
+   "duration": 7.000816
+  },
+  "L07_take1": {
+   "job_id": "ac18e646-7f25-4f94-b941-2cbd6ce25c31",
+   "file": "L07_take1.mp3",
+   "duration": 2.35102
+  },
+  "L07_take2": {
+   "job_id": "37511e41-880d-472f-a686-d41440b39c65",
+   "file": "L07_take2.mp3",
+   "duration": 2.194286
+  },
+  "L08_take1": {
+   "job_id": "8338d380-6112-40c3-a733-693e98a9c485",
+   "file": "L08_take1.mp3",
+   "duration": 4.284082
+  },
+  "L08_take2": {
+   "job_id": "0834f8f5-7156-42b6-b32f-f3247bb7d5bf",
+   "file": "L08_take2.mp3",
+   "duration": 4.519184
+  },
+  "L09_take1": {
+   "job_id": "5de922dc-cc17-4636-9a17-30fa4c8a3a73",
+   "file": "L09_take1.mp3",
+   "duration": 2.429388
+  },
+  "L09_take2": {
+   "job_id": "54578272-c0aa-481a-b1fe-b54a072469ce",
+   "file": "L09_take2.mp3",
+   "duration": 1.959184
+  },
+  "L10_take1": {
+   "job_id": "b8f4f18a-3483-4e57-bc1a-65956bcbc61a",
+   "file": "L10_take1.mp3",
+   "duration": 2.272653
+  },
+  "L10_take2": {
+   "job_id": "291365fe-5d9c-4465-a2cf-9cc4af706ed1",
+   "file": "L10_take2.mp3",
+   "duration": 2.115918
+  },
+  "L11_take1": {
+   "job_id": "9fdee257-05d7-4b60-ba75-6de8e32b2988",
+   "file": "L11_take1.mp3",
+   "duration": 2.115918
+  },
+  "L11_take2": {
+   "job_id": "8f71d6ae-bd0a-4c36-ab59-3e9ece414379",
+   "file": "L11_take2.mp3",
+   "duration": 1.959184
+  },
+  "L12_take1": {
+   "job_id": "581b0fd7-0c4f-4b3f-aaf5-25bcc7154708",
+   "file": "L12_take1.mp3",
+   "duration": 2.037551
+  },
+  "L12_take2": {
+   "job_id": "75554554-51ce-492a-908e-11324f497b20",
+   "file": "L12_take2.mp3",
+   "duration": 2.115918
+  },
+  "L13_take1": {
+   "job_id": "cf0c8cac-5ad8-410e-9ade-b8f076ac5750",
+   "file": "L13_take1.mp3",
+   "duration": 1.410612
+  },
+  "L13_take2": {
+   "job_id": "d74e57e3-860f-4955-b3ab-2fbbd723d146",
+   "file": "L13_take2.mp3",
+   "duration": 1.410612
+  },
+  "L14_take1": {
+   "job_id": "c5c66e35-8295-4472-9dc8-c25e51983ccf",
+   "file": "L14_take1.mp3",
+   "duration": 1.880816
+  },
+  "L14_take2": {
+   "job_id": "9eaf22a1-4032-4132-9ee5-e34e357d15de",
+   "file": "L14_take2.mp3",
+   "duration": 2.194286
+  }
+ }
+}

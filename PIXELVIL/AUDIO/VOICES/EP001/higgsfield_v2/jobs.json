@@ -1,0 +1,156 @@
+{
+ "voice": {
+  "provider": "Higgsfield",
+  "model": "seed_audio_1_5",
+  "voice_type": "preset",
+  "voice_id": "f6220329-670e-59b3-81c4-3583926c577e",
+  "name": "Nolan",
+  "voice_style": "Présentateur de dessin animé français, très joyeux et enthousiaste, souriant, intonations très variées, pas criard",
+  "pitch_rate": 2,
+  "format": "mp3"
+ },
+ "generated_at": "2026-12-04",
+ "reason": "Retour du propriétaire : voix trop grave et pas assez expressive (essai A retenu)",
+ "jobs": {
+  "L01_take1": {
+   "job_id": "7ab1116d-7e91-485a-862d-0d8b89f5b79d",
+   "file": "L01_take1.mp3",
+   "duration": 4.284
+  },
+  "L01_take2": {
+   "job_id": "dac597ad-0f19-448f-b1ba-3e5b10d5a730",
+   "file": "L01_take2.mp3",
+   "duration": 4.519
+  },
+  "L02_take1": {
+   "job_id": "fcece0e1-18ca-4d75-be1f-d195e216a50e",
+   "file": "L02_take1.mp3",
+   "duration": 3.422
+  },
+  "L02_take2": {
+   "job_id": "a72f060c-361f-45f5-a5cf-402488f4bf50",
+   "file": "L02_take2.mp3",
+   "duration": 2.612
+  },
+  "L03_take1": {
+   "job_id": "da3dfa2e-756b-48af-a40d-1c69961f3907",
+   "file": "L03_take1.mp3",
+   "duration": 3.396
+  },
+  "L03_take2": {
+   "job_id": "4b841120-f343-43de-ba10-41c0ca47f5fb",
+   "file": "L03_take2.mp3",
+   "duration": 2.821
+  },
+  "L04_take1": {
+   "job_id": "b360b687-af82-4d8f-b6e4-37ed1ac0fcfa",
+   "file": "L04_take1.mp3",
+   "duration": 5.904
+  },
+  "L04_take2": {
+   "job_id": "fc82bfaf-ca67-472c-a12b-d20717d3ad4c",
+   "file": "L04_take2.mp3",
+   "duration": 6.165
+  },
+  "L05_take1": {
+   "job_id": "9fe5a66a-c9f1-4b61-a2c9-9e57374364a3",
+   "file": "L05_take1.mp3",
+   "duration": 5.042
+  },
+  "L05_take2": {
+   "job_id": "9fb24c01-e327-48d1-a73d-8848b16397f5",
+   "file": "L05_take2.mp3",
+   "duration": 5.277
+  },
+  "L06_take1": {
+   "job_id": "d84e9fbb-5579-4f2f-b290-41e88554b2f2",
+   "file": "L06_take1.mp3",
+   "duration": 8.15
+  },
+  "L06_take2": {
+   "job_id": "71c731e9-9f08-4a64-be27-9bd6db7ecce4",
+   "file": "L06_take2.mp3",
+   "duration": 9.587
+  },
+  "L07_take1": {
+   "job_id": "b569f7bd-3601-48c7-b598-d1ea30536ca5",
+   "file": "L07_take1.mp3",
+   "duration": 2.9
+  },
+  "L07_take2": {
+   "job_id": "4d6f2c56-3729-4e12-a433-c29120f4681c",
+   "file": "L07_take2.mp3",
+   "duration": 3.004
+  },
+  "L08_take1": {
+   "job_id": "337cc784-7b0c-47bc-acfa-43437dedeb9d",
+   "file": "L08_take1.mp3",
+   "duration": 5.956
+  },
+  "L08_take2": {
+   "job_id": "98d86215-687e-484f-be23-8419745dc547",
+   "file": "L08_take2.mp3",
+   "duration": 5.277
+  },
+  "L09_take1": {
+   "job_id": "2ba1cd3c-3aa5-448f-a4aa-87b5f114e4da",
+   "file": "L09_take1.mp3",
+   "duration": 2.22
+  },
+  "L09_take2": {
+   "job_id": "8f864fdc-bf9f-49ae-aca2-4d6c8d2ae297",
+   "file": "L09_take2.mp3",
+   "duration": 3.056
+  },
+  "L10_take1": {
+   "job_id": "343b4da1-8ecb-4b94-917a-5665f949dfe3",
+   "file": "L10_take1.mp3",
+   "duration": 2.377
+  },
+  "L10_take2": {
+   "job_id": "a60bb55c-642d-4540-bf09-a055990d30eb",
+   "file": "L10_take2.mp3",
+   "duration": 2.351
+  },
+  "L11_take1": {
+   "job_id": "b60f2256-26d3-4ad6-bf96-4c667ca9a442",
+   "file": "L11_take1.mp3",
+   "duration": 2.09
+  },
+  "L11_take2": {
+   "job_id": "9da7ee70-24ea-4d03-9b5d-59a3fc73a0d8",
+   "file": "L11_take2.mp3",
+   "duration": 2.351
+  },
+  "L12_take1": {
+   "job_id": "758dcf0f-a85a-4ae9-921c-70f93b0ec22b",
+   "file": "L12_take1.mp3",
+   "duration": 2.9
+  },
+  "L12_take2": {
+   "job_id": "fbd2a4c0-8d58-4b07-a767-abd540dd3f6a",
+   "file": "L12_take2.mp3",
+   "duration": 2.612
+  },
+  "L13_take1": {
+   "job_id": "88bc4c34-5424-442b-af0c-8854a3fc00e9",
+   "file": "L13_take1.mp3",
+   "duration": 1.437
+  },
+  "L13_take2": {
+   "job_id": "8ef2190d-efd3-4e5f-bfb7-ab52d3f3b651",
+   "file": "L13_take2.mp3",
+   "duration": 1.384
+  },
+  "L14_take1": {
+   "job_id": "cbf63040-0380-4687-9c12-dc9d6030a057",
+   "file": "L14_take1.mp3",
+   "duration": 1.463
+  },
+  "L14_take2": {
+   "job_id": "6622833d-0759-41f2-963f-d0a95ef4d767",
+   "file": "L14_take2.mp3",
+   "duration": 1.28
+  }
+ }
+}

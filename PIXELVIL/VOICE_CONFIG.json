@@ -1,0 +1,159 @@
+{
+  "_doc": "CONFIGURATION VOCALE OFFICIELLE DE PIXELVIL. Ne jamais changer la voix sans l'autorisation écrite du propriétaire du projet.",
+  "provider": "Higgsfield",
+  "official_voice": {
+    "name": "Nolan",
+    "provider": "Higgsfield",
+    "voice_id": "f6220329-670e-59b3-81c4-3583926c577e",
+    "voice_type": "preset",
+    "gender": "male",
+    "source": "Voix préréglée Higgsfield (list_voices), extrait : d1xarpci4ikg0w.cloudfront.net/audio_voice/f6220329-670e-59b3-81c4-3583926c577e/preview-0210a5fa5982b348.mp3",
+    "language_used": "fr (texte français ; aucun paramètre de langue exposé par le modèle)",
+    "verified_on": "2026-12-04",
+    "verified_how": "list_voices (Higgsfield) : une seule voix nommée « Nolan » sur 115 voix listées.",
+    "identity_note": "Voix DISTINCTE de « Nolan - Dynamic advertising » d'ElevenLabs (xIS5V9lKfJu3LtLnlTVI) : même prénom, aucune preuve que ce soit le même timbre. Ne pas confondre."
+  },
+  "authorization": {
+    "date": "2026-12-04",
+    "by": "propriétaire du projet",
+    "decision": "Message du propriétaire : « Nolan higgsfield » + confirmation du téléchargement, après explication que la voix n'est pas forcément identique à celle d'ElevenLabs.",
+    "reason": "Voix ElevenLabs bloquée (HTTP 402, compte gratuit)."
+  },
+  "model": {
+    "tool": "Higgsfield generate_audio / generate_audio_batch",
+    "model_id": "seed_audio_1_5",
+    "parameters_used": {
+      "voice_type": "preset",
+      "voice_id": "f6220329-670e-59b3-81c4-3583926c577e",
+      "voice_style": "Présentateur de dessin animé français, très joyeux et enthousiaste, souriant, intonations très variées, pas criard",
+      "pitch_rate": 2,
+      "format": "mp3",
+      "speech_rate": 40
+    },
+    "parameters_exposed": "mode, voice_type, voice_id, voice_style (≤500 car.), format, sample_rate, speech_rate (−50..100), loudness_rate (−50..100), pitch_rate (−12..12), batch_size — d'après models_explore(get seed_audio_1_5)",
+    "why": "Le propriétaire a trouvé text2speech_v2 trop grave et pas assez expressif. Essais du 2026-12-04 (AUDIO/VOICES/EP001/tests_expressivite/essais.json) : réglage A retenu (F0 médiane ~195 Hz contre 135 Hz) ; B (pitch +4, ~207 Hz) disponible si encore trop grave. v3 (2026-12-04) : « ne parle pas assez vite » → speech_rate 40 après essais +20/+40 (AUDIO/VOICES/EP001/tests_debit/essais.json) : 12,2 → 15,9 lettres/s, hauteur conservée.",
+    "note": "Même preset Nolan, moteur différent : le timbre peut légèrement différer de la version text2speech_v2."
+  },
+  "generation": {
+    "how": "Génération via les outils Higgsfield : 1 requête par réplique et par prise, texte EXACT d'episode.json, model seed_audio_1_5 + paramètres de model.parameters_used. Limite : 6 tâches simultanées.",
+    "cost_observed": "seed_audio_1_5 : ~0,32 crédit par prise (EP001 v2 : 28 prises ≈ 9 crédits)",
+    "takes_per_line": 2,
+    "output": "AUDIO/VOICES/<EP>/higgsfield_v3/Lxx_takeN.mp3 + jobs.json",
+    "download_hosts": [
+      "d8j0ntlcm91z4.cloudfront.net (résultats)",
+      "d1xarpci4ikg0w.cloudfront.net / cdn.higgsfield.ai (extraits)"
+    ],
+    "import": "python SCRIPTS/generate_voice.py --episode EPxxx --import-higgsfield --hf-dir higgsfield_v3",
+    "selection_rule": "prise qui tient dans le créneau de la réplique ; à égalité, la plus COURTE (selection_prefer) — débit demandé par le propriétaire. Toutes les prises sont conservées.",
+    "word_timing": "pas d'horodatage fourni : mots calés sur les pauses détectées (silencedetect) puis proportionnellement au nombre de caractères",
+    "min_gap_between_lines_s": 0.15,
+    "selection_prefer": "shortest"
+  },
+  "direction": "Extrêmement joyeuse, enjouée, dynamique, chaleureuse et naturelle : présentateur publicitaire très enthousiaste + conteur de dessin animé. Variations d'intonation, pauses expressives, accents sur les mots importants. Jamais monotone, jamais criarde.",
+  "validated_history": [],
+  "listening_status": "EP001 v3 (seed_audio_1_5, speech_rate 40) générée le 2026-12-04, NON ENCORE VALIDÉE À L'ÉCOUTE par le propriétaire.",
+  "previous_voices": [
+    {
+      "provider": "ElevenLabs",
+      "api_base": "https://api.elevenlabs.io",
+      "api_key_env": "ELEVENLABS_API_KEY",
+      "official_voice": {
+        "name": "Nolan - Dynamic advertising",
+        "voice_id": "xIS5V9lKfJu3LtLnlTVI",
+        "public_owner_id": "4029dabeca677b5914301d66bec8dc520e7b3155965d16ace870de6851402a37",
+        "source": "Bibliothèque de voix ElevenLabs (Voice Library, voix partagée — pas encore dans « Mes voix »)",
+        "language": "fr",
+        "locale": "fr-FR",
+        "accent": "standard",
+        "gender": "male",
+        "age": "middle_aged",
+        "category": "high_quality",
+        "use_case": "advertisement",
+        "descriptive": "excited",
+        "description": "Engaging and energetic professional voice, ideal for your advertisements and announcements",
+        "verified_on": "2026-12-03",
+        "verified_how": "GET /v1/shared-voices?search=Nolan%20Dynamic : une seule correspondance exacte ; la recherche 'Nolan' renvoie 9 voix dont une seule s'appelle « Nolan - Dynamic advertising » (les autres sont anglaises/hongroises : NE PAS les utiliser)."
+      },
+      "access_status": {
+        "state": "BLOQUÉ",
+        "checked_on": "2026-12-03",
+        "error": "HTTP 402 paid_plan_required : « Free users cannot use library voices via the API. Please upgrade your subscription to use this voice. »",
+        "unblock_options": [
+          "A (recommandé) : passer le compte ElevenLabs sur un forfait payant (Starter ou plus), puis relancer : python SCRIPTS/generate_voice.py --episode EP001",
+          "B : générer la narration à la main dans l'interface web ElevenLabs avec la voix Nolan - Dynamic advertising et les réglages ci-dessous, déposer le fichier dans AUDIO/VOICES/EP001/manual/, puis : python SCRIPTS/generate_voice.py --episode EP001 --import AUDIO/VOICES/EP001/manual/<fichier>.mp3"
+        ]
+      },
+      "model": {
+        "model_id": "eleven_multilingual_v2",
+        "why": "Modèle documenté et listé dans verified_languages de cette voix pour fr-FR. Paramètres compatibles : stability, similarity_boost, style, use_speaker_boost, speed.",
+        "other_models_listed_for_fr": [
+          "eleven_v4",
+          "eleven_v4_hq",
+          "eleven_v4_turbo",
+          "eleven_turbo_v2_5",
+          "eleven_flash_v2_5"
+        ],
+        "note": "Les modèles eleven_v4* apparaissent dans verified_languages mais leurs paramètres n'ont pas pu être vérifiés (clé sans permission models_read). Ne les tester qu'une fois l'accès débloqué, et ne garder le changement qu'après validation à l'écoute."
+      },
+      "voice_settings": {
+        "stability": 0.32,
+        "similarity_boost": 0.8,
+        "style": 0.55,
+        "use_speaker_boost": true,
+        "speed": 1.0
+      },
+      "voice_settings_status": "PROPOSÉS, NON ENCORE VALIDÉS À L'ÉCOUTE (aucune génération réelle possible tant que l'accès est bloqué). Stabilité basse + style élevé = interprétation très expressive et enjouée ; vitesse 1.0 = aucune accélération artificielle.",
+      "available_parameters": {
+        "stability": "0.0–1.0 (bas = plus expressif/variable)",
+        "similarity_boost": "0.0–1.0 (fidélité au timbre)",
+        "style": "0.0–1.0 (exagération du style, augmente la latence)",
+        "use_speaker_boost": "booléen",
+        "speed": "0.7–1.2 (1.0 = naturel)"
+      },
+      "generation": {
+        "endpoint": "POST /v1/text-to-speech/{voice_id}/with-timestamps",
+        "output_format": "mp3_44100_128",
+        "language_code": "fr",
+        "takes_per_line": 2,
+        "continuity": "previous_text / next_text envoyés pour garder une intonation continue entre répliques",
+        "selection_rule": "prise dont la durée tient dans le créneau de la réplique ; à égalité, la plus longue (plus de pauses expressives). Toutes les prises sont conservées pour réécoute.",
+        "min_gap_between_lines_s": 0.15
+      },
+      "replaced_on": "2026-12-04",
+      "replaced_because": "HTTP 402 (compte ElevenLabs gratuit) ; remplacement autorisé par le propriétaire"
+    }
+  ],
+  "previous_model_settings": [
+    {
+      "tool": "Higgsfield generate_audio / generate_audio_batch",
+      "model_id": "text2speech_v2",
+      "variant": "elevenlabs",
+      "parameters_exposed": [
+        "variant",
+        "voice_type",
+        "voice_id",
+        "prompt (texte)"
+      ],
+      "note": "Ce modèle n'expose AUCUN réglage de stabilité / style / vitesse / langue : ne pas en inventer. L'interprétation passe par la ponctuation du texte.",
+      "used_for": "EP001 v1 (2026-12-04)",
+      "rejected_because": "retour du propriétaire : voix trop grave et pas assez expressive"
+    },
+    {
+      "tool": "Higgsfield generate_audio / generate_audio_batch",
+      "model_id": "seed_audio_1_5",
+      "parameters_used": {
+        "voice_type": "preset",
+        "voice_id": "f6220329-670e-59b3-81c4-3583926c577e",
+        "voice_style": "Présentateur de dessin animé français, très joyeux et enthousiaste, souriant, intonations très variées, pas criard",
+        "pitch_rate": 2,
+        "format": "mp3",
+        "speech_rate": 40
+      },
+      "parameters_exposed": "mode, voice_type, voice_id, voice_style (≤500 car.), format, sample_rate, speech_rate (−50..100), loudness_rate (−50..100), pitch_rate (−12..12), batch_size — d'après models_explore(get seed_audio_1_5)",
+      "why": "Le propriétaire a trouvé text2speech_v2 trop grave et pas assez expressif. Essais du 2026-12-04 (AUDIO/VOICES/EP001/tests_expressivite/essais.json) : réglage A retenu (F0 médiane ~195 Hz contre 135 Hz) ; B (pitch +4, ~207 Hz) disponible si encore trop grave.",
+      "note": "Même preset Nolan, moteur différent : le timbre peut légèrement différer de la version text2speech_v2.",
+      "used_for": "EP001 v2 (2026-12-04)",
+      "rejected_because": "retour du propriétaire : ne parle pas assez vite"
+    }
+  ]
+}

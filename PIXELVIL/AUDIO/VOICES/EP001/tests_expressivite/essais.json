@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-04",
+ "motif": "Retour du propriétaire : voix « pas assez expressive et trop grave ». Essais sur la réplique L01, même preset Nolan f6220329-670e-59b3-81c4-3583926c577e.",
+ "texte": "J'ai décidé de créer un village... mais il y a un problème !",
+ "essais": {
+  "0_actuel_t2s_v2.mp3": {
+   "model": "text2speech_v2",
+   "variant": "elevenlabs",
+   "f0_median_hz": 135
+  },
+  "A_seed15_pitch2.mp3": {
+   "job_id": "169b25d4-4af9-40c8-b26e-233797171c94",
+   "model": "seed_audio_1_5",
+   "pitch_rate": 2,
+   "voice_style": "Présentateur de dessin animé français, très joyeux et enthousiaste, souriant, intonations très variées, pas criard",
+   "cost": 0.32,
+   "f0_median_hz": 195
+  },
+  "B_seed15_pitch4.mp3": {
+   "job_id": "793ef929-03d9-4a5d-ac24-2c15e65af4ab",
+   "model": "seed_audio_1_5",
+   "pitch_rate": 4,
+   "voice_style": "idem A",
+   "f0_median_hz": 207
+  },
+  "C_eleven_v4_stab025.mp3": {
+   "job_id": "cfe6161c-9268-4d90-b229-fff8a4bdb920",
+   "model": "elevenlabs_v4",
+   "stability": 0.25,
+   "cost": 0.46,
+   "f0_median_hz": 124
+  },
+  "D_qwen_pitch112.mp3": {
+   "job_id": "1d3d42f5-65dd-4df6-84e0-99434579adfc",
+   "model": "qwen_audio_tts",
+   "language": "fr",
+   "pitch_rate": 1.12,
+   "instruction": "Très joyeux et enthousiaste, souriant, intonations variées, voix un peu plus aiguë, jamais criard",
+   "cost": 0.03,
+   "f0_median_hz": 176
+  },
+  "E_qwen_pitch120.mp3": {
+   "job_id": "52ab207b-77d3-418e-83ec-4de2483fb623",
+   "model": "qwen_audio_tts",
+   "language": "fr",
+   "pitch_rate": 1.2,
+   "instruction": "idem D",
+   "f0_median_hz": 192
+  }
+ },
+ "mesure": "F0 médiane (YIN, librosa) — indicatif ; l'expressivité se juge à l'écoute.",
+ "decision": "2026-12-04 : réglage A retenu (seed_audio_1_5, pitch_rate 2, voice_style) après « Continue » du propriétaire ; narration complète régénérée dans higgsfield_v2/."
+}
