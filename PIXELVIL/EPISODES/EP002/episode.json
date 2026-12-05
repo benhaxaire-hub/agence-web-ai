@@ -54,7 +54,7 @@
     {"t0": 64.30, "t1": 70.90, "text": "QU'EST-CE\nQU'ON AJOUTE ?", "pos": "top", "style": "big"},
     {"t0": 70.90, "t1": 77.00, "text": "À VOUS DE\nDÉCIDER !", "pos": "top", "style": "big"}
   ],
-  "comment_card": {"t0": 4.00, "t1": 11.60, "y": 780, "header": "LE COMMENTAIRE LE PLUS LIKÉ",
+  "comment_card": {"t0": 4.00, "t1": 11.60, "y": 600, "header": "LE COMMENTAIRE LE PLUS LIKÉ",
                    "author": "@Rbz04ⵣ 🎭", "text": "Un Park aquatique au départ de la rivière"},
   "gauge": {"t0": 40.20, "t1": 64.00, "y": 700, "label": "CAISSE DU VILLAGE",
             "keys": [[40.2, 0.0], [40.9, 0.09], [42.9, 0.09], [43.3, 0.05], [52.0, 0.05], [52.4, 0.07],

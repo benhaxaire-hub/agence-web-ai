@@ -44,7 +44,8 @@ répliques avec repères `cue`, titres, étiquettes, bulles, question de vote) e
 $PV SCRIPTS/add_building.py --episode EP002 --type bakery --site site_A \
     --name "La boulangerie de Pixelvil" --reason "Commentaire gagnant EP001 : '...' (N likes)"
 ```
-Types existants : `abandoned_house`, `bakery`, `grand_house`, `watermill`. Terrains réservés :
+Types existants : `abandoned_house`, `bakery`, `grand_house`, `watermill`, `water_park_stage1` (EP002).
+Bâtiment pas encore terminé : `--status "en chantier (étape 1)"` (défaut : `construit`). Terrains réservés :
 `site_A` (boulangerie), `site_B` (grande maison), `site_C` (moulin, berge). Hors site : `--pos x y --rot deg`.
 **Nouveau type de bâtiment** : ajouter une NOUVELLE fonction dans `pvlib/models.py` + entrée dans
 `BUILDINGS` ; ne jamais modifier une fonction déjà utilisée.
@@ -57,6 +58,14 @@ $PV SCRIPTS/add_character.py --episode EP002 --csv CONFIG/abonnes_EP002.csv
 Doublons ignorés (pseudo normalisé). Espèce/couleur/accessoire dérivés du pseudo si non fournis
 (même pseudo → même Mofu). Placement automatique sur une case libre autour du village.
 Aucune donnée TikTok n'est récupérée automatiquement : le CSV est fourni par le propriétaire.
+
+**Abonnés dont on ne connaît que le nombre** (EP002) :
+```bash
+$PV SCRIPTS/add_character.py --episode EP002 --anonymous 6 --dry-run
+$PV SCRIPTS/add_character.py --episode EP002 --anonymous 6
+```
+Crée « Abonné n°k » (k continue la numérotation), `owner: null`, apparence stable dérivée du numéro.
+Leur donner un nom plus tard = changement autorisé (`authorized_changes.change`) dans l'épisode concerné.
 
 **Tester avant d'agir** : toute expérimentation se fait dans une COPIE du dossier (chemins absolus) :
 ```bash
@@ -101,7 +110,7 @@ modèle `seed_audio_1_5` avec les paramètres de `VOICE_CONFIG.json > model.para
 `pitch_rate 2`, `speech_rate 40`, `format mp3`). Ne jamais changer de voix ni de réglage sans autorisation.
 
 1. Générer avec les outils Higgsfield (`generate_audio_batch`) : une requête par réplique **et** par prise
-   (2 prises), `model seed_audio_1_5`, `prompt` = texte EXACT de `episode.json`, `voice_type preset`,
+   (2 prises), `model seed_audio_1_5`, `prompt` = `speak` s'il existe, sinon texte EXACT de `episode.json`, `voice_type preset`,
    `voice_id` ci-dessus + `voice_style`, `pitch_rate`, `speech_rate`, `format` de `VOICE_CONFIG.json`, `use_unlim false`.
    Limite : 6 tâches simultanées (soumettre par lots de 6). Attendre avec `jobs_wait`. ~0,32 crédit par prise.
 2. Télécharger chaque résultat dans `AUDIO/VOICES/EP002/higgsfield_v3/Lxx_takeN.mp3` et écrire `jobs.json`
@@ -113,6 +122,8 @@ $PV SCRIPTS/generate_voice.py --episode EP002 --import-higgsfield --hf-dir higgs
    Choix automatique de la prise qui tient dans son créneau ; mots calés sur les pauses réelles puis
    proportionnellement (pas d'horodatage fourni par Higgsfield). Pour imposer une prise : `chosen` dans
    `voice_selection.json`.
+- Champ facultatif `speak` d'une réplique : texte PRONONCÉ quand il diffère du texte affiché (ex. pseudo
+  « Rbz04 » prononcé « Erre-Bé-Zède zéro quatre ») ; les sous-titres gardent `text`.
 - Ancien mode ElevenLabs (`--check`, `--episode`) : désactivé tant que `VOICE_CONFIG.json` désigne Higgsfield.
 
 ## 8. Musique et bruitages
@@ -132,6 +143,12 @@ $PV SCRIPTS/edit_video.py --episode EP002             # --limit 10 pour un test 
 Produit `EXPORTS/EP002/PIXELVIL_EP002_FINAL.mp4` (+ `.srt`, mix, rapport) si la voix existe, sinon
 `…_APERCU_SANS_VOIX.mp4` (marqué, non publiable). Synchronisation : chaque réplique démarre à son
 `cue` (ou 0,15 s après la précédente si elle déborde) ; sous-titres mot à mot depuis l'horodatage.
+
+Éléments facultatifs de `episode.json` (EP002) :
+- `comment_card` `{t0, t1, y, header, author, text}` : carte du commentaire gagnant (pseudo exact, emoji et
+  caractères spéciaux via polices de secours ; **jamais de nombre de likes inventé**).
+- `gauge` `{t0, t1, y, label, keys:[[t, niveau 0..1]], status:[[t0, t1, texte, couleur, clignote]]}` : jauge sans chiffre.
+- `labels[].t1` (disparition) et `labels[].scale` (étiquette réduite) ; `cta` `{t0, text}` (défaut = EP001).
 
 ## 10. Contrôle qualité
 
