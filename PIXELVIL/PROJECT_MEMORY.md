@@ -41,9 +41,12 @@ officiels (`owner: null`, `role: fondateur`) ; les abonnés auront `role: habita
 
 ## 2. Direction artistique (CONSTANTE — ne pas changer)
 
-- **Pixel art 3D** : rendu Blender basse résolution **360×640** agrandi **×3 au plus proche voisin**
-  → 1080×1920 aux pixels nets. C'est ce procédé qui crée le « vrai » pixel art 3D : ne jamais
-  rendre en haute résolution ni lisser l'agrandissement.
+- **Netteté — mode HD (décision du propriétaire, 2026-12-05 : « c'est pixelisé un peu flou »)** : à partir
+  de l'EP002, rendu Blender **natif 1080×1920** (`render_episode.py --hd`, `edit_video.py --hd`, réglages
+  `CONFIG/project_config.json` → `render_hd`), sans agrandissement. Le monde, la palette, les textures, les
+  proportions, la caméra et le style voxel restent strictement identiques : seule la définition change.
+- Mode historique (EP001) : rendu 360×640 agrandi ×3 au plus proche voisin. Conservé pour la
+  reproductibilité de l'EP001 (sortie bit à bit identique, vérifiée) ; ne plus l'utiliser sans accord.
 - Monde **voxel** (cases de 1 m) : terrain en colonnes, arbres en cubes empilés, maisons en planches.
   Mofus arrondis et expressifs (grands yeux noirs avec reflet, joues roses, petits pieds).
 - **Vue isométrique** orthographique : inclinaison 57°, lacet 45° (`WORLD/camera_reference.json`).
@@ -141,7 +144,10 @@ seul Cycles CPU fonctionne en mode sans écran (EEVEE et Workbench échouent san
 
 ## 7. Rendu (`CONFIG/project_config.json`)
 
-Cycles CPU · 360×640 · 24 i/s · 20 échantillons adaptatifs (seuil 0,05) + débruitage OIDN ·
+**Mode HD (par défaut depuis l'EP002)** : 1080×1920 natif, **12 échantillons** (rendu quasi identique à 20 :
+écart moyen 0,25/255 mesuré) + débruitage OIDN, ~11–13 s/image sur 4 CPU (≈ 6 h pour 77 s), images dans
+`RENDERS/<EP>/frames_hd/` (~2,5 Mo chacune). Le ciel est dessiné directement en 1080×1920 au montage.
+**Mode historique (EP001)** : Cycles CPU · 360×640 · 24 i/s · 20 échantillons adaptatifs (seuil 0,05) + débruitage OIDN ·
 filtre pixel 1,0 · rebonds max 4 (diffus 2, brillant 1) · fond transparent (ciel ajouté au montage) ·
 gestion couleur « Standard » · ~1–2,5 s/image sur 4 CPU (≈ 45–70 min pour 76 s).
 `render_episode.py` reprend là où il s'est arrêté (images existantes conservées).
@@ -203,7 +209,9 @@ plafonnée à 89 s.
 ## 12. Décisions techniques
 
 1. Blender en module `bpy` (pip) : seul moyen d'avoir Blender dans ce conteneur sans GPU ni interface.
-2. Rendu basse résolution + agrandissement plus proche voisin = look pixel art et rendu rapide.
+2. Rendu basse résolution + agrandissement plus proche voisin = look pixel art et rendu rapide (EP001).
+   Remplacé le 2026-12-05 par le rendu natif HD 1080×1920 à la demande du propriétaire (image trop
+   pixelisée/floue) ; 12 échantillons retenus après comparaison 12/20 (différence invisible, −40 % de temps).
 3. Terrain figé dans un fichier JSON (et non régénéré par graine) pour garantir la persistance absolue.
 4. Les modèles sont du code déterministe + empreintes géométriques dans le manifeste (détecte toute dérive).
 5. Animations et éléments temporaires dans un fichier d'épisode séparé ; le village officiel n'est jamais

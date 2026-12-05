@@ -81,5 +81,14 @@
     "title": "ASSETS/FONTS/PixelifySans-Variable.ttf",
     "title_weight": "Bold",
     "label": "ASSETS/FONTS/Silkscreen-Regular.ttf"
+  },
+  "render_hd": {
+    "note": "Mode HD (demande du propriétaire 2026-12-05 : vidéo moins pixelisée/floue). Rendu natif 1080x1920, sans agrandissement NEAREST. Le mode basse résolution reste disponible (reproductibilité EP001).",
+    "resolution": [
+      1080,
+      1920
+    ],
+    "samples": 12,
+    "frames_dir": "frames_hd"
   }
 }

@@ -1,6 +1,10 @@
 # Images intermédiaires de rendu (régénérables) — ne pas versionner
 RENDERS/*/frames/
 RENDERS/*/tests/
+RENDERS/*/frames_hd/
+RENDERS/*/tests_hd/
+RENDERS/*/render_hd.log
+EXPORTS/*/*_TEST.*
 __pycache__/
 *.pyc
 *.blend1

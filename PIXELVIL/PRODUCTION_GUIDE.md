@@ -100,6 +100,8 @@ $PV SCRIPTS/render_episode.py --episode EP002 --times 1 10 20 30 40 50 60 70
 
 ```bash
 $PV SCRIPTS/render_episode.py --episode EP002 > RENDERS/EP002/render_log.txt 2>&1
+# Mode HD (par défaut depuis l'EP002, ~6 h) : images natives 1080x1920 dans RENDERS/<EP>/frames_hd/
+$PV SCRIPTS/render_episode.py --episode EP002 --hd > RENDERS/EP002/render_hd.log 2>&1
 ```
 Reprise automatique si interrompu. Option `--start/--end` pour une plage.
 
@@ -138,7 +140,8 @@ Garder le thème, le tempo (112 BPM), la tonalité (Fa majeur) et la signature �
 ## 9. Montage et export
 
 ```bash
-$PV SCRIPTS/edit_video.py --episode EP002             # --limit 10 pour un test rapide
+$PV SCRIPTS/edit_video.py --episode EP002             # --limit 10 pour un test rapide (nom …_TEST)
+$PV SCRIPTS/edit_video.py --episode EP002 --hd        # montage HD -> PIXELVIL_EP002_FINAL_HD.mp4
 ```
 Produit `EXPORTS/EP002/PIXELVIL_EP002_FINAL.mp4` (+ `.srt`, mix, rapport) si la voix existe, sinon
 `…_APERCU_SANS_VOIX.mp4` (marqué, non publiable). Synchronisation : chaque réplique démarre à son

@@ -180,43 +180,47 @@ class Fonts:
         return self.cache[size]
 
 
-def make_sky():
+def make_sky(lw=LW, lh=LH):
     top, bot = np.array([86, 176, 255]), np.array([206, 238, 255])
-    g = np.linspace(0, 1, LH)[:, None, None]
+    g = np.linspace(0, 1, lh)[:, None, None]
     arr = (top * (1 - g) + bot * g).astype(np.uint8)
-    arr = np.repeat(arr, LW, axis=1)
+    arr = np.repeat(arr, lw, axis=1)
     return Image.fromarray(arr, "RGB").convert("RGBA")
 
 
-def make_cloud(seed, scale=1.0):
+def make_cloud(seed, scale=1.0, k=1):
+    """Nuage dessiné directement à l'échelle k (k=1 : basse résolution, k=3 : HD), mêmes formes."""
     rng = np.random.default_rng(seed)
     w, h = int(90 * scale), int(36 * scale)
-    im = Image.new("RGBA", (w, h + 6), (0, 0, 0, 0))
+    im = Image.new("RGBA", ((w) * k, (h + 6) * k), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     blobs = [(rng.uniform(0.1, 0.75) * w, rng.uniform(0.25, 0.6) * h, rng.uniform(0.18, 0.32) * w) for _ in range(5)]
     for x, y, r in blobs:
-        d.ellipse([x - r, y - r * 0.7 + 5, x + r, y + r * 0.7 + 5], fill=(170, 205, 240, 255))
+        d.ellipse([k * (x - r), k * (y - r * 0.7 + 5), k * (x + r), k * (y + r * 0.7 + 5)], fill=(170, 205, 240, 255))
     for x, y, r in blobs:
-        d.ellipse([x - r, y - r * 0.7, x + r, y + r * 0.7], fill=(255, 255, 255, 255))
-    d.rectangle([w * 0.1, h * 0.55, w * 0.9, h * 0.62 + 5], fill=(255, 255, 255, 255))
+        d.ellipse([k * (x - r), k * (y - r * 0.7), k * (x + r), k * (y + r * 0.7)], fill=(255, 255, 255, 255))
+    d.rectangle([k * w * 0.1, k * h * 0.55, k * w * 0.9, k * (h * 0.62 + 5)], fill=(255, 255, 255, 255))
     return im
 
 
 class Sky:
-    def __init__(self):
-        self.base = make_sky()
+    """Ciel animé. k=1 : 360x640 (agrandi ensuite) ; k=3 : dessiné directement en 1080x1920 (mode HD)."""
+
+    def __init__(self, k=1):
+        self.k = k
+        self.base = make_sky(LW * k, LH * k)
         rng = np.random.default_rng(3)
         self.clouds = []
-        for k in range(9):
+        for c in range(9):
             s = rng.uniform(0.6, 1.4)
-            self.clouds.append(dict(img=make_cloud(k, s), x=rng.uniform(-60, LW), y=rng.uniform(20, LH - 40),
+            self.clouds.append(dict(img=make_cloud(c, s, k), x=rng.uniform(-60, LW), y=rng.uniform(20, LH - 40),
                                     v=rng.uniform(2.0, 6.0) * s))
 
     def frame(self, t):
         im = self.base.copy()
         for c in self.clouds:
             x = (c["x"] + c["v"] * t) % (LW + 140) - 120
-            im.alpha_composite(c["img"], (int(x), int(c["y"])))
+            im.alpha_composite(c["img"], (int(x * self.k), int(c["y"] * self.k)))
         return im
 
 
@@ -543,12 +547,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", required=True)
     ap.add_argument("--limit", type=float, help="ne monter que les N premières secondes (test)")
+    ap.add_argument("--hd", action="store_true", help="images natives 1080x1920 (RENDERS/<EP>/frames_hd)")
     a = ap.parse_args()
     ep = a.episode
     cfg = st.load_json(paths.PROJECT_CONFIG)
     man = st.load_json(paths.episode_dir(ep) / "episode.json")
     fps = man["fps"]
-    frames_dir = paths.RENDERS / ep / "frames"
+    hd = cfg["render_hd"] if a.hd else None
+    frames_dir = paths.RENDERS / ep / (hd["frames_dir"] if hd else "frames")
     tracks = st.load_json(paths.episode_dir(ep) / "tracks.json")["tracks"]
     sel_p = paths.AUDIO / "VOICES" / ep / "voice_selection.json"
     final = sel_p.exists()
@@ -569,6 +575,10 @@ def main():
     hidden = man.get("subtitles_hidden", [])
     chunks_vis = [c for c in chunks if not any(h0 <= c["t0"] < h1 for h0, h1 in hidden)]
     tag = "FINAL" if final else "APERCU_SANS_VOIX"
+    if hd:
+        tag += "_HD"          # ne remplace jamais l'export basse résolution existant
+    if a.limit:
+        tag += "_TEST"        # un montage partiel ne porte jamais le nom FINAL seul
     outdir = paths.EXPORTS / ep
     outdir.mkdir(parents=True, exist_ok=True)
     with open(outdir / f"PIXELVIL_{ep}_{tag}.srt", "w", encoding="utf-8") as fsrt:
@@ -578,7 +588,7 @@ def main():
     audio = mix_audio(ep, man, cfg, total, voice)
 
     fonts = Fonts(cfg)
-    sky = Sky()
+    sky = Sky(W // LW if hd else 1)
     titles = []
     for tt in man["titles"]:
         if tt["style"] == "logo":
@@ -622,7 +632,7 @@ def main():
         low = sky.frame(t)
         low.alpha_composite(last_img)
         low = ImageEnhance.Color(low.convert("RGB")).enhance(1.08).convert("RGBA")
-        canvas = low.resize((W, H), Image.NEAREST)
+        canvas = low if low.size == (W, H) else low.resize((W, H), Image.NEAREST)
         tr = {k: v[fidx - 1] for k, v in tracks.items()}
 
         # étiquettes de vote (suivent les bâtiments en 3D)
