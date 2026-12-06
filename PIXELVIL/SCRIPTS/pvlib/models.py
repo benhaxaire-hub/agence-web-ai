@@ -437,6 +437,212 @@ def water_park_stage1(mb):
         mb.box((0.16, 0.08, 0.08), (1.24 + k * 0.17, -2.43, 0.74), "flower_yellow" if k % 2 == 0 else "window_dark")
 
 
+# ── EP003 : parc aquatique ÉTAPE 2 (toboggan géant) ── AJOUT, aucun modèle existant modifié.
+# Objet SÉPARÉ posé exactement à l'origine de bld_0002 : il COMPLÈTE l'étape 1 sans rien lui retirer
+# (tronçons manquants du petit toboggan, poteau et plancher de la tour) et ajoute la tour haute + le
+# toboggan géant. L'étape 1 reste intacte dans le village (continuité absolue).
+def _catmull(pts, t):
+    n = len(pts) - 1
+    i = min(int(t * n), n - 1)
+    u = t * n - i
+    p0 = pts[max(i - 1, 0)]
+    p1, p2 = pts[i], pts[i + 1]
+    p3 = pts[min(i + 2, n)]
+    return 0.5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u
+                  + (-p0 + 3 * p1 - 3 * p2 + p3) * u * u * u)
+
+
+GIANT_SLIDE_PTS = [(-1.85, 1.25, 4.15), (-2.2, 0.8, 3.8), (-2.25, -0.35, 3.0), (-2.05, -1.55, 2.2),
+                   (-1.3, -2.2, 1.55), (-0.25, -1.8, 0.95), (0.35, -1.05, 0.5)]
+
+
+def giant_slide_path(n=34):
+    """Points (n+1) du toboggan géant, repère local du parc (sert aussi à l'animation de la glissade)."""
+    pts = [Vector(p) for p in GIANT_SLIDE_PTS]
+    return [_catmull(pts, k / n) for k in range(n + 1)]
+
+
+def water_park_stage2(mb):
+    """Parc aquatique — ÉTAPE 2 (EP003) : la caisse du village est pleine, le chantier est terminé.
+    Couleurs : uniquement des clés EXISTANTES de la palette (palette inchangée)."""
+    from mathutils import Matrix
+    tx, ty, tw = -1.25, 1.25, 0.95
+    # 1) petit toboggan : les 3 tronçons manquants (mêmes calculs que l'étape 1 -> raccord exact)
+    p0 = Vector((tx + 0.55, ty - 0.05, 2.15))
+    p1 = Vector((1.15, 0.95, 0.42))
+    d = p1 - p0
+    pitch = math.atan2(-d.z, math.hypot(d.x, d.y))
+    yaw = math.atan2(d.y, d.x)
+    N = 9
+    seg = d.length / N
+    rotm = Matrix.Rotation(yaw, 4, "Z") @ Matrix.Rotation(pitch, 4, "Y")
+    for k in (3, 4, 5):
+        c = p0 + d * ((k + 0.5) / N)
+        _slide_segment(mb, Matrix.Translation(c) @ rotm, seg * 1.02, "accessory_2", "flower_yellow")
+    # 2) tour : poteaux prolongés jusqu'au sommet, plancher intermédiaire complété
+    top = 4.75
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            z0 = 2.0 if (sx, sy) == (1, -1) else 2.7
+            mb.box((0.17, 0.17, top - z0 + 0.02), (tx + sx * tw / 2, ty + sy * tw / 2, (z0 + top) / 2), "wood")
+    for k in range(3, 6):
+        mb.box((tw + 0.1, tw / 6 * 0.92, 0.07), (tx, ty + tw / 2 - (k + 0.5) * tw / 6, 2.2), "wood_light")
+    for z in (3.0, 3.75):                                        # traverses hautes
+        mb.box((tw + 0.17, 0.1, 0.1), (tx, ty + tw / 2, z), "wood_dark")
+        mb.box((0.1, tw + 0.17, 0.1), (tx - tw / 2, ty, z), "wood_dark")
+        mb.box((0.1, tw + 0.17, 0.1), (tx + tw / 2, ty, z), "wood_dark")
+    mb.box((0.08, 1.35, 0.08), (tx + tw / 2 + 0.02, ty, 3.0), "wood_dark", rot=(R(-40), 0, 0))
+    for k in range(7, 13):                                       # échelle prolongée (face -Y)
+        mb.box((0.5, 0.08, 0.07), (tx - 0.05, ty - tw / 2 - 0.06, 0.45 + k * 0.3), "wood_light")
+    # 3) plateforme du sommet + garde-corps
+    pz = 4.2
+    for k in range(6):
+        mb.box((tw + 0.2, (tw + 0.1) / 6 * 0.92, 0.08), (tx, ty + (tw + 0.1) / 2 - (k + 0.5) * (tw + 0.1) / 6, pz),
+               "wood_light")
+    mb.box((tw + 0.2, 0.06, 0.06), (tx, ty + tw / 2 + 0.05, pz + 0.5), "wood_light")
+    mb.box((0.06, tw + 0.2, 0.06), (tx + tw / 2 + 0.05, ty, pz + 0.5), "wood_light")
+    mb.box((0.06, 0.06, 0.5), (tx + tw / 2 + 0.05, ty - tw / 2 - 0.05, pz + 0.25), "wood_light")
+    # 4) toit rayé + drapeau
+    for k in range(6):
+        mb.box(((tw + 0.5) / 6 * 1.01, tw + 0.5, 0.1), (tx - (tw + 0.5) / 2 + (k + 0.5) * (tw + 0.5) / 6, ty, top + 0.05),
+               "flower_red" if k % 2 == 0 else "awning_white")
+    for k in range(4):
+        s = (tw + 0.3) * (1 - (k + 1) / 5)
+        mb.box((s, s, 0.12), (tx, ty, top + 0.15 + k * 0.12), "flower_red" if k % 2 else "awning_white")
+    mb.box((0.05, 0.05, 0.75), (tx, ty, top + 0.85), "metal")
+    mb.box((0.04, 0.42, 0.26), (tx, ty + 0.22, top + 1.08), "accessory_4")
+    # 5) toboggan géant (bleu) : du sommet, autour du bassin, jusqu'à l'eau
+    path = giant_slide_path()
+    for a, b in zip(path[:-1], path[1:]):
+        dd = b - a
+        rm = (Matrix.Rotation(math.atan2(dd.y, dd.x), 4, "Z")
+              @ Matrix.Rotation(math.atan2(-dd.z, math.hypot(dd.x, dd.y)), 4, "Y"))
+        _slide_segment(mb, Matrix.Translation((a + b) / 2) @ rm, dd.length * 1.08, "holo", "roof_blue")
+    # piliers (hors bassin et loin des tronçons stockés sur le sable)
+    debris = [(-2.35, 0.25), (-2.3, -0.75)]
+    for k in range(3, len(path) - 4, 4):
+        c = path[k]
+        inside = abs(c.x) < 1.9 and abs(c.y) < 1.9
+        if inside or any(math.hypot(c.x - x, c.y - y) < 0.75 for x, y in debris):
+            continue
+        mb.box((0.13, 0.13, c.z - 0.12), (c.x, c.y, (c.z - 0.12) / 2), "wood_dark")
+    # 6) panneau d'ouverture (planche vierge, sans texte) + fanions sur la margelle
+    for k in range(7):
+        mb.box((0.16, 0.04, 0.16), (-1.0 + k * 0.33, -1.9 + 0.05, 0.55), "flower_red" if k % 2 else "flower_yellow",
+               rot=(0, R(45), 0))
+    mb.box((2.2, 0.03, 0.03), (0.0, -1.9 + 0.05, 0.62), "awning_white")
+
+
+# ── EP003 : champ de céréales (commentaire gagnant de @assya.sr) ── ÉTAPE 1 « presque fini ».
+# Origine = centre du terrain site_B ; le champ est décalé vers +X pour laisser la place de Plouf
+# (mofu_0005, maison en (11.0, 6.4)). Colonnes : blé, colza, maïs, puis une colonne encore en semis
+# (côté +X, face caméra).
+FIELD_X = (-1.6, 4.0)
+FIELD_Y = (-3.0, 3.0)
+
+
+def _plants(mb, rng, x0, x1, y0, y1, step, fn):
+    nx = int((x1 - x0) / step)
+    ny = int((y1 - y0) / step)
+    for i in range(nx):
+        for j in range(ny):
+            x = x0 + (i + 0.5) * (x1 - x0) / nx + rng.uniform(-0.04, 0.04)
+            y = y0 + (j + 0.5) * (y1 - y0) / ny + rng.uniform(-0.04, 0.04)
+            fn(x, y, rng)
+
+
+def crop_field_stage1(mb):
+    rng = _rng("crop_field_stage1")
+    x0, x1 = FIELD_X
+    y0, y1 = FIELD_Y
+    m = 0.35                                        # allée entre la clôture et les cultures
+    bx0, bx1 = x0 + m, x1 - m
+    by0, by1 = y0 + m, y1 - m
+    cw = (bx1 - bx0) / 4                             # 4 colonnes (de -X vers +X, la dernière face caméra)
+    cols = [bx0 + k * cw for k in range(5)]
+    # terre labourée : sillons alternés (parallèles à Y)
+    for c in range(4):
+        xa, xb = cols[c] + 0.05, cols[c + 1] - 0.05
+        nf = 5
+        for f in range(nf):
+            xc = xa + (f + 0.5) * (xb - xa) / nf
+            mb.box(((xb - xa) / nf * 0.96, by1 - by0, 0.1 if f % 2 == 0 else 0.06),
+                   (xc, (by0 + by1) / 2, 0.05 if f % 2 == 0 else 0.03), "soil" if f % 2 == 0 else "soil_dark")
+
+    def wheat(x, y, r):
+        h = r.uniform(0.45, 0.6)
+        mb.box((0.05, 0.05, h), (x, y, 0.1 + h / 2), "reed")
+        mb.box((0.1, 0.1, 0.2), (x, y, 0.1 + h + 0.08), "bread")
+
+    def colza(x, y, r):
+        h = r.uniform(0.38, 0.5)
+        mb.box((0.06, 0.06, h), (x, y, 0.1 + h / 2), "leaf_2")
+        mb.box((0.2, 0.08, 0.05), (x, y, 0.1 + h * 0.45), "leaf_1", rot=(0, 0, R(r.uniform(0, 180))))
+        mb.box((0.18, 0.18, 0.12), (x, y, 0.1 + h + 0.05), "flower_yellow")
+
+    def corn(x, y, r):
+        h = r.uniform(0.85, 1.05)
+        mb.box((0.08, 0.08, h), (x, y, 0.1 + h / 2), "leaf_2")
+        for k in range(2):
+            mb.box((0.34, 0.07, 0.05), (x, y, 0.1 + h * (0.35 + 0.25 * k)), "leaf_1",
+                   rot=(0, R(-20 if k else 20), R(r.uniform(0, 180))))
+        mb.box((0.08, 0.08, 0.2), (x + 0.07, y, 0.1 + h * 0.55), "accessory_2")
+        mb.box((0.04, 0.04, 0.14), (x, y, 0.1 + h + 0.06), "bread")
+
+    def sprout(x, y, r):
+        mb.box((0.1, 0.03, 0.08), (x, y, 0.13), "leaf_3", rot=(0, 0, R(r.uniform(0, 180))))
+
+    _plants(mb, rng, cols[0] + 0.1, cols[1] - 0.1, by0 + 0.1, by1 - 0.1, 0.3, wheat)
+    _plants(mb, rng, cols[1] + 0.1, cols[2] - 0.1, by0 + 0.1, by1 - 0.1, 0.32, colza)
+    _plants(mb, rng, cols[2] + 0.1, cols[3] - 0.1, by0 + 0.1, by1 - 0.1, 0.42, corn)
+    ym = by0 + (by1 - by0) * 0.5                    # dernière colonne : semée sur l'avant seulement
+    _plants(mb, rng, cols[3] + 0.1, cols[4] - 0.1, by0 + 0.1, ym, 0.3, sprout)
+    # sac de graines ouvert + graines + râteau, sur la partie pas encore semée (au fond, bien visible)
+    sx, sy = (cols[3] + cols[4]) / 2, ym + 1.25
+    mb.box((0.42, 0.34, 0.5), (sx, sy, 0.35), "stone_light", rot=(0, 0, R(15)))
+    mb.box((0.36, 0.28, 0.06), (sx, sy, 0.62), "bread", rot=(0, 0, R(15)))
+    for k in range(5):
+        mb.box((0.05, 0.05, 0.04), (sx + rng.uniform(-0.3, 0.3), sy - 0.35 - k * 0.1, 0.12), "bread")
+    mb.box((1.5, 0.05, 0.05), (sx - 0.1, sy + 0.7, 0.55), "wood", rot=(0, R(-55), 0))
+    mb.box((0.08, 0.4, 0.06), (sx + 0.35, sy + 0.7, 0.08), "metal")
+    # épouvantail (au milieu du blé)
+    ex, ey = (cols[0] + cols[1]) / 2, by1 - 1.5
+    mb.box((0.1, 0.1, 1.5), (ex, ey, 0.75), "wood_dark")
+    mb.box((0.9, 0.08, 0.08), (ex, ey, 1.15), "wood_dark")
+    mb.box((0.5, 0.3, 0.45), (ex, ey, 1.05), "roof_blue")
+    mb.box((0.3, 0.3, 0.3), (ex, ey, 1.45), "bread")
+    mb.box((0.5, 0.5, 0.06), (ex, ey, 1.62), "roof_red")
+    mb.box((0.28, 0.28, 0.16), (ex, ey, 1.72), "roof_red")
+    # clôture (entrée côté -Y, au milieu) ; un tronçon de lisse pas encore posé (planches à côté)
+    posts = []
+    step = 0.8
+    nx, ny = int((x1 - x0) / step), int((y1 - y0) / step)
+    for i in range(nx + 1):
+        for y in (y0, y1):
+            posts.append((x0 + i * (x1 - x0) / nx, y))
+    for j in range(1, ny):
+        for x in (x0, x1):
+            posts.append((x, y0 + j * (y1 - y0) / ny))
+    gate = ((x0 + x1) / 2 - 0.5, (x0 + x1) / 2 + 0.5)
+    for x, y in posts:
+        if y == y0 and gate[0] < x < gate[1]:
+            continue
+        mb.box((0.12, 0.12, 0.7), (x, y, 0.35), "wood")
+    for zr in (0.3, 0.55):
+        mb.box((x1 - x0, 0.06, 0.08), ((x0 + x1) / 2, y1, zr), "wood_light")
+        mb.box((0.06, y1 - y0, 0.08), (x0, (y0 + y1) / 2, zr), "wood_light")
+        mb.box((gate[0] - x0, 0.06, 0.08), ((x0 + gate[0]) / 2, y0, zr), "wood_light")
+        # côté +X : lisse posée sur la moitié du fond seulement (presque fini)
+        mb.box((0.06, (y1 - y0) * 0.6, 0.08), (x1, y1 - (y1 - y0) * 0.3, zr), "wood_light")
+    mb.box((x1 - gate[1] - 0.2, 0.06, 0.08), ((gate[1] + x1) / 2 - 0.1, y0, 0.3), "wood_light")
+    for k in range(3):                                  # planches de lisse en attente
+        mb.box((1.3, 0.12, 0.06), (x1 + 0.45, y0 + 1.0 + k * 0.05, 0.04 + k * 0.06), "wood_light",
+               rot=(0, 0, R(86 + k * 4)))
+    # panneau d'entrée (planche vierge)
+    mb.box((0.08, 0.08, 1.0), (gate[0] - 0.25, y0 - 0.3, 0.5), "wood_dark")
+    mb.box((0.75, 0.06, 0.42), (gate[0] - 0.25, y0 - 0.34, 0.92), "wood_light")
+
+
 BUILDINGS = {
     "abandoned_house": dict(fn=abandoned_house, footprint=(4.4, 4.4),
                             parts={"door": dict(fn=abandoned_door, loc=(-0.5, -1.96, 0.3))}),
@@ -445,6 +651,9 @@ BUILDINGS = {
     "watermill": dict(fn=watermill, footprint=(5.0, 5.4),
                       parts={"wheel": dict(fn=watermill_wheel, loc=(2.6, 0, 1.2))}),
     "water_park_stage1": dict(fn=water_park_stage1, footprint=(5.0, 5.0), parts={}),
+    "water_park_stage2": dict(fn=water_park_stage2, footprint=(5.0, 5.0), parts={}),
+    "crop_field_stage1": dict(fn=crop_field_stage1, footprint=(5.6, 6.0), parts={},
+                              keepout=dict(center=(1.2, 0.0), radius=4.4)),
 }
 
 

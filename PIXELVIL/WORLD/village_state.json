@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "world_id": "pixelvil",
-  "version": 3,
+  "version": 6,
   "last_validated_episode": "EP002",
-  "updated_at": "2026-12-05T11:25:40+00:00",
+  "updated_at": "2026-12-06T11:46:20+00:00",
   "terrain": {
     "file": "WORLD/terrain_grid.json",
     "seed": 7,
@@ -106,6 +106,34 @@
         "status": "en chantier (étape 1)",
         "added_in": "EP002",
         "reason": "Commentaire le plus liké sous l'EP001 (@Rbz04ⵣ 🎭) : « Un Park aquatique au départ de la rivière » (nombre de likes non communiqué). Étape 1 seulement : les caisses du village sont presque vides, le grand toboggan est inachevé."
+      },
+      {
+        "id": "bld_0003",
+        "type": "water_park_stage2",
+        "name": "Le toboggan géant (parc aquatique, étape 2)",
+        "pos": [
+          -11.0,
+          12.5,
+          0.0
+        ],
+        "rot": 0.0,
+        "status": "construit (étape 2 : parc terminé)",
+        "added_in": "EP003",
+        "reason": "Règle de la caisse du village : 13 nouveaux abonnés (6 -> 19, chiffres transmis par le créateur le 2026-12-06) remplissent la caisse ; consigne du créateur : terminer le parc aquatique. Toboggan géant : commentaire « Un géant toboggan » (2 likes) sous l'EP002. Complète bld_0002 (étape 1, intacte) sans rien lui retirer."
+      },
+      {
+        "id": "bld_0004",
+        "type": "crop_field_stage1",
+        "name": "Le champ d'Assya",
+        "pos": [
+          14.0,
+          6.5,
+          0.0
+        ],
+        "rot": 0,
+        "status": "presque fini (étape 1 : une parcelle reste à semer)",
+        "added_in": "EP003",
+        "reason": "Commentaire le plus liké sous l'EP002 (3 likes), de @assya.sr : « Moi j'aimerais bien une culture ou on sème de graines de plein de céréales genre blé, colza , ect ». Consigne du créateur : champ presque fini."
       }
     ],
     "nature": [
@@ -3806,7 +3834,7 @@
         7.2
       ],
       "candidate": "grand_house",
-      "status": "libre"
+      "status": "construit (bld_0004)"
     },
     {
       "id": "site_C",
@@ -4061,6 +4089,292 @@
       "added_in": "EP002",
       "joined_at": null,
       "source": "abonné n°6 (pseudo non communiqué, EP002)"
+    },
+    {
+      "id": "mofu_0012",
+      "name": "Abonné n°7",
+      "owner": null,
+      "anonymous_index": 7,
+      "role": "habitant",
+      "species": "feuille",
+      "appearance": {
+        "color_variant": 1,
+        "accessory": "noeud"
+      },
+      "personality": null,
+      "home": [
+        4.43,
+        4.86,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°7 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0013",
+      "name": "Abonné n°8",
+      "owner": null,
+      "anonymous_index": 8,
+      "role": "habitant",
+      "species": "champignon",
+      "appearance": {
+        "color_variant": 3,
+        "accessory": "fleur"
+      },
+      "personality": null,
+      "home": [
+        6.66,
+        2.27,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°8 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0014",
+      "name": "Abonné n°9",
+      "owner": null,
+      "anonymous_index": 9,
+      "role": "habitant",
+      "species": "flamme",
+      "appearance": {
+        "color_variant": 0,
+        "accessory": "noeud"
+      },
+      "personality": null,
+      "home": [
+        4.03,
+        7.05,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°9 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0015",
+      "name": "Abonné n°10",
+      "owner": null,
+      "anonymous_index": 10,
+      "role": "habitant",
+      "species": "goutte",
+      "appearance": {
+        "color_variant": 0,
+        "accessory": "noeud"
+      },
+      "personality": null,
+      "home": [
+        10.26,
+        2.49,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°10 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0016",
+      "name": "Abonné n°11",
+      "owner": null,
+      "anonymous_index": 11,
+      "role": "habitant",
+      "species": "caillou",
+      "appearance": {
+        "color_variant": 1,
+        "accessory": "fleur"
+      },
+      "personality": null,
+      "home": [
+        8.02,
+        1.5,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°11 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0017",
+      "name": "Abonné n°12",
+      "owner": null,
+      "anonymous_index": 12,
+      "role": "habitant",
+      "species": "flamme",
+      "appearance": {
+        "color_variant": 3,
+        "accessory": "aucun"
+      },
+      "personality": null,
+      "home": [
+        3.4,
+        5.57,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°12 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0018",
+      "name": "Abonné n°13",
+      "owner": null,
+      "anonymous_index": 13,
+      "role": "habitant",
+      "species": "feuille",
+      "appearance": {
+        "color_variant": 1,
+        "accessory": "echarpe"
+      },
+      "personality": null,
+      "home": [
+        3.62,
+        8.25,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°13 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0019",
+      "name": "Abonné n°14",
+      "owner": null,
+      "anonymous_index": 14,
+      "role": "habitant",
+      "species": "feuille",
+      "appearance": {
+        "color_variant": 2,
+        "accessory": "echarpe"
+      },
+      "personality": null,
+      "home": [
+        9.73,
+        1.34,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°14 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0020",
+      "name": "Abonné n°15",
+      "owner": null,
+      "anonymous_index": 15,
+      "role": "habitant",
+      "species": "champignon",
+      "appearance": {
+        "color_variant": 1,
+        "accessory": "aucun"
+      },
+      "personality": null,
+      "home": [
+        2.69,
+        6.66,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°15 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0021",
+      "name": "Abonné n°16",
+      "owner": null,
+      "anonymous_index": 16,
+      "role": "habitant",
+      "species": "champignon",
+      "appearance": {
+        "color_variant": 1,
+        "accessory": "fleur"
+      },
+      "personality": null,
+      "home": [
+        11.5,
+        1.88,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°16 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0022",
+      "name": "Abonné n°17",
+      "owner": null,
+      "anonymous_index": 17,
+      "role": "habitant",
+      "species": "champignon",
+      "appearance": {
+        "color_variant": 3,
+        "accessory": "noeud"
+      },
+      "personality": null,
+      "home": [
+        8.78,
+        0.39,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°17 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0023",
+      "name": "Abonné n°18",
+      "owner": null,
+      "anonymous_index": 18,
+      "role": "habitant",
+      "species": "champignon",
+      "appearance": {
+        "color_variant": 1,
+        "accessory": "fleur"
+      },
+      "personality": null,
+      "home": [
+        2.34,
+        8.0,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°18 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0024",
+      "name": "Abonné n°19",
+      "owner": null,
+      "anonymous_index": 19,
+      "role": "habitant",
+      "species": "flamme",
+      "appearance": {
+        "color_variant": 3,
+        "accessory": "noeud"
+      },
+      "personality": null,
+      "home": [
+        1.23,
+        7.42,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°19 (pseudo non communiqué, EP003)"
     }
   ],
   "pending_vote": {

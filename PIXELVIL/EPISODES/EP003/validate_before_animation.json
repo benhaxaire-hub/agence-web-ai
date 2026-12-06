@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    "Nouveaux meshes non encore enregistrés : MESH_bld_crop_field_stage1, MESH_bld_water_park_stage2, MESH_mofu_caillou_1_fleur, MESH_mofu_champignon_1_aucun, MESH_mofu_champignon_1_fleur, MESH_mofu_champignon_3_fleur, MESH_mofu_champignon_3_noeud, MESH_mofu_feuille_1_echarpe, MESH_mofu_feuille_1_noeud, MESH_mofu_feuille_2_echarpe, MESH_mofu_flamme_0_noeud, MESH_mofu_flamme_3_aucun …",
+    "Nouveaux materials non encore enregistrés : PV_accessory_4, PV_bread, PV_holo, PV_mofu_champignon_v1, PV_mofu_feuille_v1, PV_mofu_feuille_v2, PV_mofu_flamme_v3, PV_roof_blue, PV_roof_red"
+  ],
+  "diff": null,
+  "counts": {
+    "items": 308,
+    "meshes": 65,
+    "materials": 69
+  }
+}

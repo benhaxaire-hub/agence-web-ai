@@ -476,8 +476,9 @@ def comment_card_img(fonts, cc):
     Wc = 900
     fh, ft = fonts.get(40), fonts.get(58)
     lines = wrap_text(ft, f"« {cc['text']} »", Wc - 90)
-    author = rich_text(fonts, cc["author"], 54)
-    h = 150 + author.height + len(lines) * 70 + 40
+    has_author = bool(cc.get("author"))           # EP003 : commentaire sans pseudo visible -> pas de ligne auteur
+    author = rich_text(fonts, cc["author"], 54) if has_author else Image.new("RGBA", (1, 1))
+    h = (150 + author.height if has_author else 120) + len(lines) * 70 + 40
     im = Image.new("RGBA", (Wc + 12, h + 14), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     rounded(d, (6, 12, Wc + 6, h + 12), 30, (20, 12, 36, 140))
@@ -489,9 +490,19 @@ def comment_card_img(fonts, cc):
     im.alpha_composite(hi, (34, 48 - hi.height // 2))
     b = fh.getbbox(cc["header"])
     d.text((34 + hi.width + 18 - b[0], 48 - (b[3] - b[1]) / 2 - b[1]), cc["header"], font=fh, fill=INK)
-    d.ellipse((40, 122, 40 + 70, 122 + 70), fill=(178, 141, 255), outline=INK, width=5)
-    im.alpha_composite(author, (130, 157 - author.height // 2))
-    y = 122 + max(70, author.height) + 14
+    if cc.get("likes") is not None:               # nombre de likes RÉEL (relevé sur capture), jamais estimé
+        lk = f"{cc['likes']}"
+        bl_ = fh.getbbox(lk)
+        hs = heart_img(6)
+        xr = Wc - 34 - (bl_[2] - bl_[0])
+        d.text((xr - bl_[0], 48 - (bl_[3] - bl_[1]) / 2 - bl_[1]), lk, font=fh, fill=INK)
+        im.alpha_composite(hs, (int(xr - 12 - hs.width), 48 - hs.height // 2))
+    if has_author:
+        d.ellipse((40, 122, 40 + 70, 122 + 70), fill=(178, 141, 255), outline=INK, width=5)
+        im.alpha_composite(author, (130, 157 - author.height // 2))
+        y = 122 + max(70, author.height) + 14
+    else:
+        y = 122
     for ln in lines:
         b = ft.getbbox(ln)
         d.text((44 - b[0], y), ln, font=ft, fill=INK)
@@ -607,8 +618,8 @@ def main():
     badge = badge_img(fonts, f"PIXELVIL · ÉPISODE {int(ep[2:])}")
     cta_spec = man.get("cta", {"t0": 71.5, "text": "RÉPONDS 1, 2 OU 3\nEN COMMENTAIRE !"})
     cta = text_block(fonts, cta_spec["text"], 54, stroke=8, line_colors=[WHITE, YELLOW])
-    cc = man.get("comment_card")
-    cc_img = comment_card_img(fonts, cc) if cc else None
+    ccs = man.get("comment_cards") or ([man["comment_card"]] if man.get("comment_card") else [])
+    cc_imgs = [(cc, comment_card_img(fonts, cc)) for cc in ccs]
     gauge = man.get("gauge")
     preview_tag = None if final else badge_img(fonts, "APERÇU SANS VOIX — NE PAS PUBLIER")
 
@@ -662,9 +673,10 @@ def main():
                 else:
                     cy = 420 if tt["style"] != "hook" else 470
                     paste_center(canvas, img, W / 2, cy, pop_factor(t - tt["t0"]), alpha)
-        if cc_img is not None and cc["t0"] <= t <= cc["t1"]:
-            paste_center(canvas, cc_img, W / 2, cc.get("y", 760) + 4 * math.sin(t * 2.2),
-                         pop_factor(t - cc["t0"], 0.35), min(1, (cc["t1"] - t) / 0.25))
+        for cc, cc_img in cc_imgs:
+            if cc["t0"] <= t <= cc["t1"]:
+                paste_center(canvas, cc_img, W / 2, cc.get("y", 760) + 4 * math.sin(t * 2.2),
+                             pop_factor(t - cc["t0"], 0.35), min(1, (cc["t1"] - t) / 0.25))
         if gauge and gauge["t0"] <= t <= gauge["t1"]:
             # fenêtres d'affichage = [t0, t1] moins les plages "hidden" (ex. gros plan à ne pas masquer)
             wins, start = [], gauge["t0"]

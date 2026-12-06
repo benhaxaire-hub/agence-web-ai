@@ -25,7 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pvlib import paths, state as st, world, safety            # noqa: E402
-from pvlib.models import SPECIES, ACCESSORIES                  # noqa: E402
+from pvlib.models import SPECIES, ACCESSORIES, BUILDINGS       # noqa: E402
 
 VILLAGE_CENTER = (8.0, 6.0)
 
@@ -38,7 +38,13 @@ def norm_pseudo(p):
 def occupied(state):
     pts = []
     for b in state["permanent"]["buildings"]:
-        pts.append((b["pos"][0], b["pos"][1], 3.6))
+        ko = BUILDINGS.get(b["type"], {}).get("keepout")      # emprise décentrée (ex. champ de l'EP003)
+        if ko:
+            c, s_ = math.cos(math.radians(b.get("rot", 0))), math.sin(math.radians(b.get("rot", 0)))
+            dx, dy = ko["center"]
+            pts.append((b["pos"][0] + c * dx - s_ * dy, b["pos"][1] + s_ * dx + c * dy, max(3.6, ko["radius"])))
+        else:
+            pts.append((b["pos"][0], b["pos"][1], 3.6))
     for s in state["sites"]:
         pts.append((s["center"][0], s["center"][1], max(s["size"]) / 2 + 0.8))
     for nt in state["permanent"]["nature"]:
