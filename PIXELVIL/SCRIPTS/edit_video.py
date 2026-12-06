@@ -559,13 +559,15 @@ def main():
     ap.add_argument("--episode", required=True)
     ap.add_argument("--limit", type=float, help="ne monter que les N premières secondes (test)")
     ap.add_argument("--hd", action="store_true", help="images natives 1080x1920 (RENDERS/<EP>/frames_hd)")
+    ap.add_argument("--frames-dir", help="dossier d'images (sous RENDERS/<EP>/) ; avec --hd, les images basse "
+                                         "résolution qu'il contient sont agrandies (NEAREST) — version mixte")
     a = ap.parse_args()
     ep = a.episode
     cfg = st.load_json(paths.PROJECT_CONFIG)
     man = st.load_json(paths.episode_dir(ep) / "episode.json")
     fps = man["fps"]
     hd = cfg["render_hd"] if a.hd else None
-    frames_dir = paths.RENDERS / ep / (hd["frames_dir"] if hd else "frames")
+    frames_dir = paths.RENDERS / ep / (a.frames_dir or (hd["frames_dir"] if hd else "frames"))
     tracks = st.load_json(paths.episode_dir(ep) / "tracks.json")["tracks"]
     sel_p = paths.AUDIO / "VOICES" / ep / "voice_selection.json"
     final = sel_p.exists()
@@ -587,7 +589,7 @@ def main():
     chunks_vis = [c for c in chunks if not any(h0 <= c["t0"] < h1 for h0, h1 in hidden)]
     tag = "FINAL" if final else "APERCU_SANS_VOIX"
     if hd:
-        tag += "_HD"          # ne remplace jamais l'export basse résolution existant
+        tag += "_MIXTE" if a.frames_dir else "_HD"   # ne remplace jamais un autre export
     if a.limit:
         tag += "_TEST"        # un montage partiel ne porte jamais le nom FINAL seul
     outdir = paths.EXPORTS / ep
@@ -638,6 +640,8 @@ def main():
         fp = frames_dir / f"{fidx:04d}.png"
         if fp.exists():
             last_img = Image.open(fp).convert("RGBA")
+            if hd and last_img.size != (W, H):                 # image basse résolution dans une version mixte
+                last_img = last_img.resize((W, H), Image.NEAREST)
         elif last_img is None:
             raise SystemExit(f"Image manquante : {fp}")
         low = sky.frame(t)
