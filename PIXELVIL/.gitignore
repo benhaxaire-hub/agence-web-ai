@@ -11,3 +11,4 @@ __pycache__/
 .venv/
 RENDERS/*/render_log.txt
 EXPORTS/*/*_mix_raw.wav
+EXPORTS/*/edit_hd.log
