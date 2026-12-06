@@ -2,8 +2,8 @@
   "schema_version": 1,
   "world_id": "pixelvil",
   "version": 6,
-  "last_validated_episode": "EP002",
-  "updated_at": "2026-12-06T11:46:20+00:00",
+  "last_validated_episode": "EP003",
+  "updated_at": "2026-12-06T15:56:49+00:00",
   "terrain": {
     "file": "WORLD/terrain_grid.json",
     "seed": 7,
@@ -4378,11 +4378,11 @@
     }
   ],
   "pending_vote": {
-    "asked_in": "EP002",
-    "question": "Qu'est-ce qu'on ajoute ensuite à Pixelvil ?",
+    "asked_in": "EP003",
+    "question": "Qu'est-ce qu'on construit ensuite à Pixelvil ?",
     "type": "libre",
     "options": [],
-    "also_asked": "Noms pour les 6 Mofus « Abonné n°1..6 »",
+    "also_asked": "Pseudos / noms pour les Mofus « Abonné n°1..19 » ; le champ d'Assya sera fini quand la caisse se remplira.",
     "status": "en attente du commentaire gagnant"
   },
   "episodes": [
@@ -4397,6 +4397,12 @@
       "title": "Vous avez demandé un parc aquatique... mais la caisse est presque vide !",
       "video_verdict": "PUBLIABLE",
       "closed_at": "2026-12-05T11:25:40+00:00"
+    },
+    {
+      "episode": "EP003",
+      "title": "La caisse déborde : le toboggan géant... et le champ d'Assya !",
+      "video_verdict": "PUBLIABLE",
+      "closed_at": "2026-12-06T15:56:49+00:00"
     }
   ],
   "vote_history": [
@@ -4431,6 +4437,33 @@
         "likes": "non communiqué (aucun nombre affiché ni inventé)",
         "source": "transmis par le créateur le 2026-12-05 (commentaire le plus liké sous l'EP001)",
         "note": "Hors des 3 options proposées dans l'EP001 : la règle « le commentaire le plus liké décide » prime. Les terrains A/B/C restent libres."
+      }
+    },
+    {
+      "asked_in": "EP002",
+      "question": "Qu'est-ce qu'on ajoute ensuite à Pixelvil ?",
+      "type": "libre",
+      "options": [],
+      "also_asked": "Noms pour les 6 Mofus « Abonné n°1..6 »",
+      "status": "résolu",
+      "resolved_in": "EP003",
+      "winning_comment": {
+        "author": "@assya.sr",
+        "text": "Moi j'aimerais bien une culture ou on sème de graines de plein de céréales genre blé, colza , ect",
+        "likes": 3,
+        "source": "capture d'écran TikTok transmise par le créateur le 2026-12-06 (commentaire le plus liké sous l'EP002, badge « Premier commentaire »)",
+        "runners_up": [
+          {
+            "author": "non visible sur la capture",
+            "text": "Un géant toboggan",
+            "likes": 2
+          },
+          {
+            "author": "M' 🧞",
+            "text": "un pont pour la rivière !!",
+            "likes": 2
+          }
+        ]
       }
     }
   ]

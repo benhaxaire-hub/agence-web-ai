@@ -1,7 +1,7 @@
 # EP003 — RAPPORT DE PRODUCTION
 
 **Titre** : « La caisse déborde : le toboggan géant... et le champ d'Assya ! »
-**Date** : 2026-12-06 · **Statut** : QA_PENDING
+**Date** : 2026-12-06 · **Statut** : TERMINÉ — PUBLIABLE (version mixte)
 **Données transmises par le créateur (captures TikTok du 2026-12-06)** :
 - abonnés : **19** (6 → 19, soit **13 nouveaux**), pseudos non communiqués → Mofus « Abonné n°7 » à « Abonné n°19 » ;
 - commentaire le plus liké sous l'EP002 : **@assya.sr** (3 likes, badge « Premier commentaire ») :
@@ -77,7 +77,18 @@ Voix officielle inchangée : Higgsfield « Nolan » `f6220329-670e-59b3-81c4-358
 (solde avant : 38,46 crédits). Sélection : `AUDIO/VOICES/EP003/voice_selection.json`.
 
 ## 8. Fichiers générés et contrôle qualité
-QA_PENDING
+- **Version livrée** : `EXPORTS/EP003/PIXELVIL_EP003_FINAL_MIXTE.mp4` (+ `.srt`) — 1080×1920, 64,0 s,
+  −14,1 LUFS, −1,4 dBTP, voix calée (écart max 0,00 s), continuité OK → **PUBLIABLE**
+  (seul avertissement : durée hors de la cible 75–80 s, choix volontaire, voir § 1).
+- **Pourquoi « mixte »** : le propriétaire devait publier vers 17 h ; le rendu HD (≈ 15–20 s/image sur 4
+  cœurs CPU) aurait fini vers 20 h 30. Sur son choix (« Version rapide mixte ») : images 1–738 (0–30,7 s) en
+  HD native (`frames_hd/`), images 739–1536 en basse résolution 360×640 (`frames/`, 2 rendus en parallèle,
+  ≈ 33 min) agrandies ×3 (NEAREST) au montage (`edit_video.py --hd --frames-dir frames_mix`).
+- **Version HD complète** : possible plus tard sans rien refaire — `render_episode.py --episode EP003 --hd`
+  reprend à l'image 739 (les 738 images HD sont conservées), puis `edit_video.py --episode EP003 --hd`
+  → `PIXELVIL_EP003_FINAL_HD.mp4` (n'écrase pas la version mixte).
+- Clôture : `HISTORY/states/state_after_EP003.json`, `HISTORY/backups/village_after_EP003.blend`
+  (= `WORLD/village_backup.blend`), manifeste du monde mis à jour (nouveaux maillages enregistrés).
 
 ## 9. Problèmes et solutions
 | Problème | Solution |

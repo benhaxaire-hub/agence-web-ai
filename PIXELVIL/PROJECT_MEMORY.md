@@ -237,28 +237,31 @@ plafonnée à 89 s.
 
 ## 14. État actuel du projet
 
-- **Monde** : 280 éléments de nature, 2 bâtiments (`bld_0001` maison abandonnée ; `bld_0002` parc aquatique
-  de la source, **en chantier, étape 1**), 11 Mofus (5 fondateurs + « Abonné n°1 » à « Abonné n°6 »),
-  terrains A/B/C libres. Dernière version validée : `HISTORY/backups/village_after_EP002.blend`
-  = `WORLD/village_backup.blend` (validation OK le 2026-12-05).
-- **EP001** : TERMINÉ, PUBLIABLE (`EXPORTS/EP001/PIXELVIL_EP001_FINAL.mp4`, voix v3).
-- **EP002** : TERMINÉ, PUBLIABLE (2026-12-05) — `EXPORTS/EP002/PIXELVIL_EP002_FINAL.mp4` (+ `.srt`) :
-  1080×1920, 77,0 s, −14,0 LUFS, −1,4 dBTP. Rapport : `HISTORY/EP002_REPORT.md`.
-- **Règle d'histoire (EP002, VALIDÉE le 2026-12-05)** : caisse du village — chaque nouveau Mofu (= abonné)
-  apporte une pièce ; jauge SANS chiffre (voir § 1). Le grand toboggan sera fini quand la communauté aura grandi (type `water_park_stage2`
-  à créer, ne jamais modifier `water_park_stage1`).
+- **Monde** : 280 éléments de nature, 4 bâtiments (`bld_0001` maison abandonnée ; `bld_0002` parc aquatique
+  étape 1 + `bld_0003` étape 2 = parc TERMINÉ avec toboggan géant ; `bld_0004` « Le champ d'Assya »,
+  **presque fini** : une parcelle reste à semer), 24 Mofus (5 fondateurs + « Abonné n°1 » à « Abonné n°19 »),
+  terrains A/C libres, B construit. Dernière version validée : `HISTORY/backups/village_after_EP003.blend`
+  = `WORLD/village_backup.blend` (2026-12-06).
+- **EP001** : TERMINÉ, PUBLIABLE. **EP002** : TERMINÉ, PUBLIABLE (version HD `PIXELVIL_EP002_FINAL_HD.mp4`).
+- **EP003** : TERMINÉ, PUBLIABLE (2026-12-06) — `EXPORTS/EP003/PIXELVIL_EP003_FINAL_MIXTE.mp4` : 64,0 s,
+  0–30,7 s en HD, la suite en basse résolution agrandie (heure de publication). HD complète possible plus tard
+  (reprise du rendu à l'image 739). Rapport : `HISTORY/EP003_REPORT.md`.
+- **Règle d'histoire (VALIDÉE le 2026-12-05)** : caisse du village — chaque nouveau Mofu (= abonné) apporte une
+  pièce ; jauge SANS chiffre (voir § 1). Le champ d'Assya sera fini plus tard : nouveau type `crop_field_stage2`
+  (ne jamais modifier `crop_field_stage1`).
 - **Voix** : Nolan (Higgsfield) réglage v3 (§ 9) ; champ `speak` pour les pseudos difficiles à lire.
-- **Vote en cours** : question libre « Qu'est-ce qu'on ajoute ensuite à Pixelvil ? » + noms pour les 6 Mofus
-  « Abonné n°k ». Vote EP001 archivé dans `village_state.json > vote_history`.
-- **Abonnés** : 6 au 2026-12-05, pseudos inconnus (`owner: null`). Renommer = changement autorisé
+- **Vote en cours** : question libre « Qu'est-ce qu'on construit ensuite à Pixelvil ? ». Idées déjà reçues :
+  « un pont pour la rivière !! » (M' 🧞, 2 likes).
+- **Abonnés** : 19 au 2026-12-06, pseudos inconnus (`owner: null`). Renommer = changement autorisé
   (`authorized_changes.change`) dans l'épisode où le nom est donné.
+- **Durée de rendu** : HD ≈ 15–25 s/image sur 4 cœurs (≈ 6–9 h pour 64–77 s) ; basse résolution ≈ 2,5 s/image
+  avec 2 rendus en parallèle. Prévoir le rendu HD la veille de la publication.
 
 ## 15. ÉTAT ACTUEL & PROCHAINE TÂCHE
 
-**À faire par le propriétaire** : regarder/écouter `EXPORTS/EP002/PIXELVIL_EP002_FINAL.mp4` (notamment la
-prononciation de « Rbz04 » en L02) puis publier. (Règle « 1 Mofu = 1 pièce » : validée le 2026-12-05.) Si une réplique déplaît :
-l'autre prise existe (`chosen` dans `AUDIO/VOICES/EP002/voice_selection.json`, puis `edit_video.py` + `qa_check.py`).
+**À faire par le propriétaire** : publier `EXPORTS/EP003/PIXELVIL_EP003_FINAL_MIXTE.mp4`, épingler un commentaire
+(« Qu'est-ce qu'on construit ensuite à Pixelvil ? »), vérifier la prononciation de « Assya ».
 
-**Prochaine tâche (EP003)** : recevoir le commentaire le plus liké sous l'EP002 (texte + auteur, likes si
-connus), le nombre d'abonnés (et leurs pseudos ou des noms proposés pour les Mofus « Abonné n°k » si
-disponibles) → `PRODUCTION_GUIDE.md` étapes 2 à 11.
+**Prochaine tâche (EP004)** : recevoir le commentaire le plus liké sous l'EP003, le nombre d'abonnés (et pseudos
+si disponibles) → `PRODUCTION_GUIDE.md` étapes 2 à 11. Le champ d'Assya peut être terminé (`crop_field_stage2`)
+quand de nouvelles pièces arrivent. Lancer le rendu HD assez tôt (voir § 14).

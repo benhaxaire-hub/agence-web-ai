@@ -118,3 +118,17 @@ Ne jamais supprimer d'entrée. Format : date · épisode · modification · rais
 - **Inchangé** : village, palette, textures, proportions, caméra, scène d'épisode, audio. L'export basse
   résolution `PIXELVIL_EP002_FINAL.mp4` est conservé ; l'EP001 reste reproductible au bit près.
 - **Retours en arrière** : aucun.
+
+### 2026-12-06 — EP003 « La caisse déborde : le toboggan géant... et le champ d'Assya ! »
+- **Ajouts permanents** : 13 Mofus « Abonné n°7 » à « Abonné n°19 » (19 abonnés) ; `bld_0003` toboggan géant
+  (parc aquatique, étape 2, type `water_park_stage2`) ; `bld_0004` « Le champ d'Assya » (type `crop_field_stage1`,
+  presque fini, terrain B). Aucun élément modifié, déplacé ou supprimé.
+- **Raison** : données du propriétaire (captures TikTok) — 13 nouveaux abonnés = assez de pièces pour finir le
+  parc ; commentaire le plus liké de @assya.sr (3 likes) ; consigne « plus viral » (recherche, voir rapport § 1).
+- **Scripts** : `pvlib/models.py` (ajouts), `add_character.py` (`keepout`), `edit_video.py` (`comment_cards`,
+  `likes`, version mixte `--frames-dir`), `generate_sound.py` (musique EP003), `.gitignore`.
+- **Production** : voix Nolan v3 inchangée (34 prises). Rendu HD interrompu à l'image 738 pour tenir l'heure de
+  publication ; fin en basse résolution sur choix du propriétaire.
+- **Résultat** : `EXPORTS/EP003/PIXELVIL_EP003_FINAL_MIXTE.mp4` — 64,0 s, −14,1 LUFS, −1,4 dBTP — **PUBLIABLE** ;
+  clôture : `state_after_EP003.json`, `village_after_EP003.blend`. Rapport : `HISTORY/EP003_REPORT.md`.
+

@@ -55,7 +55,20 @@
     "MESH_mofu_champignon_3_echarpe": "b6efc3cbed08b86441c0923d",
     "MESH_mofu_caillou_1_echarpe": "d93b469c9f45ae9b3a9c0eb5",
     "MESH_mofu_feuille_0_aucun": "28c52aab9fa87d1f2ce599b6",
-    "MESH_mofu_caillou_0_fleur": "2e15f773f77784e8a4860ed2"
+    "MESH_mofu_caillou_0_fleur": "2e15f773f77784e8a4860ed2",
+    "MESH_bld_water_park_stage2": "28045cdeaddf2202be0df079",
+    "MESH_bld_crop_field_stage1": "a3abe2f613586de57f41c922",
+    "MESH_mofu_feuille_1_noeud": "f733ab4d2f1662fbab47b360",
+    "MESH_mofu_champignon_3_fleur": "fa452b5876c793a79366bce9",
+    "MESH_mofu_flamme_0_noeud": "deef94342eb893cd9b4046bf",
+    "MESH_mofu_caillou_1_fleur": "a66812960bd45101178ec393",
+    "MESH_mofu_flamme_3_aucun": "a3df275228586e12f69a68b6",
+    "MESH_mofu_feuille_1_echarpe": "f8f6848e60c262c769d39ee5",
+    "MESH_mofu_feuille_2_echarpe": "99e390b4558ff41dbc034555",
+    "MESH_mofu_champignon_1_aucun": "94928f63b61dbc04444d1286",
+    "MESH_mofu_champignon_1_fleur": "58f09eb852a22821ead89517",
+    "MESH_mofu_champignon_3_noeud": "0ebb913833efc4feb45910f1",
+    "MESH_mofu_flamme_3_noeud": "ef6d7452e74a9b354a697229"
   },
   "materials": {
     "PV_accessory_1": "289994c80edfc44d9f851f86",
@@ -117,7 +130,16 @@
     "PV_mofu_goutte_v2": "bb2c6865c01f16423fc8e740",
     "PV_stone": "0e9c079e3ffc84bfe2945812",
     "PV_stone_light": "58a6cf9f7f8a663139d37228",
-    "PV_wood": "677cbe58d029690b7673aa25"
+    "PV_wood": "677cbe58d029690b7673aa25",
+    "PV_accessory_4": "58a2f0d189c2e324bf93aac7",
+    "PV_bread": "1289327900406ac24a0d988c",
+    "PV_holo": "9e2d29a2a5e30f957d20c3e7",
+    "PV_mofu_champignon_v1": "3324ee95572a09ae0e2cc3b9",
+    "PV_mofu_feuille_v1": "f4e0a3ade2a53e91fa686dbe",
+    "PV_mofu_feuille_v2": "8b5f261c0d3fa48c66b5f93c",
+    "PV_mofu_flamme_v3": "1919e64c658b14253dcffbe9",
+    "PV_roof_blue": "db147525ff0ab336eeab8af7",
+    "PV_roof_red": "8a64f8785f64ab23f222526f"
   },
   "history": [
     {
@@ -155,9 +177,15 @@
       "at": "2026-12-05T11:25:41+00:00",
       "meshes": 52,
       "materials": 60
+    },
+    {
+      "episode": "EP003",
+      "at": "2026-12-06T15:56:50+00:00",
+      "meshes": 65,
+      "materials": 69
     }
   ],
-  "village_blend_sha256": "a98307809be738aab12f8d2a1e0c20a13f9547a43bed139030782582e7cfb7b5",
-  "village_state_sha256": "51ff8c5a27ce8eeed4b794f06e5de2bb2f030780ff42d3018158d1350bbcb87b",
-  "last_episode": "EP002"
+  "village_blend_sha256": "f6be78ecfd0d6b4742ba1b55210731efde74dac798ec0290fddf24214c5f9f2d",
+  "village_state_sha256": "c0def326aa048207b9b68432b776a987a4bb08a890e2e12b7515de511301c8e5",
+  "last_episode": "EP003"
 }
