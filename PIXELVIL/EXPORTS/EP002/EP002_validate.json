@@ -1,10 +1,7 @@
 {
   "ok": true,
   "errors": [],
-  "warnings": [
-    "Nouveaux meshes non encore enregistrés : MESH_bld_water_park_stage1, MESH_mofu_caillou_0_fleur, MESH_mofu_caillou_1_echarpe, MESH_mofu_caillou_3_fleur, MESH_mofu_champignon_3_echarpe, MESH_mofu_feuille_0_aucun, MESH_mofu_goutte_2_aucun",
-    "Nouveaux materials non encore enregistrés : PV_accessory_2, PV_awning_white, PV_mofu_caillou_v1, PV_mofu_caillou_v3, PV_mofu_champignon_v3, PV_mofu_goutte_v2, PV_stone, PV_stone_light, PV_wood"
-  ],
+  "warnings": [],
   "diff": null,
   "counts": {
     "items": 293,

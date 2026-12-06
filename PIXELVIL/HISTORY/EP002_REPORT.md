@@ -1,7 +1,9 @@
 # EP002 — RAPPORT DE PRODUCTION
 
 **Titre** : « Vous avez demandé un parc aquatique... mais la caisse est presque vide ! »
-**Date** : 2026-12-05 · **Statut** : **PUBLIABLE** (contrôle qualité du 2026-12-05) — `EXPORTS/EP002/PIXELVIL_EP002_FINAL.mp4`
+**Date** : 2026-12-05 · **Statut** : **PUBLIABLE** — **version à publier : `EXPORTS/EP002/PIXELVIL_EP002_FINAL_HD.mp4`**
+(rendu natif HD, contrôle qualité du 2026-12-06). Première version basse résolution conservée :
+`EXPORTS/EP002/PIXELVIL_EP002_FINAL.mp4` (contrôle qualité du 2026-12-05).
 **Demande communautaire** : commentaire le plus liké sous l'EP001, de **@Rbz04ⵣ 🎭** :
 « Un Park aquatique au départ de la rivière » (nombre de likes **non communiqué** : rien d'affiché ni d'inventé).
 Hors des 3 options proposées dans l'EP001 : la règle « le commentaire le plus liké décide » prime ;
@@ -102,3 +104,20 @@ Nouveau vote : « Qu'est-ce qu'on ajoute ensuite à Pixelvil ? » (libre) + noms
 | Plouf immergé dans le bassin | Remonte à la surface après le plongeon (flotte) |
 | `getbbox(embedded_color=…)` non supporté par Pillow | Emoji rendu puis recadré à sa boîte réelle |
 | Test de montage de 12 s commité sous le nom FINAL | Retiré immédiatement (commit 390d822) |
+
+## 10. Version HD (2026-12-06)
+- **Demande du propriétaire** : « Augmente la qualité de la vidéo c'est pixelisé un peu flou ».
+- **Cause** : l'image était rendue en 360×640 puis agrandie ×3 au plus proche voisin (gros pixels, bords en
+  escalier, détails flous à l'échelle d'un téléphone).
+- **Solution** : nouveau mode `--hd` (`render_episode.py`, `edit_video.py`, `CONFIG/project_config.json`
+  → `render_hd`) : rendu Blender **natif 1080×1920**, ciel dessiné directement en HD, aucun agrandissement.
+  Même scène d'épisode, même monde, même caméra, mêmes animations, même son, mêmes voix, mêmes textes :
+  seule la définition de l'image change. Le mode basse résolution reste identique au bit près (EP001).
+- **Réglages** : 12 échantillons (comparaison 12 / 20 sur l'image 700 : écart moyen 0,25/255, invisible).
+- **Rendu** : 1 848 images, 11–30 s/image selon les plans (≈ 10 h au total). Incident : le conteneur s'est
+  mis en veille pendant une pause de session et a interrompu le rendu à l'image 607 ; aucune image abîmée
+  (toutes vérifiées), reprise à l'image 608.
+- **Résultat** : `PIXELVIL_EP002_FINAL_HD.mp4` (+ `.srt`) — 1080×1920, 77,0 s, 47,6 Mo (plus léger que la
+  version basse résolution : les bords en escalier coûtaient cher à l'encodage), −14,0 LUFS, −1,4 dBTP,
+  décalage voix 0,00 s, `validate_world` OK — **PUBLIABLE**. Planche de 16 images vérifiée : titres, carte
+  du commentaire, étiquettes, jauge, bulles, sous-titres et appel à l'action identiques à la version validée.

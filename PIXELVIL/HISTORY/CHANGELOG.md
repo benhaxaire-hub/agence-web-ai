@@ -107,3 +107,14 @@ Ne jamais supprimer d'entrée. Format : date · épisode · modification · rais
 - **Raison** : validation du propriétaire (« je valide la règle des pièces »).
 - **Fichiers** : `PROJECT_MEMORY.md` (§ 1, § 14, § 15), `HISTORY/EP002_REPORT.md`, `EPISODES/EP002/episode.json`
   (métadonnée seulement ; vidéo et village inchangés).
+
+### 2026-12-06 — EP002 en HD (rendu natif 1080×1920)
+- **Modification** : nouveau mode de rendu HD (`render_episode.py --hd`, `edit_video.py --hd`, `render_hd` dans
+  `CONFIG/project_config.json`) ; EP002 entièrement re-rendu en 1080×1920 natif → `EXPORTS/EP002/PIXELVIL_EP002_FINAL_HD.mp4`.
+- **Raison** : demande du propriétaire (« c'est pixelisé un peu flou »).
+- **Fichiers** : `SCRIPTS/render_episode.py`, `SCRIPTS/edit_video.py`, `CONFIG/project_config.json`, `.gitignore`,
+  `PROJECT_MEMORY.md` (§ 2, § 7, § 12), `PRODUCTION_GUIDE.md`, `HISTORY/EP002_REPORT.md` (§ 10),
+  `EXPORTS/EP002/EP002_QA.json` et `EP002_edit_report.json` (désormais ceux de la version HD).
+- **Inchangé** : village, palette, textures, proportions, caméra, scène d'épisode, audio. L'export basse
+  résolution `PIXELVIL_EP002_FINAL.mp4` est conservé ; l'EP001 reste reproductible au bit près.
+- **Retours en arrière** : aucun.
