@@ -90,7 +90,14 @@ Voix officielle inchangée : Higgsfield « Nolan » `f6220329-670e-59b3-81c4-358
 Sélection : `AUDIO/VOICES/EP004/voice_selection.json`.
 
 ## 10. Fichiers générés et contrôle qualité
-(à compléter après montage et QA)
+- **Pourquoi « mixte »** : le créateur voulait la vidéo pour 17 h 30 au plus tard ; à 16 h 41 (Paris), le
+  rendu HD en était à 1236/1524 images (≈ 12–16 s/image) et aurait fini trop tard avec le montage.
+  Comme pour l'EP003 : images 1–1236 (0–51,5 s) en HD native (`frames_hd/`), images 1237–1524 en basse
+  résolution 360×640 (`frames/`, 2 rendus en parallèle) agrandies ×3 au montage
+  (`edit_video.py --hd --frames-dir frames_mix`).
+- **Version HD complète** : possible plus tard sans rien refaire — `render_episode.py --episode EP004 --hd`
+  reprend à l'image 1237, puis `edit_video.py --episode EP004 --hd` → `PIXELVIL_EP004_FINAL_HD.mp4`.
+- QA : (à compléter)
 
 ## 11. Problèmes et solutions
 | Problème | Solution |
