@@ -643,6 +643,114 @@ def crop_field_stage1(mb):
     mb.box((0.75, 0.06, 0.42), (gate[0] - 0.25, y0 - 0.34, 0.92), "wood_light")
 
 
+def crop_field_stage2(mb):
+    """Champ d'Assya — ÉTAPE 2 (EP004) : objet SÉPARÉ posé à la même origine que crop_field_stage1,
+    qui le termine sans rien lui retirer : fond de la dernière colonne semé (pousses, sauf autour du sac
+    et du râteau restés en place), lisses de clôture manquantes, arche fleurie au-dessus de l'entrée."""
+    rng = _rng("crop_field_stage2")
+    x0, x1 = FIELD_X
+    y0, y1 = FIELD_Y
+    m = 0.35
+    bx0, bx1 = x0 + m, x1 - m
+    by0, by1 = y0 + m, y1 - m
+    cw = (bx1 - bx0) / 4
+    cols = [bx0 + k * cw for k in range(5)]
+    ym = by0 + (by1 - by0) * 0.5
+    sx, sy = (cols[3] + cols[4]) / 2, ym + 1.25
+
+    def sprout(x, y, r):
+        if sx - 0.75 < x < sx + 0.65 and sy - 0.9 < y < sy + 1.0:      # outils de l'étape 1
+            return
+        mb.box((0.1, 0.03, 0.08), (x, y, 0.13), "leaf_3", rot=(0, 0, R(r.uniform(0, 180))))
+        if r.random() < 0.5:
+            mb.box((0.03, 0.1, 0.07), (x, y, 0.15), "leaf_2", rot=(0, 0, R(r.uniform(0, 180))))
+
+    _plants(mb, rng, cols[3] + 0.1, cols[4] - 0.1, ym + 0.05, by1 - 0.1, 0.3, sprout)
+    # lisses manquantes : côté +X (avant, 40 %) et 2e lisse à droite de l'entrée
+    for zr in (0.3, 0.55):
+        mb.box((0.06, (y1 - y0) * 0.4, 0.08), (x1, y0 + (y1 - y0) * 0.2, zr), "wood_light")
+    gate = ((x0 + x1) / 2 - 0.5, (x0 + x1) / 2 + 0.5)
+    mb.box((x1 - gate[1] - 0.2, 0.06, 0.08), ((gate[1] + x1) / 2 - 0.1, y0, 0.55), "wood_light")
+    # arche fleurie au-dessus de l'entrée
+    for gx in gate:
+        mb.box((0.14, 0.14, 1.55), (gx, y0, 0.78), "wood")
+    mb.box((1.3, 0.16, 0.14), ((gate[0] + gate[1]) / 2, y0, 1.6), "wood_dark")
+    fl = ["flower_pink", "flower_yellow", "flower_white", "flower_red", "flower_purple"]
+    for k in range(9):
+        gx = gate[0] - 0.08 + k * (gate[1] - gate[0] + 0.16) / 8
+        mb.box((0.13, 0.13, 0.13), (gx, y0 - 0.04, 1.7 + 0.03 * (k % 2)), fl[k % 5])
+        mb.box((0.1, 0.1, 0.06), (gx, y0 + 0.06, 1.64), "leaf_1")
+    for gx in gate:
+        for k in range(4):
+            mb.box((0.11, 0.11, 0.11), (gx + 0.02, y0 - 0.06, 0.45 + k * 0.32), fl[(k + 2) % 5])
+
+
+BRIDGE_L = 5.6          # longueur totale (rampes posées sur les deux berges), axe local X (+X = berge du village)
+
+
+def bridge_deck_z(x):
+    return 0.2 + 0.42 * math.cos(math.pi * x / BRIDGE_L)
+
+
+def _bridge_plank(mb, x, w=1.3, mat="wood"):
+    z = bridge_deck_z(x)
+    sl = -0.42 * math.pi / BRIDGE_L * math.sin(math.pi * x / BRIDGE_L)
+    mb.box((0.22, w, 0.07), (x, 0, z), mat, rot=(0, -math.atan(sl), 0))
+    for yy in (-0.52, 0.52):                                         # longerons sous le tablier
+        mb.box((0.26, 0.1, 0.12), (x, yy, z - 0.09), "wood_dark", rot=(0, -math.atan(sl), 0))
+
+
+def _bridge_rail(mb, xa, xb, side):
+    pts = []
+    n = max(1, int(round((xb - xa) / 0.8)))
+    for k in range(n + 1):
+        x = xa + k * (xb - xa) / n
+        z = bridge_deck_z(x)
+        mb.box((0.1, 0.1, 0.6), (x, side * 0.66, z + 0.3), "wood_dark")
+        pts.append((x, z + 0.58))
+    for (xp, zp), (xq, zq) in zip(pts, pts[1:]):
+        ln = math.hypot(xq - xp, zq - zp)
+        mb.box((ln + 0.06, 0.08, 0.08), ((xp + xq) / 2, side * 0.66, (zp + zq) / 2), "wood_light",
+               rot=(0, -math.atan2(zq - zp, xq - xp), 0))
+
+
+def bridge_stage1(mb):
+    """Pont sur la rivière — ÉTAPE 1 (EP004, idée « un pont pour la rivière !! » de M' 🧞, EP002).
+    Origine = milieu du pont, au-dessus de l'eau ; +X vers la berge du village (fin du chemin).
+    Tous les pieux sont plantés ; tablier et garde-corps posés depuis le village jusqu'au milieu ;
+    corde tendue jusqu'au piquet de l'autre berge ; tas de planches en attente sur la berge."""
+    rng = _rng("bridge_stage1")
+    for px in (-1.9, -0.65, 0.65, 1.9):                               # pieux dans l'eau
+        for py in (-0.6, 0.6):
+            top = bridge_deck_z(px) - 0.14
+            mb.box((0.16, 0.16, top + 0.7), (px, py, (top - 0.7) / 2), "wood_dark")
+    x = BRIDGE_L / 2 - 0.11
+    k = 0
+    while x > 0.15:                                                   # moitié côté village
+        _bridge_plank(mb, x, mat="wood" if k % 2 == 0 else "wood_light")
+        x -= 0.235
+        k += 1
+    for side in (-1, 1):
+        _bridge_rail(mb, 0.25, BRIDGE_L / 2 - 0.15, side)
+    # piquet + drapeau sur l'autre berge, corde jusqu'au bout du tablier
+    sxp = -BRIDGE_L / 2 + 0.1
+    mb.box((0.1, 0.1, 1.0), (sxp, 0.66, 0.5), "wood_dark")
+    mb.box((0.04, 0.34, 0.22), (sxp, 0.86, 0.86), "accessory_4")
+    zt = bridge_deck_z(0.25) + 0.58
+    ln = math.hypot(0.25 - sxp, zt - 0.95)
+    mb.box((ln, 0.03, 0.03), ((0.25 + sxp) / 2, 0.66, (zt + 0.95) / 2), "awning_white",
+           rot=(0, -math.atan2(zt - 0.95, 0.25 - sxp), 0))
+    # tas de planches et rondins sur la berge du village
+    bx, by = BRIDGE_L / 2 + 0.25, -1.15
+    for k in range(5):
+        mb.box((1.3, 0.22, 0.07), (bx + rng.uniform(-0.05, 0.05), by, 0.04 + k * 0.075),
+               "wood" if k % 2 else "wood_light", rot=(0, 0, R(90 + rng.uniform(-6, 6))))
+    for k, (oy, oz) in enumerate([(-0.12, 0.11), (0.12, 0.11), (0.0, 0.3)]):   # rondins (2 + 1 dessus)
+        mb.cyl(0.11, 0.11, 1.1, (bx + 0.75, by + oy, oz), "trunk", rot=(0, R(90), 0))
+    mb.box((0.36, 0.28, 0.24), (bx - 0.35, by + 0.85, 0.12), "wood_old")    # caisse de clous
+    mb.box((0.3, 0.22, 0.03), (bx - 0.35, by + 0.85, 0.255), "metal")
+
+
 BUILDINGS = {
     "abandoned_house": dict(fn=abandoned_house, footprint=(4.4, 4.4),
                             parts={"door": dict(fn=abandoned_door, loc=(-0.5, -1.96, 0.3))}),
@@ -654,6 +762,9 @@ BUILDINGS = {
     "water_park_stage2": dict(fn=water_park_stage2, footprint=(5.0, 5.0), parts={}),
     "crop_field_stage1": dict(fn=crop_field_stage1, footprint=(5.6, 6.0), parts={},
                               keepout=dict(center=(1.2, 0.0), radius=4.4)),
+    "crop_field_stage2": dict(fn=crop_field_stage2, footprint=(5.6, 6.0), parts={},
+                              keepout=dict(center=(1.2, 0.0), radius=4.4)),
+    "bridge_stage1": dict(fn=bridge_stage1, footprint=(5.6, 1.6), parts={}),
 }
 
 
