@@ -152,6 +152,14 @@ Produit `EXPORTS/EP002/PIXELVIL_EP002_FINAL.mp4` (+ `.srt`, mix, rapport) si la 
   caractères spéciaux via polices de secours ; **jamais de nombre de likes inventé**).
 - `gauge` `{t0, t1, y, label, keys:[[t, niveau 0..1]], status:[[t0, t1, texte, couleur, clignote]]}` : jauge sans chiffre.
 - `labels[].t1` (disparition) et `labels[].scale` (étiquette réduite) ; `cta` `{t0, text}` (défaut = EP001).
+- `comment_cards` (liste, EP003) : plusieurs cartes, `likes` = nombre RÉEL lu sur une capture, `author` facultatif.
+- `sfx_gain` `{nom_du_bruitage: gain}` (EP004) : gain d'un bruitage pour CET épisode seulement
+  (ex. `{"coin": 0.15}` ≈ −10 dB, le créateur trouvait les pièces trop fortes) ; défaut 0,5.
+
+Version « mixte » (EP003, quand le rendu HD ne peut pas finir à temps) : rendre la fin en basse
+résolution, créer un dossier `RENDERS/<EP>/frames_mix/` de liens (images HD puis images basse résolution),
+puis `edit_video.py --episode <EP> --hd --frames-dir frames_mix` → `…_FINAL_MIXTE.mp4` (les images basse
+résolution sont agrandies sans lissage ; n'écrase pas la version HD).
 
 ## 10. Contrôle qualité
 
