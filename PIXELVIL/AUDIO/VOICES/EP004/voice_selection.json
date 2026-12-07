@@ -1,0 +1,917 @@
+{
+  "episode": "EP004",
+  "voice": {
+    "name": "Nolan",
+    "provider": "Higgsfield",
+    "voice_id": "f6220329-670e-59b3-81c4-3583926c577e",
+    "voice_type": "preset",
+    "gender": "male",
+    "source": "Voix préréglée Higgsfield (list_voices), extrait : d1xarpci4ikg0w.cloudfront.net/audio_voice/f6220329-670e-59b3-81c4-3583926c577e/preview-0210a5fa5982b348.mp3",
+    "language_used": "fr (texte français ; aucun paramètre de langue exposé par le modèle)",
+    "verified_on": "2026-12-04",
+    "verified_how": "list_voices (Higgsfield) : une seule voix nommée « Nolan » sur 115 voix listées.",
+    "identity_note": "Voix DISTINCTE de « Nolan - Dynamic advertising » d'ElevenLabs (xIS5V9lKfJu3LtLnlTVI) : même prénom, aucune preuve que ce soit le même timbre. Ne pas confondre."
+  },
+  "model": {
+    "tool": "Higgsfield generate_audio / generate_audio_batch",
+    "model_id": "seed_audio_1_5",
+    "parameters_used": {
+      "voice_type": "preset",
+      "voice_id": "f6220329-670e-59b3-81c4-3583926c577e",
+      "voice_style": "Présentateur de dessin animé français, très joyeux et enthousiaste, souriant, intonations très variées, pas criard",
+      "pitch_rate": 2,
+      "format": "mp3",
+      "speech_rate": 40
+    },
+    "parameters_exposed": "mode, voice_type, voice_id, voice_style (≤500 car.), format, sample_rate, speech_rate (−50..100), loudness_rate (−50..100), pitch_rate (−12..12), batch_size — d'après models_explore(get seed_audio_1_5)",
+    "why": "Le propriétaire a trouvé text2speech_v2 trop grave et pas assez expressif. Essais du 2026-12-04 (AUDIO/VOICES/EP001/tests_expressivite/essais.json) : réglage A retenu (F0 médiane ~195 Hz contre 135 Hz) ; B (pitch +4, ~207 Hz) disponible si encore trop grave. v3 (2026-12-04) : « ne parle pas assez vite » → speech_rate 40 après essais +20/+40 (AUDIO/VOICES/EP001/tests_debit/essais.json) : 12,2 → 15,9 lettres/s, hauteur conservée.",
+    "note": "Même preset Nolan, moteur différent : le timbre peut légèrement différer de la version text2speech_v2."
+  },
+  "generation": {
+    "provider": "Higgsfield",
+    "model": "seed_audio_1_5",
+    "voice_type": "preset",
+    "voice_id": "f6220329-670e-59b3-81c4-3583926c577e",
+    "name": "Nolan",
+    "voice_style": "Présentateur de dessin animé français, très joyeux et enthousiaste, souriant, intonations très variées, pas criard",
+    "pitch_rate": 2,
+    "speech_rate": 40,
+    "format": "mp3"
+  },
+  "mode": "higgsfield",
+  "source_dir": "higgsfield_v3",
+  "lines": [
+    {
+      "id": "L01",
+      "text": "Quand tu t'abonnes... tu tombes du ciel dans ce village !",
+      "cue": 0.3,
+      "slot": 3.95,
+      "chosen": "higgsfield_v3/L01_take1.mp3",
+      "job_id": "b5cc3e4a-9e3d-4cb7-81cc-8cbc891157e2",
+      "duration": 2.873,
+      "words": [
+        {
+          "w": "Quand",
+          "t0": 0.0,
+          "t1": 0.199
+        },
+        {
+          "w": "tu",
+          "t0": 0.199,
+          "t1": 0.299
+        },
+        {
+          "w": "t'abonnes...",
+          "t0": 0.299,
+          "t1": 0.73
+        },
+        {
+          "w": "tu",
+          "t0": 1.132,
+          "t1": 1.277
+        },
+        {
+          "w": "tombes",
+          "t0": 1.277,
+          "t1": 1.616
+        },
+        {
+          "w": "du",
+          "t0": 1.616,
+          "t1": 1.761
+        },
+        {
+          "w": "ciel",
+          "t0": 1.761,
+          "t1": 2.003
+        },
+        {
+          "w": "dans",
+          "t0": 2.003,
+          "t1": 2.245
+        },
+        {
+          "w": "ce",
+          "t0": 2.245,
+          "t1": 2.39
+        },
+        {
+          "w": "village !",
+          "t0": 2.39,
+          "t1": 2.873
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield_v3/L01_take1.mp3",
+          "duration": 2.873
+        },
+        {
+          "file": "higgsfield_v3/L01_take2.mp3",
+          "duration": 2.9
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "text": "Cette semaine, trois nouveaux habitants sont arrivés !",
+      "cue": 4.5,
+      "slot": 3.25,
+      "chosen": "higgsfield_v3/L02_take2.mp3",
+      "job_id": "8bc95ceb-8c80-4313-adb1-1bec224f86f3",
+      "duration": 2.194,
+      "words": [
+        {
+          "w": "Cette",
+          "t0": 0.0,
+          "t1": 0.226
+        },
+        {
+          "w": "semaine,",
+          "t0": 0.226,
+          "t1": 0.566
+        },
+        {
+          "w": "trois",
+          "t0": 0.808,
+          "t1": 1.016
+        },
+        {
+          "w": "nouveaux",
+          "t0": 1.016,
+          "t1": 1.328
+        },
+        {
+          "w": "habitants",
+          "t0": 1.328,
+          "t1": 1.675
+        },
+        {
+          "w": "sont",
+          "t0": 1.675,
+          "t1": 1.848
+        },
+        {
+          "w": "arrivés !",
+          "t0": 1.848,
+          "t1": 2.194
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield_v3/L02_take1.mp3",
+          "duration": 2.273
+        },
+        {
+          "file": "higgsfield_v3/L02_take2.mp3",
+          "duration": 2.194
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "text": "Bienvenue à vous trois !",
+      "cue": 8.0,
+      "slot": 1.75,
+      "chosen": "higgsfield_v3/L03_take2.mp3",
+      "job_id": "86511ce7-5876-490d-a73c-fa6e7510a011",
+      "duration": 1.045,
+      "words": [
+        {
+          "w": "Bienvenue",
+          "t0": 0.0,
+          "t1": 0.418
+        },
+        {
+          "w": "à",
+          "t0": 0.418,
+          "t1": 0.502
+        },
+        {
+          "w": "vous",
+          "t0": 0.502,
+          "t1": 0.711
+        },
+        {
+          "w": "trois !",
+          "t0": 0.711,
+          "t1": 1.045
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield_v3/L03_take1.mp3",
+          "duration": 1.228
+        },
+        {
+          "file": "higgsfield_v3/L03_take2.mp3",
+          "duration": 1.045
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "text": "Ici, chaque habitant... c'est un vrai abonné !",
+      "cue": 10.0,
+      "slot": 3.35,
+      "chosen": "higgsfield_v3/L04_take1.mp3",
+      "job_id": "d419d968-0a34-496e-b660-9d6509f30836",
+      "duration": 2.508,
+      "words": [
+        {
+          "w": "Ici,",
+          "t0": 0.0,
+          "t1": 0.329
+        },
+        {
+          "w": "chaque",
+          "t0": 0.531,
+          "t1": 0.773
+        },
+        {
+          "w": "habitant...",
+          "t0": 0.773,
+          "t1": 1.188
+        },
+        {
+          "w": "c'est",
+          "t0": 1.357,
+          "t1": 1.657
+        },
+        {
+          "w": "un",
+          "t0": 1.657,
+          "t1": 1.808
+        },
+        {
+          "w": "vrai",
+          "t0": 1.808,
+          "t1": 2.058
+        },
+        {
+          "w": "abonné !",
+          "t0": 2.058,
+          "t1": 2.508
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield_v3/L04_take1.mp3",
+          "duration": 2.508
+        },
+        {
+          "file": "higgsfield_v3/L04_take2.mp3",
+          "duration": 2.691
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "text": "Et avec leurs trois pièces...",
+      "cue": 13.6,
+      "slot": 1.95,
+      "chosen": "higgsfield_v3/L05_take1.mp3",
+      "job_id": "bcf573f9-deb4-4743-8197-2d8b4105dc06",
+      "duration": 1.28,
+      "words": [
+        {
+          "w": "Et",
+          "t0": 0.0,
+          "t1": 0.128
+        },
+        {
+          "w": "avec",
+          "t0": 0.128,
+          "t1": 0.341
+        },
+        {
+          "w": "leurs",
+          "t0": 0.341,
+          "t1": 0.597
+        },
+        {
+          "w": "trois",
+          "t0": 0.597,
+          "t1": 0.853
+        },
+        {
+          "w": "pièces...",
+          "t0": 0.853,
+          "t1": 1.28
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield_v3/L05_take1.mp3",
+          "duration": 1.28
+        },
+        {
+          "file": "higgsfield_v3/L05_take2.mp3",
+          "duration": 1.567
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "text": "Le champ d'Assya est enfin terminé !",
+      "cue": 15.8,
+      "slot": 2.95,
+      "chosen": "higgsfield_v3/L06_take2.mp3",
+      "job_id": "40e570f9-06b3-46bd-a986-5057b254e41f",
+      "duration": 1.541,
+      "words": [
+        {
+          "w": "Le",
+          "t0": 0.0,
+          "t1": 0.125
+        },
+        {
+          "w": "champ",
+          "t0": 0.125,
+          "t1": 0.375
+        },
+        {
+          "w": "d'Assya",
+          "t0": 0.375,
+          "t1": 0.708
+        },
+        {
+          "w": "est",
+          "t0": 0.708,
+          "t1": 0.875
+        },
+        {
+          "w": "enfin",
+          "t0": 0.875,
+          "t1": 1.125
+        },
+        {
+          "w": "terminé !",
+          "t0": 1.125,
+          "t1": 1.541
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield_v3/L06_take1.mp3",
+          "duration": 1.698
+        },
+        {
+          "file": "higgsfield_v3/L06_take2.mp3",
+          "duration": 1.541
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "text": "Merci Assya pour cette super idée !",
+      "cue": 19.0,
+      "slot": 3.65,
+      "chosen": "higgsfield_v3/L07_take2.mp3",
+      "job_id": "8552d9cd-36a4-490e-8acf-d3e06a9710bb",
+      "duration": 1.646,
+      "words": [
+        {
+          "w": "Merci",
+          "t0": 0.0,
+          "t1": 0.274
+        },
+        {
+          "w": "Assya",
+          "t0": 0.274,
+          "t1": 0.549
+        },
+        {
+          "w": "pour",
+          "t0": 0.549,
+          "t1": 0.777
+        },
+        {
+          "w": "cette",
+          "t0": 0.777,
+          "t1": 1.051
+        },
+        {
+          "w": "super",
+          "t0": 1.051,
+          "t1": 1.326
+        },
+        {
+          "w": "idée !",
+          "t0": 1.326,
+          "t1": 1.646
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield_v3/L07_take1.mp3",
+          "duration": 1.881
+        },
+        {
+          "file": "higgsfield_v3/L07_take2.mp3",
+          "duration": 1.646
+        }
+      ]
+    },
+    {
+      "id": "L08",
+      "text": "Mais Champi veut traverser la rivière...",
+      "cue": 22.9,
+      "slot": 4.45,
+      "chosen": "higgsfield_v3/L08_take1.mp3",
+      "job_id": "17fcd0e3-4293-4138-820e-e8690ae5c61d",
+      "duration": 1.881,
+      "words": [
+        {
+          "w": "Mais",
+          "t0": 0.0,
+          "t1": 0.229
+        },
+        {
+          "w": "Champi",
+          "t0": 0.229,
+          "t1": 0.55
+        },
+        {
+          "w": "veut",
+          "t0": 0.55,
+          "t1": 0.78
+        },
+        {
+          "w": "traverser",
+          "t0": 0.78,
+          "t1": 1.239
+        },
+        {
+          "w": "la",
+          "t0": 1.239,
+          "t1": 1.376
+        },
+        {
+          "w": "rivière...",
+          "t0": 1.376,
+          "t1": 1.881
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield_v3/L08_take1.mp3",
+          "duration": 1.881
+        },
+        {
+          "file": "higgsfield_v3/L08_take2.mp3",
+          "duration": 2.038
+        }
+      ]
+    },
+    {
+      "id": "L09",
+      "text": "Oh non... il est tombé !",
+      "cue": 27.6,
+      "slot": 3.15,
+      "chosen": "higgsfield_v3/L09_take2.mp3",
+      "job_id": "ca3715ac-ce3b-4c77-b3d4-71cfe3c56f68",
+      "duration": 1.411,
+      "words": [
+        {
+          "w": "Oh",
+          "t0": 0.0,
+          "t1": 0.169
+        },
+        {
+          "w": "non...",
+          "t0": 0.169,
+          "t1": 0.564
+        },
+        {
+          "w": "il",
+          "t0": 0.564,
+          "t1": 0.734
+        },
+        {
+          "w": "est",
+          "t0": 0.734,
+          "t1": 0.959
+        },
+        {
+          "w": "tombé !",
+          "t0": 0.959,
+          "t1": 1.411
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield_v3/L09_take1.mp3",
+          "duration": 1.515
+        },
+        {
+          "file": "higgsfield_v3/L09_take2.mp3",
+          "duration": 1.411
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "text": "Il nous faut un pont !",
+      "cue": 31.0,
+      "slot": 2.25,
+      "chosen": "higgsfield_v3/L10_take2.mp3",
+      "job_id": "cb8ee429-78cc-4b71-bb45-28077daf5bb0",
+      "duration": 1.332,
+      "words": [
+        {
+          "w": "Il",
+          "t0": 0.0,
+          "t1": 0.157
+        },
+        {
+          "w": "nous",
+          "t0": 0.157,
+          "t1": 0.419
+        },
+        {
+          "w": "faut",
+          "t0": 0.419,
+          "t1": 0.808
+        },
+        {
+          "w": "un",
+          "t0": 0.808,
+          "t1": 0.966
+        },
+        {
+          "w": "pont !",
+          "t0": 0.966,
+          "t1": 1.332
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield_v3/L10_take1.mp3",
+          "duration": 1.62
+        },
+        {
+          "file": "higgsfield_v3/L10_take2.mp3",
+          "duration": 1.332
+        }
+      ]
+    },
+    {
+      "id": "L11",
+      "text": "Ça tombe bien : vous l'aviez demandé !",
+      "cue": 33.5,
+      "slot": 6.65,
+      "chosen": "higgsfield_v3/L11_take2.mp3",
+      "job_id": "73fd76b5-8861-450d-84d1-bfc48724497e",
+      "duration": 1.515,
+      "words": [
+        {
+          "w": "Ça",
+          "t0": 0.0,
+          "t1": 0.105
+        },
+        {
+          "w": "tombe",
+          "t0": 0.105,
+          "t1": 0.314
+        },
+        {
+          "w": "bien :",
+          "t0": 0.314,
+          "t1": 0.558
+        },
+        {
+          "w": "vous",
+          "t0": 0.762,
+          "t1": 0.926
+        },
+        {
+          "w": "l'aviez",
+          "t0": 0.926,
+          "t1": 1.188
+        },
+        {
+          "w": "demandé !",
+          "t0": 1.188,
+          "t1": 1.515
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield_v3/L11_take1.mp3",
+          "duration": 1.802
+        },
+        {
+          "file": "higgsfield_v3/L11_take2.mp3",
+          "duration": 1.515
+        }
+      ]
+    },
+    {
+      "id": "L12",
+      "text": "On commence le pont !",
+      "cue": 40.4,
+      "slot": 3.35,
+      "chosen": "higgsfield_v3/L12_take1.mp3",
+      "job_id": "3e9b4ec2-9cb5-4dd0-b58d-4c9f663645a6",
+      "duration": 0.81,
+      "words": [
+        {
+          "w": "On",
+          "t0": 0.0,
+          "t1": 0.11
+        },
+        {
+          "w": "commence",
+          "t0": 0.11,
+          "t1": 0.442
+        },
+        {
+          "w": "le",
+          "t0": 0.442,
+          "t1": 0.552
+        },
+        {
+          "w": "pont !",
+          "t0": 0.552,
+          "t1": 0.81
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield_v3/L12_take1.mp3",
+          "duration": 0.81
+        },
+        {
+          "file": "higgsfield_v3/L12_take2.mp3",
+          "duration": 0.94
+        }
+      ]
+    },
+    {
+      "id": "L13",
+      "text": "Mais pour le finir, il faut encore des pièces...",
+      "cue": 44.0,
+      "slot": 4.95,
+      "chosen": "higgsfield_v3/L13_take2.mp3",
+      "job_id": "6b77b7eb-f63f-4097-912f-2915a96455ff",
+      "duration": 2.612,
+      "words": [
+        {
+          "w": "Mais",
+          "t0": 0.0,
+          "t1": 0.429
+        },
+        {
+          "w": "pour",
+          "t0": 0.429,
+          "t1": 0.68
+        },
+        {
+          "w": "le",
+          "t0": 0.68,
+          "t1": 0.83
+        },
+        {
+          "w": "finir,",
+          "t0": 0.83,
+          "t1": 1.181
+        },
+        {
+          "w": "il",
+          "t0": 1.404,
+          "t1": 1.529
+        },
+        {
+          "w": "faut",
+          "t0": 1.529,
+          "t1": 1.737
+        },
+        {
+          "w": "encore",
+          "t0": 1.737,
+          "t1": 2.029
+        },
+        {
+          "w": "des",
+          "t0": 2.029,
+          "t1": 2.196
+        },
+        {
+          "w": "pièces...",
+          "t0": 2.196,
+          "t1": 2.612
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield_v3/L13_take1.mp3",
+          "duration": 2.9
+        },
+        {
+          "file": "higgsfield_v3/L13_take2.mp3",
+          "duration": 2.612
+        }
+      ]
+    },
+    {
+      "id": "L14",
+      "text": "Abonne-toi : au prochain épisode, c'est toi qui tombes du ciel !",
+      "cue": 49.2,
+      "slot": 6.95,
+      "chosen": "higgsfield_v3/L14_take1.mp3",
+      "job_id": "e35d111c-aeec-4340-8aab-8a40cffab285",
+      "duration": 3.291,
+      "words": [
+        {
+          "w": "Abonne-toi :",
+          "t0": 0.0,
+          "t1": 0.478
+        },
+        {
+          "w": "au",
+          "t0": 0.834,
+          "t1": 0.952
+        },
+        {
+          "w": "prochain",
+          "t0": 0.952,
+          "t1": 1.307
+        },
+        {
+          "w": "épisode,",
+          "t0": 1.307,
+          "t1": 1.662
+        },
+        {
+          "w": "c'est",
+          "t0": 1.924,
+          "t1": 2.189
+        },
+        {
+          "w": "toi",
+          "t0": 2.189,
+          "t1": 2.365
+        },
+        {
+          "w": "qui",
+          "t0": 2.365,
+          "t1": 2.542
+        },
+        {
+          "w": "tombes",
+          "t0": 2.542,
+          "t1": 2.85
+        },
+        {
+          "w": "du",
+          "t0": 2.85,
+          "t1": 2.983
+        },
+        {
+          "w": "ciel !",
+          "t0": 2.983,
+          "t1": 3.291
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield_v3/L14_take1.mp3",
+          "duration": 3.291
+        },
+        {
+          "file": "higgsfield_v3/L14_take2.mp3",
+          "duration": 3.422
+        }
+      ]
+    },
+    {
+      "id": "L15",
+      "text": "Et écris en commentaire le prénom de ton Mofu !",
+      "cue": 56.4,
+      "slot": 2.25,
+      "chosen": "higgsfield_v3/L15_take1.mp3",
+      "job_id": "ee1a91c4-ec6c-4f3d-9f6a-c3edc726d61c",
+      "duration": 2.273,
+      "words": [
+        {
+          "w": "Et",
+          "t0": 0.149,
+          "t1": 0.282
+        },
+        {
+          "w": "écris",
+          "t0": 0.282,
+          "t1": 0.547
+        },
+        {
+          "w": "en",
+          "t0": 0.547,
+          "t1": 0.68
+        },
+        {
+          "w": "commentaire",
+          "t0": 0.68,
+          "t1": 1.211
+        },
+        {
+          "w": "le",
+          "t0": 1.211,
+          "t1": 1.344
+        },
+        {
+          "w": "prénom",
+          "t0": 1.344,
+          "t1": 1.653
+        },
+        {
+          "w": "de",
+          "t0": 1.653,
+          "t1": 1.786
+        },
+        {
+          "w": "ton",
+          "t0": 1.786,
+          "t1": 1.963
+        },
+        {
+          "w": "Mofu !",
+          "t0": 1.963,
+          "t1": 2.273
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield_v3/L15_take1.mp3",
+          "duration": 2.273
+        },
+        {
+          "file": "higgsfield_v3/L15_take2.mp3",
+          "duration": 3.082
+        }
+      ]
+    },
+    {
+      "id": "L16",
+      "text": "On se retrouve à Pixelvil !",
+      "cue": 58.9,
+      "slot": 2.35,
+      "chosen": "higgsfield_v3/L16_take1.mp3",
+      "job_id": "e9af14ce-a8a2-4f44-825e-6a91d80a2ec2",
+      "duration": 1.254,
+      "words": [
+        {
+          "w": "On",
+          "t0": 0.0,
+          "t1": 0.134
+        },
+        {
+          "w": "se",
+          "t0": 0.134,
+          "t1": 0.269
+        },
+        {
+          "w": "retrouve",
+          "t0": 0.269,
+          "t1": 0.672
+        },
+        {
+          "w": "à",
+          "t0": 0.672,
+          "t1": 0.761
+        },
+        {
+          "w": "Pixelvil !",
+          "t0": 0.761,
+          "t1": 1.254
+        }
+      ],
+      "timing": "pauses détectées + proportionnel (Higgsfield)",
+      "takes": [
+        {
+          "file": "higgsfield_v3/L16_take1.mp3",
+          "duration": 1.254
+        },
+        {
+          "file": "higgsfield_v3/L16_take2.mp3",
+          "duration": 1.463
+        }
+      ]
+    }
+  ]
+}

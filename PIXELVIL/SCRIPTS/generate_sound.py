@@ -416,7 +416,7 @@ EPISODE_MUSIC = {
                             (48.8, "wonder"), (56.2, "finale")],
                   extras=[("crash", 0.0), ("crash", 9.8), ("riser", 13.6, 2.0), ("crash", 15.6),
                           ("crash", 27.3), ("riser", 38.8, 1.8), ("crash", 40.6), ("riser", 54.2, 2.0),
-                          ("crash", 56.2), ("jingle", 60.4), ("crash", 60.92)],
+                          ("crash", 56.2), ("jingle", 60.6), ("crash", 61.12)],
                   end_fade=(62.0, 63.5)),
 }
 
