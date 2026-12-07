@@ -132,3 +132,19 @@ Ne jamais supprimer d'entrée. Format : date · épisode · modification · rais
 - **Résultat** : `EXPORTS/EP003/PIXELVIL_EP003_FINAL_MIXTE.mp4` — 64,0 s, −14,1 LUFS, −1,4 dBTP — **PUBLIABLE** ;
   clôture : `state_after_EP003.json`, `village_after_EP003.blend`. Rapport : `HISTORY/EP003_REPORT.md`.
 
+
+### 2026-12-07 — EP004 « Tu t'abonnes, tu tombes du ciel ! Le champ d'Assya est fini... et Champi tombe à l'eau »
+- **Ajouts permanents** : 3 Mofus « Abonné n°20 » à « Abonné n°22 » (22 abonnés) ; `bld_0005` champ d'Assya
+  étape 2 (type `crop_field_stage2`, complète `bld_0004` sans le modifier) ; `bld_0006` pont de la rivière,
+  étape 1 (type `bridge_stage1`, idée de M' 🧞).
+- **Modifications autorisées** (statut uniquement) : `bld_0004` → « terminé (complété par bld_0005) » ;
+  `site_B` → « construit (bld_0004 + bld_0005) ». Sauvegarde avant : `HISTORY/backups/village_state_before_EP004_status.json`.
+  Aucun élément déplacé ou supprimé.
+- **Raison** : données du propriétaire (capture du 2026-12-07) — 3 nouveaux abonnés = 3 pièces ; 0 commentaire
+  sous l'EP003 malgré 13,6 K vues → épisode orienté conversion (recherche, voir rapport § 1–2) ; pièces trop fortes.
+- **Scripts** : `pvlib/models.py` (ajouts), `edit_video.py` (`sfx_gain` par épisode), `generate_sound.py`
+  (musique EP004), `.gitignore`.
+- **Production** : voix Nolan v3 inchangée (32 prises). Rendu HD interrompu à l'image 1236 pour tenir 17 h 30 ;
+  fin en basse résolution (version mixte).
+- **Résultat** : `EXPORTS/EP004/PIXELVIL_EP004_FINAL_MIXTE.mp4` — 63,5 s, −14,1 LUFS, −1,2 dBTP — **PUBLIABLE** ;
+  clôture : `state_after_EP004.json`, `village_after_EP004.blend`. Rapport : `HISTORY/EP004_REPORT.md`.

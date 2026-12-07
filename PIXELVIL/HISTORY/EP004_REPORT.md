@@ -1,7 +1,7 @@
 # EP004 — RAPPORT DE PRODUCTION
 
 **Titre** : « Tu t'abonnes, tu tombes du ciel ! Le champ d'Assya est fini... et Champi tombe à l'eau »
-**Date** : 2026-12-07 · **Statut** : EN COURS — rendu HD
+**Date** : 2026-12-07 · **Statut** : TERMINÉ — PUBLIABLE (version mixte)
 **Données transmises par le créateur (capture du profil TikTok @pixelville6, 2026-12-07)** :
 - abonnés : **22** (19 → 22, soit **3 nouveaux**), pseudos non communiqués → Mofus « Abonné n°20 » à « Abonné n°22 » ;
 - vues : EP001 558, EP002 535, **EP003 13,6 K** ; 103 likes au total ;
@@ -97,7 +97,12 @@ Sélection : `AUDIO/VOICES/EP004/voice_selection.json`.
   (`edit_video.py --hd --frames-dir frames_mix`).
 - **Version HD complète** : possible plus tard sans rien refaire — `render_episode.py --episode EP004 --hd`
   reprend à l'image 1237, puis `edit_video.py --episode EP004 --hd` → `PIXELVIL_EP004_FINAL_HD.mp4`.
-- QA : (à compléter)
+- **Version livrée** : `EXPORTS/EP004/PIXELVIL_EP004_FINAL_MIXTE.mp4` (+ `.srt`) — 1080×1920, 63,5 s,
+  −14,1 LUFS, −1,2 dBTP, voix calée (écart max 0,00 s), continuité OK, éléments précédents conservés →
+  **PUBLIABLE** (seul avertissement : durée hors de la cible 75–80 s, choix volontaire). Planche de contrôle
+  visuelle vérifiée (titres, étiquettes, carte, jauge, place libre, appel final).
+- Clôture : `HISTORY/states/state_after_EP004.json`, `HISTORY/backups/village_after_EP004.blend`
+  (= `WORLD/village_backup.blend`) ; statuts de `bld_0004` et `site_B` mis à jour (changements autorisés).
 
 ## 11. Problèmes et solutions
 | Problème | Solution |

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "world_id": "pixelvil",
   "version": 9,
-  "last_validated_episode": "EP003",
-  "updated_at": "2026-12-07T07:23:32+00:00",
+  "last_validated_episode": "EP004",
+  "updated_at": "2026-12-07T15:56:51+00:00",
   "terrain": {
     "file": "WORLD/terrain_grid.json",
     "seed": 7,
@@ -131,7 +131,7 @@
           0.0
         ],
         "rot": 0,
-        "status": "presque fini (étape 1 : une parcelle reste à semer)",
+        "status": "terminé (complété par bld_0005)",
         "added_in": "EP003",
         "reason": "Commentaire le plus liké sous l'EP002 (3 likes), de @assya.sr : « Moi j'aimerais bien une culture ou on sème de graines de plein de céréales genre blé, colza , ect ». Consigne du créateur : champ presque fini."
       },
@@ -3862,7 +3862,7 @@
         7.2
       ],
       "candidate": "grand_house",
-      "status": "construit (bld_0004)"
+      "status": "construit (bld_0004 + bld_0005)"
     },
     {
       "id": "site_C",
@@ -4472,11 +4472,11 @@
     }
   ],
   "pending_vote": {
-    "asked_in": "EP003",
-    "question": "Qu'est-ce qu'on construit ensuite à Pixelvil ?",
-    "type": "libre",
+    "asked_in": "EP004",
+    "question": "Abonne-toi et écris en commentaire le prénom de ton Mofu !",
+    "type": "prenoms",
     "options": [],
-    "also_asked": "Pseudos / noms pour les Mofus « Abonné n°1..19 » ; le champ d'Assya sera fini quand la caisse se remplira.",
+    "also_asked": "Le pont sera terminé quand la caisse se remplira (bridge_stage2).",
     "status": "en attente du commentaire gagnant"
   },
   "episodes": [
@@ -4497,6 +4497,12 @@
       "title": "La caisse déborde : le toboggan géant... et le champ d'Assya !",
       "video_verdict": "PUBLIABLE",
       "closed_at": "2026-12-06T15:56:49+00:00"
+    },
+    {
+      "episode": "EP004",
+      "title": "Tu t'abonnes, tu tombes du ciel ! Le champ d'Assya est fini... et Champi tombe à l'eau",
+      "video_verdict": "PUBLIABLE",
+      "closed_at": "2026-12-07T15:56:51+00:00"
     }
   ],
   "vote_history": [

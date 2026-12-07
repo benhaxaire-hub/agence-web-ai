@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    "Nouveaux meshes non encore enregistrés : MESH_bld_bridge_stage1, MESH_bld_crop_field_stage2, MESH_mofu_caillou_1_aucun, MESH_mofu_feuille_1_fleur, MESH_mofu_flamme_4_echarpe",
+    "Nouveaux materials non encore enregistrés : PV_mofu_flamme_v4"
+  ],
+  "diff": null,
+  "counts": {
+    "items": 313,
+    "meshes": 70,
+    "materials": 70
+  }
+}

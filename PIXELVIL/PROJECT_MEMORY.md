@@ -237,31 +237,32 @@ plafonnée à 89 s.
 
 ## 14. État actuel du projet
 
-- **Monde** : 280 éléments de nature, 4 bâtiments (`bld_0001` maison abandonnée ; `bld_0002` parc aquatique
-  étape 1 + `bld_0003` étape 2 = parc TERMINÉ avec toboggan géant ; `bld_0004` « Le champ d'Assya »,
-  **presque fini** : une parcelle reste à semer), 24 Mofus (5 fondateurs + « Abonné n°1 » à « Abonné n°19 »),
-  terrains A/C libres, B construit. Dernière version validée : `HISTORY/backups/village_after_EP003.blend`
-  = `WORLD/village_backup.blend` (2026-12-06).
-- **EP001** : TERMINÉ, PUBLIABLE. **EP002** : TERMINÉ, PUBLIABLE (version HD `PIXELVIL_EP002_FINAL_HD.mp4`).
-- **EP003** : TERMINÉ, PUBLIABLE (2026-12-06) — `EXPORTS/EP003/PIXELVIL_EP003_FINAL_MIXTE.mp4` : 64,0 s,
-  0–30,7 s en HD, la suite en basse résolution agrandie (heure de publication). HD complète possible plus tard
-  (reprise du rendu à l'image 739). Rapport : `HISTORY/EP003_REPORT.md`.
+- **Monde** : 280 éléments de nature, 6 bâtiments (`bld_0001` maison abandonnée ; `bld_0002` + `bld_0003` parc
+  aquatique TERMINÉ ; `bld_0004` + `bld_0005` « Le champ d'Assya » TERMINÉ ; `bld_0006` pont de la rivière,
+  **étape 1** — à finir avec un nouveau type `bridge_stage2`, ne jamais modifier `bridge_stage1`), 27 Mofus
+  (5 fondateurs + « Abonné n°1 » à « Abonné n°22 »), terrains A/C libres, B construit. Dernière version validée :
+  `HISTORY/backups/village_after_EP004.blend` = `WORLD/village_backup.blend` (2026-12-07).
+- **EP001**, **EP002** (HD), **EP003** (mixte) : TERMINÉS, PUBLIABLES.
+- **EP004** : TERMINÉ, PUBLIABLE (2026-12-07) — `EXPORTS/EP004/PIXELVIL_EP004_FINAL_MIXTE.mp4` : 63,5 s,
+  0–51,5 s en HD, la fin en basse résolution agrandie (délai 17 h 30). HD complète possible plus tard (reprise
+  du rendu à l'image 1237). Rapport (recherche « conversion », sources) : `HISTORY/EP004_REPORT.md`.
+- **Statistiques** (captures) : EP001 558 vues, EP002 535, EP003 13,6 K mais 0 commentaire et +3 abonnés →
+  l'EP004 vise la CONVERSION (promesse montrée dès la 1re seconde, demande de commentaire en un mot).
 - **Règle d'histoire (VALIDÉE le 2026-12-05)** : caisse du village — chaque nouveau Mofu (= abonné) apporte une
-  pièce ; jauge SANS chiffre (voir § 1). Le champ d'Assya sera fini plus tard : nouveau type `crop_field_stage2`
-  (ne jamais modifier `crop_field_stage1`).
+  pièce ; jauge SANS chiffre (voir § 1). Les nouveaux Mofus « tombent du ciel » à leur arrivée.
+- **Promesse faite dans l'EP004** : les spectateurs écrivent en commentaire le PRÉNOM de leur Mofu → les Mofus
+  prennent ces prénoms dans un prochain épisode (changement autorisé `authorized_changes.change`, champ du nom).
+- **Son** : pièces trop fortes selon le créateur → `sfx_gain {"coin": 0.15}` dans `episode.json` (garder pour la suite).
 - **Voix** : Nolan (Higgsfield) réglage v3 (§ 9) ; champ `speak` pour les pseudos difficiles à lire.
-- **Vote en cours** : question libre « Qu'est-ce qu'on construit ensuite à Pixelvil ? ». Idées déjà reçues :
-  « un pont pour la rivière !! » (M' 🧞, 2 likes).
-- **Abonnés** : 19 au 2026-12-06, pseudos inconnus (`owner: null`). Renommer = changement autorisé
-  (`authorized_changes.change`) dans l'épisode où le nom est donné.
-- **Durée de rendu** : HD ≈ 15–25 s/image sur 4 cœurs (≈ 6–9 h pour 64–77 s) ; basse résolution ≈ 2,5 s/image
-  avec 2 rendus en parallèle. Prévoir le rendu HD la veille de la publication.
+- **Abonnés** : 22 au 2026-12-07, pseudos inconnus (`owner: null`).
+- **Durée de rendu** : HD ≈ 12–16 s/image sur 4 cœurs (≈ 5–6 h pour 64 s) ; basse résolution ≈ 2,5 s/image
+  avec 2 rendus en parallèle. Lancer le rendu HD au moins 7 h avant l'heure de publication.
 
 ## 15. ÉTAT ACTUEL & PROCHAINE TÂCHE
 
-**À faire par le propriétaire** : publier `EXPORTS/EP003/PIXELVIL_EP003_FINAL_MIXTE.mp4`, épingler un commentaire
-(« Qu'est-ce qu'on construit ensuite à Pixelvil ? »), vérifier la prononciation de « Assya ».
+**À faire par le propriétaire** : publier `EXPORTS/EP004/PIXELVIL_EP004_FINAL_MIXTE.mp4` (description :
+`EPISODES/EP004/tiktok_description.txt`), épingler « Écris le prénom de ton Mofu 👇 », répondre aux commentaires.
 
-**Prochaine tâche (EP004)** : recevoir le commentaire le plus liké sous l'EP003, le nombre d'abonnés (et pseudos
-si disponibles) → `PRODUCTION_GUIDE.md` étapes 2 à 11. Le champ d'Assya peut être terminé (`crop_field_stage2`)
-quand de nouvelles pièces arrivent. Lancer le rendu HD assez tôt (voir § 14).
+**Prochaine tâche (EP005)** : recevoir les prénoms commentés (et les likes), le nombre d'abonnés et les stats →
+renommer les Mofus concernés (changement autorisé), accueillir les nouveaux (chute du ciel), avancer le pont
+(`bridge_stage2`) si des pièces arrivent. `PRODUCTION_GUIDE.md` étapes 2 à 11.
