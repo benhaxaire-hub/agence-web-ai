@@ -112,6 +112,7 @@ def estimate_words(manifest):
 
 def mix_audio(ep, manifest, cfg, total, voice):
     ac = cfg["audio"]
+    gains = {**SFX_GAIN, **manifest.get("sfx_gain", {})}     # réglage par épisode (EP004 : pièces plus douces)
     n = int(total * SR)
     mix = np.zeros((n, 2), dtype=np.float32)
     music = read_audio(paths.AUDIO / "MUSIC" / f"theme_{ep}.flac")[:n]
@@ -139,7 +140,7 @@ def mix_audio(ep, manifest, cfg, total, voice):
         last[name] = e["t"]
         if name not in lib:
             lib[name] = read_audio(paths.AUDIO / "SFX" / f"{name}.wav")
-        s = lib[name] * SFX_GAIN.get(name, 0.5) * e.get("gain", 1.0) * db(ac["sfx_gain_db"] + 9)
+        s = lib[name] * gains.get(name, 0.5) * e.get("gain", 1.0) * db(ac["sfx_gain_db"] + 9)
         i = int(e["t"] * SR)
         if i < n:
             s = s[: n - i]
