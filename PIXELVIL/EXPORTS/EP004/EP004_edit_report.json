@@ -1,0 +1,30 @@
+{
+  "episode": "EP004",
+  "version": "FINAL_MIXTE",
+  "output": "EXPORTS/EP004/PIXELVIL_EP004_FINAL_MIXTE.mp4",
+  "duration_s": 63.5,
+  "frames": 1524,
+  "fps": 24,
+  "voice": "Nolan",
+  "voice_id": "f6220329-670e-59b3-81c4-3583926c577e",
+  "voice_provider": "Higgsfield",
+  "voice_drift_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "subtitle_chunks": 42
+}

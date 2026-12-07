@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "diff": null,
+  "counts": {
+    "items": 293,
+    "meshes": 52,
+    "materials": 60
+  }
+}

@@ -1,0 +1,157 @@
+{
+ "voice": {
+  "provider": "Higgsfield",
+  "model": "seed_audio_1_5",
+  "voice_type": "preset",
+  "voice_id": "f6220329-670e-59b3-81c4-3583926c577e",
+  "name": "Nolan",
+  "voice_style": "Présentateur de dessin animé français, très joyeux et enthousiaste, souriant, intonations très variées, pas criard",
+  "pitch_rate": 2,
+  "speech_rate": 40,
+  "format": "mp3"
+ },
+ "generated_at": "2026-12-04",
+ "reason": "Retour du propriétaire : la voix ne parle pas assez vite (speech_rate +40 après essais +20/+40)",
+ "jobs": {
+  "L01_take1": {
+   "job_id": "23ffc583-dcd0-44c8-8dd3-7a4b5138c1cd",
+   "file": "L01_take1.mp3",
+   "duration": 3.03
+  },
+  "L01_take2": {
+   "job_id": "20ba38f7-8709-43a0-9713-7289200bc00e",
+   "file": "L01_take2.mp3",
+   "duration": 3.239
+  },
+  "L02_take1": {
+   "job_id": "3124c28b-6260-4758-a141-7fb02cfc118b",
+   "file": "L02_take1.mp3",
+   "duration": 2.743
+  },
+  "L02_take2": {
+   "job_id": "b7fbf8bd-45e3-4f8f-a830-884e2e2e1199",
+   "file": "L02_take2.mp3",
+   "duration": 2.586
+  },
+  "L03_take1": {
+   "job_id": "44d20f4a-3e1c-46b1-994a-be80a8d97e5c",
+   "file": "L03_take1.mp3",
+   "duration": 2.09
+  },
+  "L03_take2": {
+   "job_id": "8937bd16-1ba6-4605-bb98-f6ea3d14871c",
+   "file": "L03_take2.mp3",
+   "duration": 2.299
+  },
+  "L04_take1": {
+   "job_id": "9a25c094-1225-4b0a-ab52-4ac1964d67e9",
+   "file": "L04_take1.mp3",
+   "duration": 4.023
+  },
+  "L04_take2": {
+   "job_id": "cd9fdf54-6a2d-48a8-9162-569d7095760c",
+   "file": "L04_take2.mp3",
+   "duration": 4.493
+  },
+  "L05_take1": {
+   "job_id": "a77b3ac5-1273-4cf5-8d92-dccc603b770b",
+   "file": "L05_take1.mp3",
+   "duration": 3.788
+  },
+  "L05_take2": {
+   "job_id": "5491c16f-af2f-47a5-92d9-016096d12394",
+   "file": "L05_take2.mp3",
+   "duration": 3.971
+  },
+  "L06_take1": {
+   "job_id": "d85b2fc1-2453-44cb-9570-2cd5a3fdfbcc",
+   "file": "L06_take1.mp3",
+   "duration": 6.4
+  },
+  "L06_take2": {
+   "job_id": "c04a1669-724b-4cf3-9934-54a5fe86de86",
+   "file": "L06_take2.mp3",
+   "duration": 6.191
+  },
+  "L07_take1": {
+   "job_id": "0fe4eeac-6f4a-43ec-92bf-c43fd4f422df",
+   "file": "L07_take1.mp3",
+   "duration": 1.724
+  },
+  "L07_take2": {
+   "job_id": "b3087535-4096-4869-a066-5b68d283be5f",
+   "file": "L07_take2.mp3",
+   "duration": 2.116
+  },
+  "L08_take1": {
+   "job_id": "16f695f9-0371-4249-965e-b4d996f30c7e",
+   "file": "L08_take1.mp3",
+   "duration": 3.657
+  },
+  "L08_take2": {
+   "job_id": "c95e3182-b890-40ef-b7eb-73619cafd233",
+   "file": "L08_take2.mp3",
+   "duration": 3.814
+  },
+  "L09_take1": {
+   "job_id": "9516b7d0-4b70-4353-a7a8-ba91e6bb041d",
+   "file": "L09_take1.mp3",
+   "duration": 2.273
+  },
+  "L09_take2": {
+   "job_id": "bb57fa9e-5914-4a82-953d-ff7b133e29e6",
+   "file": "L09_take2.mp3",
+   "duration": 1.985
+  },
+  "L10_take1": {
+   "job_id": "5beb095b-f2c6-4448-84de-298e2f7ca76a",
+   "file": "L10_take1.mp3",
+   "duration": 1.62
+  },
+  "L10_take2": {
+   "job_id": "c5af2803-7549-433d-8597-452ad51ad386",
+   "file": "L10_take2.mp3",
+   "duration": 1.881
+  },
+  "L11_take1": {
+   "job_id": "67e3b16c-2b8f-4755-8f5b-0bbac0216a7a",
+   "file": "L11_take1.mp3",
+   "duration": 1.672
+  },
+  "L11_take2": {
+   "job_id": "d784cc60-25e0-49ef-b0c9-84060c1f8852",
+   "file": "L11_take2.mp3",
+   "duration": 1.646
+  },
+  "L12_take1": {
+   "job_id": "b2bfdfb5-9f86-44ef-84b7-8fe05361518d",
+   "file": "L12_take1.mp3",
+   "duration": 2.09
+  },
+  "L12_take2": {
+   "job_id": "aabf4155-7659-4316-b1ae-52826d8287a7",
+   "file": "L12_take2.mp3",
+   "duration": 2.299
+  },
+  "L13_take1": {
+   "job_id": "e0670cb9-9876-4cb6-b0b1-4bb88174dc74",
+   "file": "L13_take1.mp3",
+   "duration": 0.993
+  },
+  "L13_take2": {
+   "job_id": "ed6eda9d-b5c6-469f-9e10-f8fccd33142c",
+   "file": "L13_take2.mp3",
+   "duration": 1.045
+  },
+  "L14_take1": {
+   "job_id": "9a144c27-dcfb-472e-a3d2-c7bbbe852222",
+   "file": "L14_take1.mp3",
+   "duration": 1.019
+  },
+  "L14_take2": {
+   "job_id": "820b66ab-9317-4016-ad65-a6deb162ea7c",
+   "file": "L14_take2.mp3",
+   "duration": 1.176
+  }
+ }
+}

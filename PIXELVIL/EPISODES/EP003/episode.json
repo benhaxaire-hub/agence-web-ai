@@ -1,0 +1,337 @@
+{
+  "episode": "EP003",
+  "title": "La caisse déborde : le toboggan géant... et le champ d'Assya !",
+  "status": "en production",
+  "winning_comment": {
+    "author": "@assya.sr",
+    "text": "Moi j'aimerais bien une culture ou on sème de graines de plein de céréales genre blé, colza , ect",
+    "likes": 3,
+    "source": "capture d'écran TikTok transmise par le créateur le 2026-12-06 (commentaire le plus liké sous l'EP002, badge « Premier commentaire »)",
+    "runners_up": [
+      {
+        "author": "non visible sur la capture",
+        "text": "Un géant toboggan",
+        "likes": 2
+      },
+      {
+        "author": "M' 🧞",
+        "text": "un pont pour la rivière !!",
+        "likes": 2
+      }
+    ]
+  },
+  "community_request": "Consignes du créateur (2026-12-06) : 19 abonnés (6 -> 19, soit 13 nouveaux) ; la caisse a assez de pièces pour terminer le parc aquatique ; le champ du commentaire gagnant doit être PRESQUE fini ; rendre la vidéo plus virale (accroche, rythme, appel à commenter/s'abonner). Pseudos des 13 nouveaux abonnés non communiqués -> Mofus « Abonné n°7..19 ».",
+  "subscribers": {
+    "before": 6,
+    "after": 19,
+    "source": "profil TikTok @pixelville6 (capture du 2026-12-06)"
+  },
+  "fps": 24,
+  "duration_s": 64.0,
+  "max_duration_s": 89.0,
+  "min_duration_s": 61.0,
+  "authorized_changes": {
+    "add": [
+      "bld_0003",
+      "bld_0004",
+      "mofu_0012",
+      "mofu_0013",
+      "mofu_0014",
+      "mofu_0015",
+      "mofu_0016",
+      "mofu_0017",
+      "mofu_0018",
+      "mofu_0019",
+      "mofu_0020",
+      "mofu_0021",
+      "mofu_0022",
+      "mofu_0023",
+      "mofu_0024"
+    ],
+    "remove": [],
+    "move": [],
+    "change": []
+  },
+  "story_rules_introduced": [
+    "Caisse du village (règle validée le 2026-12-05) appliquée : 13 nouveaux abonnés = 13 pièces -> caisse pleine -> parc aquatique terminé (étape 2). Jauge sans chiffre.",
+    "Parc aquatique : l'étape 2 (bld_0003, type water_park_stage2) complète l'étape 1 (bld_0002, intacte) : tronçons manquants, tour haute, toboggan géant.",
+    "Champ d'Assya (bld_0004, crop_field_stage1) : presque fini, une parcelle reste à semer -> sera terminé quand la caisse se remplira (nouveau type crop_field_stage2 à créer, ne jamais modifier crop_field_stage1)."
+  ],
+  "virality": {
+    "source": "recherche web du 2026-12-06 (voir HISTORY/EP003_REPORT.md)",
+    "applied": [
+      "accroche visuelle + sonore dès la 1re seconde (la caisse déborde)",
+      "un changement de plan ou d'événement toutes les 2 à 4 s",
+      "durée resserrée (~64 s, toujours > 60 s)",
+      "les commentaires sont montrés avec leurs vrais likes (3 contre 2 : « c'était serré ») -> envie de liker/commenter",
+      "suspense final (champ presque fini) -> envie de voir l'épisode suivant",
+      "appel clair : s'abonner = ton Mofu + 1 pièce ; ton idée en commentaire"
+    ]
+  },
+  "voice_lines": [
+    {
+      "id": "L01",
+      "cue": 0.25,
+      "text": "La caisse du village... elle DÉBORDE !"
+    },
+    {
+      "id": "L02",
+      "cue": 3.7,
+      "text": "Treize nouveaux abonnés : treize nouveaux Mofus débarquent !"
+    },
+    {
+      "id": "L03",
+      "cue": 8.0,
+      "text": "Et chaque Mofu apporte une pièce dans la caisse..."
+    },
+    {
+      "id": "L04",
+      "cue": 10.85,
+      "text": "Elle est PLEINE !"
+    },
+    {
+      "id": "L05",
+      "cue": 12.1,
+      "text": "Vous savez ce que ça veut dire ?"
+    },
+    {
+      "id": "L06",
+      "cue": 14.2,
+      "text": "On termine enfin le parc aquatique !"
+    },
+    {
+      "id": "L07",
+      "cue": 16.8,
+      "text": "Et le toboggan, on le fait GÉANT, comme vous l'avez demandé !"
+    },
+    {
+      "id": "L08",
+      "cue": 21.8,
+      "text": "Plouf l'inaugure... trois, deux, un..."
+    },
+    {
+      "id": "L09",
+      "cue": 25.0,
+      "text": "C'est partiiiii !"
+    },
+    {
+      "id": "L10",
+      "cue": 30.3,
+      "text": "Mais attendez, ce n'est pas fini !"
+    },
+    {
+      "id": "L11",
+      "cue": 32.6,
+      "text": "Le commentaire le plus liké, c'est celui d'Assya !"
+    },
+    {
+      "id": "L12",
+      "cue": 35.8,
+      "text": "Trois likes contre deux : c'était serré !"
+    },
+    {
+      "id": "L13",
+      "cue": 39.2,
+      "text": "Voici son champ : du blé, du colza, du maïs !"
+    },
+    {
+      "id": "L14",
+      "cue": 44.0,
+      "text": "Mais il reste encore un coin à semer..."
+    },
+    {
+      "id": "L15",
+      "cue": 47.6,
+      "text": "Pour le finir, il nous faut encore quelques pièces !"
+    },
+    {
+      "id": "L16",
+      "cue": 51.9,
+      "text": "Abonne-toi : ton Mofu arrive au prochain épisode, avec sa pièce !"
+    },
+    {
+      "id": "L17",
+      "cue": 57.0,
+      "text": "Et écris ton idée en commentaire : la plus likée sera construite !"
+    }
+  ],
+  "titles": [
+    {
+      "t0": 0.1,
+      "t1": 3.5,
+      "text": "LA CAISSE\nDÉBORDE !",
+      "pos": "top",
+      "style": "hook"
+    },
+    {
+      "t0": 3.8,
+      "t1": 7.9,
+      "text": "+13 ABONNÉS =\n+13 MOFUS !",
+      "pos": "top",
+      "style": "big"
+    },
+    {
+      "t0": 14.7,
+      "t1": 17.3,
+      "text": "LE TOBOGGAN\nGÉANT !",
+      "pos": "top",
+      "style": "big"
+    },
+    {
+      "t0": 38.9,
+      "t1": 42.6,
+      "text": "LE CHAMP\nD'ASSYA !",
+      "pos": "top",
+      "style": "big"
+    },
+    {
+      "t0": 44.0,
+      "t1": 47.3,
+      "text": "PRESQUE\nFINI...",
+      "pos": "top",
+      "style": "big"
+    },
+    {
+      "t0": 56.8,
+      "t1": 64.0,
+      "text": "À TOI DE\nJOUER !",
+      "pos": "top",
+      "style": "big"
+    }
+  ],
+  "comment_cards": [
+    {
+      "t0": 17.4,
+      "t1": 21.4,
+      "y": 1000,
+      "header": "VOUS L'AVEZ DEMANDÉ",
+      "author": null,
+      "likes": 2,
+      "text": "Un géant toboggan"
+    },
+    {
+      "t0": 32.6,
+      "t1": 38.3,
+      "y": 640,
+      "header": "LE COMMENTAIRE LE PLUS LIKÉ",
+      "author": "@assya.sr",
+      "likes": 3,
+      "text": "Moi j'aimerais bien une culture ou on sème de graines de plein de céréales genre blé, colza , ect"
+    }
+  ],
+  "gauge": {
+    "t0": 8.4,
+    "t1": 51.8,
+    "y": 700,
+    "label": "CAISSE DU VILLAGE",
+    "hidden": [
+      [
+        12.6,
+        47.5
+      ]
+    ],
+    "keys": [
+      [
+        8.4,
+        0.15
+      ],
+      [
+        8.9,
+        0.15
+      ],
+      [
+        10.6,
+        1.0
+      ],
+      [
+        12.6,
+        1.0
+      ],
+      [
+        47.5,
+        0.05
+      ],
+      [
+        51.8,
+        0.05
+      ]
+    ],
+    "status": [
+      [
+        8.4,
+        10.6,
+        "+1 PIÈCE PAR NOUVEAU MOFU",
+        "#3f9443",
+        false
+      ],
+      [
+        10.6,
+        12.6,
+        "PLEINE !",
+        "#3f9443",
+        true
+      ],
+      [
+        47.5,
+        51.8,
+        "IL MANQUE QUELQUES PIÈCES...",
+        "#d65a4a",
+        true
+      ]
+    ]
+  },
+  "labels": [
+    {
+      "track": "free_spot",
+      "t0": 53.0,
+      "t1": 56.5,
+      "num": "?",
+      "text": "TON MOFU ICI ?",
+      "color": "#fff0b0",
+      "scale": 0.8
+    }
+  ],
+  "bubbles": [
+    {
+      "track": "champi_head",
+      "t0": 11.6,
+      "t1": 13.4,
+      "text": "!"
+    },
+    {
+      "track": "plouf_head",
+      "t0": 22.4,
+      "t1": 24.6,
+      "text": "3... 2... 1..."
+    },
+    {
+      "track": "plouf_head",
+      "t0": 25.3,
+      "t1": 27.3,
+      "text": "WOUHOU !"
+    },
+    {
+      "track": "plouf_head",
+      "t0": 28.1,
+      "t1": 30.2,
+      "text": "ENCORE !"
+    },
+    {
+      "track": "champi_head",
+      "t0": 44.6,
+      "t1": 46.8,
+      "text": "?"
+    }
+  ],
+  "subtitles_hidden": [],
+  "cta": {
+    "t0": 59.8,
+    "text": "ABONNE-TOI = TON MOFU !\nTON IDÉE EN COMMENTAIRE"
+  },
+  "vote": {
+    "question": "Qu'est-ce qu'on construit ensuite à Pixelvil ?",
+    "type": "libre",
+    "options": [],
+    "also_asked": "Pseudos / noms pour les Mofus « Abonné n°1..19 » ; le champ d'Assya sera fini quand la caisse se remplira."
+  }
+}

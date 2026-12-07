@@ -1,0 +1,351 @@
+{
+ "episode": "EP004",
+ "title": "Tu t'abonnes, tu tombes du ciel ! Le champ d'Assya est fini... et Champi tombe à l'eau",
+ "status": "terminé (version mixte)",
+ "winning_comment": null,
+ "comments_used": [
+  {
+   "author": "M' 🧞",
+   "text": "un pont pour la rivière !!",
+   "likes": 2,
+   "source": "capture TikTok du 2026-12-06 (commentaire sous l'EP002, déjà transmis pour l'EP003)"
+  }
+ ],
+ "community_request": "Consignes du créateur (2026-12-07) : 22 abonnés (19 -> 22, soit 3 nouveaux) ; EP003 : 13,6 K vues mais AUCUN commentaire et peu d'abonnés -> se renseigner sur ce qui attire ce genre de série, trouver un moyen plus attractif, faire plus de vues ; baisser le bruit des pièces (trop fort). Aucun commentaire sous l'EP003 -> pas de commentaire gagnant : on réalise l'idée réelle restante (le pont de M', EP002) et on termine le champ d'Assya (pièces des 3 nouveaux abonnés).",
+ "subscribers": {
+  "before": 19,
+  "after": 22,
+  "source": "profil TikTok @pixelville6 (capture du 2026-12-07)"
+ },
+ "stats_seen": {
+  "EP001_views": 558,
+  "EP002_views": 535,
+  "EP003_views": "13,6 K",
+  "profile_likes": 103,
+  "EP003_comments": 0,
+  "source": "capture du 2026-12-07"
+ },
+ "fps": 24,
+ "duration_s": 63.5,
+ "max_duration_s": 89.0,
+ "min_duration_s": 61.0,
+ "authorized_changes": {
+  "add": [
+   "bld_0005",
+   "bld_0006",
+   "mofu_0025",
+   "mofu_0026",
+   "mofu_0027"
+  ],
+  "remove": [],
+  "move": [],
+  "change": [
+   {
+    "id": "bld_0004",
+    "field": "status",
+    "to": "terminé (complété par bld_0005)"
+   },
+   {
+    "id": "site_B",
+    "field": "status",
+    "to": "construit (bld_0004 + bld_0005)"
+   }
+  ]
+ },
+ "story_rules_introduced": [
+  "Champ d'Assya terminé : bld_0005 (crop_field_stage2) complète bld_0004 (intact) grâce aux 3 pièces des 3 nouveaux Mofus.",
+  "Pont de la rivière (idée de M', EP002) : étape 1 (bld_0006, bridge_stage1) au bout du chemin ; sera terminé plus tard (nouveau type bridge_stage2, ne jamais modifier bridge_stage1).",
+  "Les nouveaux Mofus « tombent du ciel » à leur arrivée (mise en scène d'épisode).",
+  "Nouvel appel : s'abonner + écrire en commentaire le PRÉNOM de son Mofu (réponse en un mot) -> le Mofu prend ce nom dans un prochain épisode."
+ ],
+ "sfx_gain": {
+  "coin": 0.15
+ },
+ "virality": {
+  "source": "recherche web du 2026-12-07 + statistiques du créateur (voir HISTORY/EP004_REPORT.md)",
+  "diagnosis": "L'EP003 a été très vu (13,6 K) mais n'a converti ni en commentaires (0) ni en abonnés (+3) : l'accroche fonctionne, mais un nouveau spectateur ne comprend pas tout de suite ce qu'il gagne à s'abonner, et l'appel à commenter (« ton idée ») demande trop d'effort.",
+  "applied": [
+   "accroche = la promesse elle-même, en image : un Mofu tombe du ciel dès la 1re seconde + « TU T'ABONNES... TU APPARAIS ICI ! »",
+   "le concept est expliqué aux nouveaux spectateurs avant 13 s (« chaque habitant est un vrai abonné »)",
+   "demande de commentaire en UN MOT (le prénom de ton Mofu) au lieu d'une idée à inventer",
+   "récompense personnelle et visible (ton Mofu, ton prénom), promise pour le prochain épisode",
+   "moment drôle au milieu (Champi tombe à l'eau) pour garder l'attention",
+   "suite annoncée (le pont à finir) -> raison de s'abonner pour voir la suite",
+   "bruit des pièces baissé (~ -10 dB) à la demande du créateur"
+  ]
+ },
+ "voice_lines": [
+  {
+   "id": "L01",
+   "cue": 0.3,
+   "text": "Quand tu t'abonnes... tu tombes du ciel dans ce village !"
+  },
+  {
+   "id": "L02",
+   "cue": 4.5,
+   "text": "Cette semaine, trois nouveaux habitants sont arrivés !"
+  },
+  {
+   "id": "L03",
+   "cue": 8.0,
+   "text": "Bienvenue à vous trois !"
+  },
+  {
+   "id": "L04",
+   "cue": 10.0,
+   "text": "Ici, chaque habitant... c'est un vrai abonné !"
+  },
+  {
+   "id": "L05",
+   "cue": 13.6,
+   "text": "Et avec leurs trois pièces..."
+  },
+  {
+   "id": "L06",
+   "cue": 15.8,
+   "text": "Le champ d'Assya est enfin terminé !"
+  },
+  {
+   "id": "L07",
+   "cue": 19.0,
+   "text": "Merci Assya pour cette super idée !"
+  },
+  {
+   "id": "L08",
+   "cue": 22.9,
+   "text": "Mais Champi veut traverser la rivière..."
+  },
+  {
+   "id": "L09",
+   "cue": 27.6,
+   "text": "Oh non... il est tombé !"
+  },
+  {
+   "id": "L10",
+   "cue": 31.0,
+   "text": "Il nous faut un pont !"
+  },
+  {
+   "id": "L11",
+   "cue": 33.5,
+   "text": "Ça tombe bien : vous l'aviez demandé !"
+  },
+  {
+   "id": "L12",
+   "cue": 40.4,
+   "text": "On commence le pont !"
+  },
+  {
+   "id": "L13",
+   "cue": 44.0,
+   "text": "Mais pour le finir, il faut encore des pièces..."
+  },
+  {
+   "id": "L14",
+   "cue": 49.2,
+   "text": "Abonne-toi : au prochain épisode, c'est toi qui tombes du ciel !"
+  },
+  {
+   "id": "L15",
+   "cue": 56.4,
+   "text": "Et écris en commentaire le prénom de ton Mofu !"
+  },
+  {
+   "id": "L16",
+   "cue": 58.9,
+   "text": "On se retrouve à Pixelvil !"
+  }
+ ],
+ "titles": [
+  {
+   "t0": 0.1,
+   "t1": 4.2,
+   "text": "TU T'ABONNES...\nTU APPARAIS ICI !",
+   "pos": "top",
+   "style": "hook"
+  },
+  {
+   "t0": 4.5,
+   "t1": 9.6,
+   "text": "+3 NOUVEAUX\nHABITANTS !",
+   "pos": "top",
+   "style": "big"
+  },
+  {
+   "t0": 9.9,
+   "t1": 13.4,
+   "text": "22 ABONNÉS =\n22 HABITANTS",
+   "pos": "top",
+   "style": "big"
+  },
+  {
+   "t0": 15.9,
+   "t1": 19.0,
+   "text": "LE CHAMP\nEST FINI !",
+   "pos": "top",
+   "style": "big"
+  },
+  {
+   "t0": 27.5,
+   "t1": 30.2,
+   "text": "OH NON !",
+   "pos": "top",
+   "style": "big"
+  },
+  {
+   "t0": 40.6,
+   "t1": 43.8,
+   "text": "LE PONT\nCOMMENCE !",
+   "pos": "top",
+   "style": "big"
+  },
+  {
+   "t0": 56.3,
+   "t1": 63.5,
+   "text": "LE PRÉNOM DE\nTON MOFU ?",
+   "pos": "top",
+   "style": "big"
+  }
+ ],
+ "comment_cards": [
+  {
+   "t0": 33.5,
+   "t1": 39.6,
+   "y": 640,
+   "header": "VOUS L'AVIEZ DEMANDÉ",
+   "author": "M' 🧞",
+   "likes": 2,
+   "text": "un pont pour la rivière !!"
+  }
+ ],
+ "gauge": {
+  "t0": 13.5,
+  "t1": 48.8,
+  "y": 700,
+  "label": "CAISSE DU VILLAGE",
+  "hidden": [
+   [
+    19.6,
+    44.2
+   ]
+  ],
+  "keys": [
+   [
+    13.5,
+    0.05
+   ],
+   [
+    14.0,
+    0.05
+   ],
+   [
+    15.6,
+    1.0
+   ],
+   [
+    19.6,
+    1.0
+   ],
+   [
+    44.2,
+    0.0
+   ],
+   [
+    48.8,
+    0.0
+   ]
+  ],
+  "status": [
+   [
+    13.5,
+    15.6,
+    "+1 PIÈCE PAR NOUVEAU MOFU",
+    "#3f9443",
+    false
+   ],
+   [
+    15.6,
+    19.6,
+    "CHAMP TERMINÉ !",
+    "#3f9443",
+    true
+   ],
+   [
+    44.2,
+    48.8,
+    "IL MANQUE DES PIÈCES...",
+    "#d65a4a",
+    true
+   ]
+  ]
+ },
+ "labels": [
+  {
+   "track": "new_20",
+   "t0": 1.6,
+   "t1": 9.6,
+   "num": "+1",
+   "text": "ABONNÉ N°20",
+   "color": "#fff0b0",
+   "scale": 0.7
+  },
+  {
+   "track": "new_21",
+   "t0": 5.6,
+   "t1": 9.6,
+   "num": "+1",
+   "text": "ABONNÉ N°21",
+   "color": "#fff0b0",
+   "scale": 0.7
+  },
+  {
+   "track": "new_22",
+   "t0": 7.75,
+   "t1": 9.6,
+   "num": "+1",
+   "text": "ABONNÉ N°22",
+   "color": "#fff0b0",
+   "scale": 0.7
+  },
+  {
+   "track": "free_spot",
+   "t0": 50.4,
+   "t1": 56.0,
+   "num": "?",
+   "text": "TON MOFU ICI ?",
+   "color": "#fff0b0",
+   "scale": 0.8
+  }
+ ],
+ "bubbles": [
+  {
+   "track": "champi_head",
+   "t0": 25.0,
+   "t1": 26.8,
+   "text": "?"
+  },
+  {
+   "track": "champi_head",
+   "t0": 29.9,
+   "t1": 31.4,
+   "text": "BRRR !"
+  },
+  {
+   "track": "champi_head",
+   "t0": 45.0,
+   "t1": 47.6,
+   "text": "..."
+  }
+ ],
+ "subtitles_hidden": [],
+ "cta": {
+  "t0": 59.6,
+  "text": "ABONNE-TOI = TON MOFU !\nSON PRÉNOM EN COMMENTAIRE"
+ },
+ "vote": {
+  "question": "Abonne-toi et écris en commentaire le prénom de ton Mofu !",
+  "type": "prenoms",
+  "options": [],
+  "also_asked": "Le pont sera terminé quand la caisse se remplira (bridge_stage2)."
+ }
+}

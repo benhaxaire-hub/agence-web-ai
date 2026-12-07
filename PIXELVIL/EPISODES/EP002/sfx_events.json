@@ -1,0 +1,226 @@
+{
+  "episode": "EP002",
+  "events": [
+    {
+      "t": 0.0,
+      "sfx": "whoosh_big"
+    },
+    {
+      "t": 3.6,
+      "sfx": "whoosh"
+    },
+    {
+      "t": 8.0,
+      "sfx": "chirp",
+      "who": "Plouf"
+    },
+    {
+      "t": 8.2,
+      "sfx": "squeak",
+      "who": "Champi"
+    },
+    {
+      "t": 11.6,
+      "sfx": "whoosh"
+    },
+    {
+      "t": 13.5,
+      "sfx": "build"
+    },
+    {
+      "t": 14.6,
+      "sfx": "squeak",
+      "who": "Plouf"
+    },
+    {
+      "t": 16.42,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Plouf"
+    },
+    {
+      "t": 16.76,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Plouf"
+    },
+    {
+      "t": 17.1,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Plouf"
+    },
+    {
+      "t": 18.39,
+      "sfx": "splash"
+    },
+    {
+      "t": 19.0,
+      "sfx": "chirp",
+      "who": "Plouf"
+    },
+    {
+      "t": 22.3,
+      "sfx": "whoosh"
+    },
+    {
+      "t": 26.0,
+      "sfx": "pop_low",
+      "who": "Abonné n°1"
+    },
+    {
+      "t": 26.2,
+      "sfx": "ding",
+      "gain": 0.45
+    },
+    {
+      "t": 26.4,
+      "sfx": "splash",
+      "who": "Abonné n°2"
+    },
+    {
+      "t": 26.6,
+      "sfx": "ding",
+      "gain": 0.45
+    },
+    {
+      "t": 26.8,
+      "sfx": "pop",
+      "who": "Abonné n°3"
+    },
+    {
+      "t": 27.0,
+      "sfx": "ding",
+      "gain": 0.45
+    },
+    {
+      "t": 27.2,
+      "sfx": "pop_low",
+      "who": "Abonné n°4"
+    },
+    {
+      "t": 27.4,
+      "sfx": "ding",
+      "gain": 0.45
+    },
+    {
+      "t": 27.6,
+      "sfx": "pop",
+      "who": "Abonné n°5"
+    },
+    {
+      "t": 27.8,
+      "sfx": "ding",
+      "gain": 0.45
+    },
+    {
+      "t": 28.0,
+      "sfx": "pop_low",
+      "who": "Abonné n°6"
+    },
+    {
+      "t": 28.2,
+      "sfx": "ding",
+      "gain": 0.45
+    },
+    {
+      "t": 28.8,
+      "sfx": "squeak",
+      "who": "Champi"
+    },
+    {
+      "t": 34.2,
+      "sfx": "chirp",
+      "who": "Abonné n°1"
+    },
+    {
+      "t": 36.8,
+      "sfx": "whoosh"
+    },
+    {
+      "t": 40.4,
+      "sfx": "pop"
+    },
+    {
+      "t": 41.8,
+      "sfx": "hop",
+      "gain": 0.35,
+      "who": "Champi"
+    },
+    {
+      "t": 42.25,
+      "sfx": "clatter",
+      "gain": 0.6
+    },
+    {
+      "t": 42.75,
+      "sfx": "clatter",
+      "gain": 0.5
+    },
+    {
+      "t": 43.05,
+      "sfx": "coin"
+    },
+    {
+      "t": 48.3,
+      "sfx": "sad"
+    },
+    {
+      "t": 51.0,
+      "sfx": "whoosh"
+    },
+    {
+      "t": 51.4,
+      "sfx": "chirp",
+      "who": "Champi"
+    },
+    {
+      "t": 52.0,
+      "sfx": "coin"
+    },
+    {
+      "t": 52.9,
+      "sfx": "coin"
+    },
+    {
+      "t": 53.8,
+      "sfx": "coin"
+    },
+    {
+      "t": 54.7,
+      "sfx": "coin"
+    },
+    {
+      "t": 55.6,
+      "sfx": "coin"
+    },
+    {
+      "t": 56.5,
+      "sfx": "coin"
+    },
+    {
+      "t": 58.9,
+      "sfx": "ding",
+      "gain": 0.8
+    },
+    {
+      "t": 61.0,
+      "sfx": "squeak",
+      "who": "Champi"
+    },
+    {
+      "t": 64.0,
+      "sfx": "whoosh_big"
+    },
+    {
+      "t": 69.0,
+      "sfx": "squeak",
+      "who": "Champi"
+    },
+    {
+      "t": 69.2,
+      "sfx": "chirp",
+      "who": "Plouf"
+    }
+  ]
+}

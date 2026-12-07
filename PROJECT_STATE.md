@@ -1,5 +1,7 @@
 # État du projet — 2026-12-01
 
+> Projet séparé hébergé dans ce dépôt : **`PIXELVIL/`** (série TikTok, village pixel art 3D). Mémoire : `PIXELVIL/PROJECT_MEMORY.md` — indépendant de l'application agence.
+
 ## Phases
 | Phase | État |
 |---|---|

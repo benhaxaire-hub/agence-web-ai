@@ -1,0 +1,240 @@
+{
+  "voice": {
+    "provider": "Higgsfield",
+    "model": "seed_audio_1_5",
+    "voice_type": "preset",
+    "voice_id": "f6220329-670e-59b3-81c4-3583926c577e",
+    "name": "Nolan",
+    "voice_style": "Présentateur de dessin animé français, très joyeux et enthousiaste, souriant, intonations très variées, pas criard",
+    "pitch_rate": 2,
+    "speech_rate": 40,
+    "format": "mp3"
+  },
+  "generated_at": "2026-12-06",
+  "reason": "EP003 — réglages officiels v3 (inchangés)",
+  "prompts": {
+    "L01": "La caisse du village... elle DÉBORDE !",
+    "L02": "Treize nouveaux abonnés : treize nouveaux Mofus débarquent !",
+    "L03": "Et chaque Mofu apporte une pièce dans la caisse...",
+    "L04": "Elle est PLEINE !",
+    "L05": "Vous savez ce que ça veut dire ?",
+    "L06": "On termine enfin le parc aquatique !",
+    "L07": "Et le toboggan, on le fait GÉANT, comme vous l'avez demandé !",
+    "L08": "Plouf l'inaugure... trois, deux, un...",
+    "L09": "C'est partiiiii !",
+    "L10": "Mais attendez, ce n'est pas fini !",
+    "L11": "Le commentaire le plus liké, c'est celui d'Assya !",
+    "L12": "Trois likes contre deux : c'était serré !",
+    "L13": "Voici son champ : du blé, du colza, du maïs !",
+    "L14": "Mais il reste encore un coin à semer...",
+    "L15": "Pour le finir, il nous faut encore quelques pièces !",
+    "L16": "Abonne-toi : ton Mofu arrive au prochain épisode, avec sa pièce !",
+    "L17": "Et écris ton idée en commentaire : la plus likée sera construite !"
+  },
+  "jobs": {
+    "L01_take1": {
+      "job_id": "3936e192-6d08-4714-a2c8-8fcec70523fb",
+      "file": "L01_take1.mp3",
+      "duration": 2.168,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115411_3936e192-6d08-4714-a2c8-8fcec70523fb.mp3"
+    },
+    "L01_take2": {
+      "job_id": "cbea3696-f962-469d-9ef1-03250e8ac8d4",
+      "file": "L01_take2.mp3",
+      "duration": 1.907,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115411_cbea3696-f962-469d-9ef1-03250e8ac8d4.mp3"
+    },
+    "L02_take1": {
+      "job_id": "2298ad97-4fe8-4f68-9914-0f0bc1417a64",
+      "file": "L02_take1.mp3",
+      "duration": 2.612,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115411_2298ad97-4fe8-4f68-9914-0f0bc1417a64.mp3"
+    },
+    "L02_take2": {
+      "job_id": "d15039b7-48fd-40be-8274-870b21e29811",
+      "file": "L02_take2.mp3",
+      "duration": 2.456,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115411_d15039b7-48fd-40be-8274-870b21e29811.mp3"
+    },
+    "L03_take1": {
+      "job_id": "9b46f9bc-e94d-4364-9e87-72b039c8f632",
+      "file": "L03_take1.mp3",
+      "duration": 2.534,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115411_9b46f9bc-e94d-4364-9e87-72b039c8f632.mp3"
+    },
+    "L03_take2": {
+      "job_id": "72f2d714-344d-4892-8cdc-aa48659fcd6c",
+      "file": "L03_take2.mp3",
+      "duration": 3.239,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115411_72f2d714-344d-4892-8cdc-aa48659fcd6c.mp3"
+    },
+    "L04_take1": {
+      "job_id": "5ab03bfa-161b-4b05-9cf0-b3a2dfe02f0a",
+      "file": "L04_take1.mp3",
+      "duration": 0.653,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115442_5ab03bfa-161b-4b05-9cf0-b3a2dfe02f0a.mp3"
+    },
+    "L04_take2": {
+      "job_id": "123563e9-0eac-4603-87a9-df0dd59e759b",
+      "file": "L04_take2.mp3",
+      "duration": 0.731,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115442_123563e9-0eac-4603-87a9-df0dd59e759b.mp3"
+    },
+    "L05_take1": {
+      "job_id": "f3d7f8cf-4d96-4e16-95e0-42ba204d5610",
+      "file": "L05_take1.mp3",
+      "duration": 1.28,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115441_f3d7f8cf-4d96-4e16-95e0-42ba204d5610.mp3"
+    },
+    "L05_take2": {
+      "job_id": "0ca2f6db-d640-44b7-900a-d019d934a2f2",
+      "file": "L05_take2.mp3",
+      "duration": 1.437,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115442_0ca2f6db-d640-44b7-900a-d019d934a2f2.mp3"
+    },
+    "L06_take1": {
+      "job_id": "7aa4d897-b9b2-472e-9924-f84f689cb1ac",
+      "file": "L06_take1.mp3",
+      "duration": 1.541,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115442_7aa4d897-b9b2-472e-9924-f84f689cb1ac.mp3"
+    },
+    "L06_take2": {
+      "job_id": "a0923855-036f-43a5-ad38-52cd31064a64",
+      "file": "L06_take2.mp3",
+      "duration": 1.541,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115442_a0923855-036f-43a5-ad38-52cd31064a64.mp3"
+    },
+    "L07_take1": {
+      "job_id": "4e4899f1-7830-4aa4-9ef1-735d0c669886",
+      "file": "L07_take1.mp3",
+      "duration": 3.213,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115519_4e4899f1-7830-4aa4-9ef1-735d0c669886.mp3"
+    },
+    "L07_take2": {
+      "job_id": "b91685e8-ce51-41da-8182-bec99f06167a",
+      "file": "L07_take2.mp3",
+      "duration": 3.605,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115519_b91685e8-ce51-41da-8182-bec99f06167a.mp3"
+    },
+    "L08_take1": {
+      "job_id": "03029c36-022b-47b4-8788-1f136058eabc",
+      "file": "L08_take1.mp3",
+      "duration": 2.612,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115519_03029c36-022b-47b4-8788-1f136058eabc.mp3"
+    },
+    "L08_take2": {
+      "job_id": "87d8ceab-6a79-4e41-a194-9a0ea78d930e",
+      "file": "L08_take2.mp3",
+      "duration": 2.273,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115520_87d8ceab-6a79-4e41-a194-9a0ea78d930e.mp3"
+    },
+    "L09_take1": {
+      "job_id": "309964e6-3a1f-4a91-a9f1-a8a1037ea3d3",
+      "file": "L09_take1.mp3",
+      "duration": 1.123,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115519_309964e6-3a1f-4a91-a9f1-a8a1037ea3d3.mp3"
+    },
+    "L09_take2": {
+      "job_id": "f83b3e31-4f06-4b28-825a-38f5c8e0727c",
+      "file": "L09_take2.mp3",
+      "duration": 0.81,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115519_f83b3e31-4f06-4b28-825a-38f5c8e0727c.mp3"
+    },
+    "L10_take1": {
+      "job_id": "8339bbc5-3b6e-438a-b627-bb0d0342bea3",
+      "file": "L10_take1.mp3",
+      "duration": 1.776,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115555_8339bbc5-3b6e-438a-b627-bb0d0342bea3.mp3"
+    },
+    "L10_take2": {
+      "job_id": "003079cc-7576-489f-94fb-0f1bffe9c948",
+      "file": "L10_take2.mp3",
+      "duration": 1.672,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115554_003079cc-7576-489f-94fb-0f1bffe9c948.mp3"
+    },
+    "L11_take1": {
+      "job_id": "97271400-d350-491c-8b0f-a1fdc85eff15",
+      "file": "L11_take1.mp3",
+      "duration": 1.959,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115555_97271400-d350-491c-8b0f-a1fdc85eff15.mp3"
+    },
+    "L11_take2": {
+      "job_id": "9731f4fd-4fcf-45c9-b20c-b2f0b986e968",
+      "file": "L11_take2.mp3",
+      "duration": 1.985,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115554_9731f4fd-4fcf-45c9-b20c-b2f0b986e968.mp3"
+    },
+    "L12_take1": {
+      "job_id": "8352bdce-b107-4dde-bafd-703c61876765",
+      "file": "L12_take1.mp3",
+      "duration": 1.593,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115554_8352bdce-b107-4dde-bafd-703c61876765.mp3"
+    },
+    "L12_take2": {
+      "job_id": "9e926d7e-5f9c-4e2b-80a6-6644a3cdafeb",
+      "file": "L12_take2.mp3",
+      "duration": 1.829,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115555_9e926d7e-5f9c-4e2b-80a6-6644a3cdafeb.mp3"
+    },
+    "L13_take1": {
+      "job_id": "1dbd09b3-2e59-4d63-a08a-acd627ddbd04",
+      "file": "L13_take1.mp3",
+      "duration": 2.952,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115629_1dbd09b3-2e59-4d63-a08a-acd627ddbd04.mp3"
+    },
+    "L13_take2": {
+      "job_id": "b1bc1553-be21-414d-a422-4380bd60f2e8",
+      "file": "L13_take2.mp3",
+      "duration": 2.873,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115630_b1bc1553-be21-414d-a422-4380bd60f2e8.mp3"
+    },
+    "L14_take1": {
+      "job_id": "6366a0d5-c6ce-4170-a13d-13da8c8c7083",
+      "file": "L14_take1.mp3",
+      "duration": 2.273,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115629_6366a0d5-c6ce-4170-a13d-13da8c8c7083.mp3"
+    },
+    "L14_take2": {
+      "job_id": "5891a1d6-a1fe-4a93-963c-a078f690bb51",
+      "file": "L14_take2.mp3",
+      "duration": 2.456,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115629_5891a1d6-a1fe-4a93-963c-a078f690bb51.mp3"
+    },
+    "L15_take1": {
+      "job_id": "2aafacc8-84db-4903-a5e8-ec0e8e37583e",
+      "file": "L15_take1.mp3",
+      "duration": 2.456,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115629_2aafacc8-84db-4903-a5e8-ec0e8e37583e.mp3"
+    },
+    "L15_take2": {
+      "job_id": "2f536f34-e897-4b38-ba17-28963938c303",
+      "file": "L15_take2.mp3",
+      "duration": 2.456,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115629_2f536f34-e897-4b38-ba17-28963938c303.mp3"
+    },
+    "L16_take1": {
+      "job_id": "70093abb-f35c-4c85-9ded-0fda01f8419b",
+      "file": "L16_take1.mp3",
+      "duration": 3.161,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115701_70093abb-f35c-4c85-9ded-0fda01f8419b.mp3"
+    },
+    "L16_take2": {
+      "job_id": "c50db642-f2fe-449e-9958-f5214ba58414",
+      "file": "L16_take2.mp3",
+      "duration": 3.004,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115701_c50db642-f2fe-449e-9958-f5214ba58414.mp3"
+    },
+    "L17_take1": {
+      "job_id": "3350cfd4-66b7-4908-b0e6-c3a8a25e8e57",
+      "file": "L17_take1.mp3",
+      "duration": 3.866,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115701_3350cfd4-66b7-4908-b0e6-c3a8a25e8e57.mp3"
+    },
+    "L17_take2": {
+      "job_id": "2680ed5d-2174-4950-9285-c5155137e300",
+      "file": "L17_take2.mp3",
+      "duration": 3.135,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261206_115701_2680ed5d-2174-4950-9285-c5155137e300.mp3"
+    }
+  }
+}

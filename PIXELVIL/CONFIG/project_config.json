@@ -1,0 +1,94 @@
+{
+  "project": "PIXELVIL",
+  "config_version": 1,
+  "python_env": "Blender bpy 5.3.0 (module pip) dans /opt/pixelvil-venv — voir PRODUCTION_GUIDE.md",
+  "render": {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "res_internal": [
+      360,
+      640
+    ],
+    "upscale": 3,
+    "upscale_filter": "nearest",
+    "output": [
+      1080,
+      1920
+    ],
+    "fps": 24,
+    "samples": 20,
+    "adaptive_threshold": 0.05,
+    "denoise": true,
+    "pixel_filter": 1.0,
+    "view_transform": "Standard",
+    "look": "None",
+    "exposure": 0.0,
+    "film_transparent": true,
+    "bounces": {
+      "max": 4,
+      "diffuse": 2,
+      "glossy": 1,
+      "transmission": 2,
+      "transparent": 8
+    }
+  },
+  "lighting": {
+    "sun_strength": 4.6,
+    "sun_color": [
+      1.0,
+      0.92,
+      0.78
+    ],
+    "sun_angle_deg": 4.0,
+    "sun_rotation_deg": [
+      50.0,
+      0.0,
+      18.0
+    ],
+    "ambient_color": [
+      0.58,
+      0.74,
+      1.0
+    ],
+    "ambient_strength": 0.6
+  },
+  "tiktok": {
+    "width": 1080,
+    "height": 1920,
+    "min_s": 61,
+    "max_s": 89,
+    "target_s": [
+      75,
+      80
+    ],
+    "safe_zone": {
+      "top": 220,
+      "bottom": 1560,
+      "left": 60,
+      "right": 900
+    }
+  },
+  "audio": {
+    "sample_rate": 48000,
+    "target_lufs": -14.0,
+    "true_peak_db": -1.5,
+    "music_gain_db": -15.0,
+    "music_duck_db": -9.0,
+    "sfx_gain_db": -9.0,
+    "voice_gain_db": 0.0
+  },
+  "fonts": {
+    "title": "ASSETS/FONTS/PixelifySans-Variable.ttf",
+    "title_weight": "Bold",
+    "label": "ASSETS/FONTS/Silkscreen-Regular.ttf"
+  },
+  "render_hd": {
+    "note": "Mode HD (demande du propriétaire 2026-12-05 : vidéo moins pixelisée/floue). Rendu natif 1080x1920, sans agrandissement NEAREST. Le mode basse résolution reste disponible (reproductibilité EP001).",
+    "resolution": [
+      1080,
+      1920
+    ],
+    "samples": 12,
+    "frames_dir": "frames_hd"
+  }
+}
