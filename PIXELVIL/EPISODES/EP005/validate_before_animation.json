@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    "Nouveaux meshes non encore enregistrés : MESH_bld_bridge_stage2, MESH_bld_mystery_egg, MESH_bld_mystery_egg_egg, MESH_mofu_feuille_4_noeud, MESH_mofu_goutte_4_noeud",
+    "Nouveaux materials non encore enregistrés : PV_holo_gold, PV_mofu_feuille_v4, PV_mofu_goutte_v4, PV_roof_red_dark, PV_window_glow"
+  ],
+  "diff": null,
+  "counts": {
+    "items": 317,
+    "meshes": 75,
+    "materials": 75
+  }
+}

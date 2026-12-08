@@ -418,6 +418,15 @@ EPISODE_MUSIC = {
                           ("crash", 27.3), ("riser", 38.8, 1.8), ("crash", 40.6), ("riser", 54.2, 2.0),
                           ("crash", 56.2), ("jingle", 60.6), ("crash", 61.12)],
                   end_fade=(62.0, 63.5)),
+    "EP005": dict(total=63.5,
+                  sections=[(0.0, "build"), (4.2, "groove"), (7.6, "finale"), (11.0, "curious"), (17.6, "build"),
+                            (21.5, "groove"), (28.6, "finale"), (31.4, "groove"), (38.2, "curious"),
+                            (42.0, "wonder"), (46.5, "curious"), (50.3, "wonder"), (54.6, "finale")],
+                  extras=[("crash", 0.0), ("crash", 7.6), ("riser", 16.0, 1.6), ("crash", 17.6),
+                          ("riser", 27.0, 1.6), ("crash", 28.6), ("crash", 36.45), ("riser", 40.6, 1.4),
+                          ("crash", 42.0), ("riser", 52.8, 1.8), ("crash", 54.6), ("jingle", 61.4),
+                          ("crash", 61.92)],
+                  end_fade=(62.0, 63.5)),
 }
 
 

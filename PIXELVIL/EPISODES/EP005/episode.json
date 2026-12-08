@@ -1,0 +1,279 @@
+{
+ "episode": "EP005",
+ "title": "Tout le monde finit le pont... et de l'autre côté, un œuf géant !",
+ "status": "en production",
+ "winning_comment": null,
+ "comments_used": [
+  {
+   "author": "M' 🧞",
+   "text": "un pont pour la rivière !!",
+   "likes": 2,
+   "source": "capture TikTok du 2026-12-06 (commentaire sous l'EP002, déjà réalisé en partie dans l'EP004)"
+  }
+ ],
+ "community_request": "Consignes du créateur (2026-12-08) : l'EP004 a fait au plus ~70 vues et aucun abonné -> « fais en sorte que celle-là marche », chercher ce que TikTok promeut. Choix du créateur (questionnaire du 2026-12-08) : garder la promesse « abonne-toi = ton Mofu » comme dans l'EP004 (malgré l'avertissement sur les règles du fil Pour toi), rendu HD complet pour le lendemain ; histoire laissée à Claude (« Fais »).",
+ "subscribers": {
+  "before": 22,
+  "after": 24,
+  "source": "TikTok Studio, capture du 2026-12-08 : « Followers nets 24 » sur 7 jours (série commencée il y a moins de 7 jours) -> au moins 24 abonnés, soit 2 nouveaux depuis l'EP004"
+ },
+ "stats_seen": {
+  "EP004_views": "≈ 70 (selon le créateur)",
+  "EP004_new_followers": "0 selon le créateur",
+  "views_7d": "12 K",
+  "net_followers_7d": 24,
+  "likes_7d": 139,
+  "source": "message et capture TikTok Studio du 2026-12-08"
+ },
+ "fps": 24,
+ "duration_s": 63.5,
+ "max_duration_s": 89.0,
+ "min_duration_s": 61.0,
+ "authorized_changes": {
+  "add": [
+   "mofu_0028",
+   "mofu_0029",
+   "bld_0007",
+   "bld_0008"
+  ],
+  "remove": [],
+  "move": [],
+  "change": [
+   {
+    "id": "bld_0006",
+    "field": "status",
+    "to": "terminé (complété par bld_0007)"
+   }
+  ]
+ },
+ "story_rules_introduced": [
+  "Pont terminé : bld_0007 (bridge_stage2) complète bld_0006 (intact) : 2 pièces des 2 nouveaux Mofus + les Mofus construisent le reste à la main (nouvelle règle : sans assez de pièces, le village peut finir un petit chantier ensemble).",
+  "L'œuf mystère (bld_0008, mystery_egg) est sur l'autre rive, à l'orée de la forêt. Il n'est pas éclos : ce qui en sortira = le commentaire le plus liké (sous l'EP005). Ne jamais modifier mystery_egg : l'éclosion = nouveau type.",
+  "Les nouveaux Mofus continuent de « tomber du ciel » (mise en scène d'épisode)."
+ ],
+ "sfx_gain": {
+  "coin": 0.15
+ },
+ "virality": {
+  "source": "recherche web du 2026-12-08 (voir HISTORY/EP005_REPORT.md)",
+  "diagnosis": "EP004 ≈ 70 vues : le plus probable est que la vidéo n'a presque pas été proposée sur le fil Pour toi. Règles officielles TikTok : le contenu qui pousse à s'abonner/liker en échange de quelque chose est inéligible au fil Pour toi ; l'EP004 commençait par cette promesse. Le créateur a choisi de garder la promesse : l'EP005 la garde, mais l'essentiel de la vidéo est une histoire autonome.",
+  "applied": [
+   "histoire compréhensible sans connaître la série : un chantier, un effort collectif, une réussite, puis un mystère",
+   "séquence de construction planche par planche (rythme rapide, satisfaisant à regarder)",
+   "rappel drôle de l'EP004 : Champi traverse enfin la rivière",
+   "fin en suspens : un œuf géant qui bouge -> raison de revenir",
+   "question en un mot, sans échange d'abonnement : « devine ce qui va sortir de l'œuf » (le commentaire le plus liké décide)",
+   "promesse « abonne-toi = ton Mofu » gardée comme dans l'EP004 (choix du créateur)",
+   "rendu entièrement HD (pas de version mixte)"
+  ]
+ },
+ "voice_lines": [
+  {
+   "id": "L01",
+   "cue": 0.3,
+   "text": "Quand tu t'abonnes... tu tombes du ciel à Pixelvil !"
+  },
+  {
+   "id": "L02",
+   "cue": 4.5,
+   "text": "Et un deuxième ! Bienvenue à vous deux !"
+  },
+  {
+   "id": "L03",
+   "cue": 7.9,
+   "text": "Ici, chaque habitant... c'est un vrai abonné !"
+  },
+  {
+   "id": "L04",
+   "cue": 11.3,
+   "text": "Leurs deux pièces arrivent au chantier du pont..."
+  },
+  {
+   "id": "L05",
+   "cue": 14.6,
+   "text": "Mais il manque encore plein de planches !"
+  },
+  {
+   "id": "L06",
+   "cue": 17.8,
+   "text": "Alors... tout le monde s'y met !"
+  },
+  {
+   "id": "L07",
+   "cue": 21.8,
+   "text": "Une planche... deux planches... trois planches !"
+  },
+  {
+   "id": "L08",
+   "cue": 25.0,
+   "text": "Plus vite, plus vite !"
+  },
+  {
+   "id": "L09",
+   "cue": 28.6,
+   "text": "Et voilà : le pont est terminé !"
+  },
+  {
+   "id": "L10",
+   "cue": 31.9,
+   "text": "Champi peut enfin traverser la rivière !"
+  },
+  {
+   "id": "L11",
+   "cue": 38.4,
+   "text": "Mais... qu'est-ce qu'il y a, là-bas ?"
+  },
+  {
+   "id": "L12",
+   "cue": 42.0,
+   "text": "Un œuf géant ! Mais à qui il est ?"
+  },
+  {
+   "id": "L13",
+   "cue": 46.8,
+   "text": "Il bouge ! Il va bientôt éclore..."
+  },
+  {
+   "id": "L14",
+   "cue": 50.4,
+   "text": "Devine ce qui va sortir de l'œuf : le commentaire le plus liké gagne !"
+  },
+  {
+   "id": "L15",
+   "cue": 55.2,
+   "text": "Abonne-toi : au prochain épisode, c'est toi qui tombes du ciel !"
+  },
+  {
+   "id": "L16",
+   "cue": 59.8,
+   "text": "On se retrouve à Pixelvil !"
+  }
+ ],
+ "titles": [
+  {
+   "t0": 0.1,
+   "t1": 4.1,
+   "text": "TU T'ABONNES...\nTU APPARAIS ICI !",
+   "pos": "top",
+   "style": "hook"
+  },
+  {
+   "t0": 4.4,
+   "t1": 7.6,
+   "text": "+2 NOUVEAUX\nHABITANTS !",
+   "pos": "top",
+   "style": "big"
+  },
+  {
+   "t0": 7.9,
+   "t1": 11.0,
+   "text": "24 ABONNÉS =\n24 HABITANTS",
+   "pos": "top",
+   "style": "big"
+  },
+  {
+   "t0": 14.7,
+   "t1": 17.5,
+   "text": "IL MANQUE\nDES PLANCHES...",
+   "pos": "top",
+   "style": "big"
+  },
+  {
+   "t0": 17.9,
+   "t1": 21.4,
+   "text": "TOUT LE MONDE\nS'Y MET !",
+   "pos": "top",
+   "style": "big"
+  },
+  {
+   "t0": 28.8,
+   "t1": 31.4,
+   "text": "LE PONT\nEST FINI !",
+   "pos": "top",
+   "style": "big"
+  },
+  {
+   "t0": 36.4,
+   "t1": 38.2,
+   "text": "IL A RÉUSSI !",
+   "pos": "top",
+   "style": "big"
+  },
+  {
+   "t0": 42.0,
+   "t1": 46.5,
+   "text": "UN ŒUF\nGÉANT ?!",
+   "pos": "top",
+   "style": "big"
+  },
+  {
+   "t0": 50.3,
+   "t1": 63.5,
+   "text": "QU'Y A-T-IL\nDANS L'ŒUF ?",
+   "pos": "top",
+   "style": "big"
+  }
+ ],
+ "comment_cards": [
+  {
+   "t0": 31.6,
+   "t1": 35.8,
+   "y": 640,
+   "header": "MERCI POUR L'IDÉE !",
+   "author": "M' 🧞",
+   "likes": 2,
+   "text": "un pont pour la rivière !!"
+  }
+ ],
+ "labels": [
+  {
+   "track": "new_23",
+   "t0": 1.6,
+   "t1": 4.2,
+   "num": "+1",
+   "text": "ABONNÉ N°23",
+   "color": "#fff0b0",
+   "scale": 0.7
+  },
+  {
+   "track": "new_24",
+   "t0": 5.3,
+   "t1": 7.6,
+   "num": "+1",
+   "text": "ABONNÉ N°24",
+   "color": "#fff0b0",
+   "scale": 0.7
+  }
+ ],
+ "bubbles": [
+  {
+   "track": "champi_head",
+   "t0": 12.0,
+   "t1": 14.3,
+   "text": "..."
+  },
+  {
+   "track": "champi_head",
+   "t0": 38.6,
+   "t1": 40.4,
+   "text": "?"
+  },
+  {
+   "track": "champi_head",
+   "t0": 41.4,
+   "t1": 42.8,
+   "text": "!"
+  }
+ ],
+ "subtitles_hidden": [],
+ "cta": {
+  "t0": 59.9,
+  "text": "TA RÉPONSE EN COMMENTAIRE\nABONNE-TOI = TON MOFU !"
+ },
+ "vote": {
+  "question": "Devine ce qui va sortir de l'œuf : le commentaire le plus liké gagne !",
+  "type": "libre",
+  "options": [],
+  "also_asked": "Abonne-toi : au prochain épisode, c'est toi qui tombes du ciel !"
+ }
+}

@@ -751,6 +751,77 @@ def bridge_stage1(mb):
     mb.box((0.3, 0.22, 0.03), (bx - 0.35, by + 0.85, 0.255), "metal")
 
 
+def bridge_stage2(mb):
+    """Pont sur la rivière — ÉTAPE 2 (EP005) : objet SÉPARÉ posé à la même origine que bridge_stage1,
+    qui le termine sans rien lui retirer : planches de la moitié côté forêt (même pas, même alternance),
+    garde-corps de ce côté, deux lanternes à l'arrivée. Le piquet, la corde et le tas de planches de
+    l'étape 1 restent en place."""
+    x = BRIDGE_L / 2 - 0.11 - 11 * 0.235                              # suite exacte de l'étape 1
+    k = 11
+    while x > -BRIDGE_L / 2 + 0.05:
+        _bridge_plank(mb, x, mat="wood" if k % 2 == 0 else "wood_light")
+        x -= 0.235
+        k += 1
+    for side in (-1, 1):
+        _bridge_rail(mb, -BRIDGE_L / 2 + 0.15, 0.25, side)
+    for side in (-1, 1):                                              # lanternes côté forêt
+        lx, ly = -BRIDGE_L / 2 - 0.25, side * 0.85
+        mb.box((0.14, 0.14, 1.25), (lx, ly, 0.62), "wood_dark")
+        mb.box((0.34, 0.34, 0.06), (lx, ly, 1.27), "roof_red_dark")
+        mb.box((0.24, 0.24, 0.26), (lx, ly, 1.12), "window_glow")
+        mb.box((0.3, 0.3, 0.05), (lx, ly, 0.98), "wood_dark")
+
+
+def bridge_stage2_planks():
+    """Liste (x, matière) des planches de bridge_stage2 — sert à l'animation planche par planche (EP005)."""
+    out, x, k = [], BRIDGE_L / 2 - 0.11 - 11 * 0.235, 11
+    while x > -BRIDGE_L / 2 + 0.05:
+        out.append((x, "wood" if k % 2 == 0 else "wood_light"))
+        x -= 0.235
+        k += 1
+    return out
+
+
+EGG_H = 1.3          # hauteur de l'œuf mystère
+
+
+def mystery_egg_nest(mb):
+    """Œuf mystère (EP005) — le NID : couronne de brindilles et de paille, pierres autour.
+    L'œuf lui-même est une pièce séparée (« egg ») pour pouvoir le faire trembler sans bouger le nid."""
+    rng = _rng("mystery_egg_nest")
+    for ring, (r, z, n) in enumerate([(0.78, 0.1, 18), (0.7, 0.24, 16), (0.6, 0.34, 14)]):
+        for k in range(n):
+            a = 2 * math.pi * (k + 0.5 * ring) / n
+            mb.box((0.34, 0.09, 0.09), (r * math.cos(a), r * math.sin(a), z),
+                   ("wood", "wood_dark", "trunk")[(k + ring) % 3],
+                   rot=(R(rng.uniform(-12, 12)), R(rng.uniform(-10, 10)), a + math.pi / 2 + R(rng.uniform(-20, 20))))
+    mb.cyl(0.62, 0.5, 0.12, (0, 0, 0.08), "reed", segs=12)
+    for k in range(10):                                               # paille qui dépasse
+        a = 2 * math.pi * k / 10 + 0.2
+        mb.box((0.04, 0.3, 0.03), (0.72 * math.cos(a), 0.72 * math.sin(a), 0.38), "flower_yellow",
+               rot=(R(35), 0, a))
+    for k in range(7):                                                # pierres autour
+        a = 2 * math.pi * k / 7 + 0.4
+        s = rng.uniform(0.14, 0.22)
+        mb.box((s, s * 1.2, s * 0.7), (1.0 * math.cos(a), 1.0 * math.sin(a), s * 0.3),
+               "stone" if k % 2 else "stone_light", rot=(0, 0, rng.uniform(0, 3)))
+
+
+def mystery_egg_egg(mb):
+    """Œuf mystère (EP005) — L'ŒUF : origine à sa base (pour le faire basculer), taches violettes et dorées."""
+    h, r = EGG_H, 0.5
+    mb.sphere(r, (0, 0, h / 2), "mush_cream", scale=(1, 1, h / (2 * r)), subdiv=3)
+    rng = _rng("mystery_egg_egg")
+    for k in range(16):                                               # taches sur la coque
+        a = rng.uniform(0, 2 * math.pi)
+        v = rng.uniform(-0.75, 0.8)
+        rr = r * math.sqrt(max(0.0, 1 - v * v)) * 0.985
+        zz = h / 2 + v * h / 2 * 0.985
+        s = rng.uniform(0.07, 0.13)
+        mb.sphere(s, (rr * math.cos(a), rr * math.sin(a), zz), "flower_purple" if k % 3 else "holo_gold",
+                  scale=(1, 1, 0.45), subdiv=1, rot=(0, math.acos(v), a))      # aplatie le long de la normale
+
+
 BUILDINGS = {
     "abandoned_house": dict(fn=abandoned_house, footprint=(4.4, 4.4),
                             parts={"door": dict(fn=abandoned_door, loc=(-0.5, -1.96, 0.3))}),
@@ -765,6 +836,9 @@ BUILDINGS = {
     "crop_field_stage2": dict(fn=crop_field_stage2, footprint=(5.6, 6.0), parts={},
                               keepout=dict(center=(1.2, 0.0), radius=4.4)),
     "bridge_stage1": dict(fn=bridge_stage1, footprint=(5.6, 1.6), parts={}),
+    "bridge_stage2": dict(fn=bridge_stage2, footprint=(5.6, 1.6), parts={}),
+    "mystery_egg": dict(fn=mystery_egg_nest, footprint=(2.2, 2.2),
+                        parts={"egg": dict(fn=mystery_egg_egg, loc=(0, 0, 0.16))}),
 }
 
 

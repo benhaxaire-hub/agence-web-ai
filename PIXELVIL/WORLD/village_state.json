@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "world_id": "pixelvil",
-  "version": 9,
+  "version": 12,
   "last_validated_episode": "EP004",
-  "updated_at": "2026-12-07T15:56:51+00:00",
+  "updated_at": "2026-12-08T22:16:23+00:00",
   "terrain": {
     "file": "WORLD/terrain_grid.json",
     "seed": 7,
@@ -162,6 +162,34 @@
         "status": "en chantier (étape 1)",
         "added_in": "EP004",
         "reason": "Commentaire de M' 🧞 sous l'EP002 : 'un pont pour la rivière !!' (2 likes) ; aucun commentaire sous l'EP003"
+      },
+      {
+        "id": "bld_0007",
+        "type": "bridge_stage2",
+        "name": "Le pont de la rivière (étape 2)",
+        "pos": [
+          3.05,
+          1.52,
+          0.0
+        ],
+        "rot": 50.3,
+        "status": "construit",
+        "added_in": "EP005",
+        "reason": "Fin du pont (idée de M' 🧞, EP002) : 2 nouveaux abonnés (22 -> 24, TikTok Studio du 2026-12-08 : 24 followers nets) apportent 2 pièces, les Mofus finissent le reste à la main"
+      },
+      {
+        "id": "bld_0008",
+        "type": "mystery_egg",
+        "name": "L'œuf mystère",
+        "pos": [
+          -1.8,
+          -0.35,
+          0.0
+        ],
+        "rot": 20.0,
+        "status": "mystère (pas encore éclos)",
+        "added_in": "EP005",
+        "reason": "Découverte de l'autre rive (EP005) ; ce qui en sortira sera décidé par le commentaire le plus liké"
       }
     ],
     "nature": [
@@ -4469,6 +4497,50 @@
       "added_in": "EP004",
       "joined_at": null,
       "source": "abonné n°22 (pseudo non communiqué, EP004)"
+    },
+    {
+      "id": "mofu_0028",
+      "name": "Abonné n°23",
+      "owner": null,
+      "anonymous_index": 23,
+      "role": "habitant",
+      "species": "goutte",
+      "appearance": {
+        "color_variant": 4,
+        "accessory": "noeud"
+      },
+      "personality": null,
+      "home": [
+        0.3,
+        6.57,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP005",
+      "joined_at": null,
+      "source": "abonné n°23 (pseudo non communiqué, EP005)"
+    },
+    {
+      "id": "mofu_0029",
+      "name": "Abonné n°24",
+      "owner": null,
+      "anonymous_index": 24,
+      "role": "habitant",
+      "species": "feuille",
+      "appearance": {
+        "color_variant": 4,
+        "accessory": "noeud"
+      },
+      "personality": null,
+      "home": [
+        13.32,
+        0.35,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP005",
+      "joined_at": null,
+      "source": "abonné n°24 (pseudo non communiqué, EP005)"
     }
   ],
   "pending_vote": {
