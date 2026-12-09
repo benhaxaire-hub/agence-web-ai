@@ -2,8 +2,8 @@
   "schema_version": 1,
   "world_id": "pixelvil",
   "version": 12,
-  "last_validated_episode": "EP004",
-  "updated_at": "2026-12-08T22:16:23+00:00",
+  "last_validated_episode": "EP005",
+  "updated_at": "2026-12-09T06:13:11+00:00",
   "terrain": {
     "file": "WORLD/terrain_grid.json",
     "seed": 7,
@@ -159,7 +159,7 @@
           0.0
         ],
         "rot": 50.3,
-        "status": "en chantier (étape 1)",
+        "status": "terminé (complété par bld_0007)",
         "added_in": "EP004",
         "reason": "Commentaire de M' 🧞 sous l'EP002 : 'un pont pour la rivière !!' (2 likes) ; aucun commentaire sous l'EP003"
       },
@@ -4544,11 +4544,11 @@
     }
   ],
   "pending_vote": {
-    "asked_in": "EP004",
-    "question": "Abonne-toi et écris en commentaire le prénom de ton Mofu !",
-    "type": "prenoms",
+    "asked_in": "EP005",
+    "question": "Devine ce qui va sortir de l'œuf : le commentaire le plus liké gagne !",
+    "type": "libre",
     "options": [],
-    "also_asked": "Le pont sera terminé quand la caisse se remplira (bridge_stage2).",
+    "also_asked": "Abonne-toi : au prochain épisode, c'est toi qui tombes du ciel !",
     "status": "en attente du commentaire gagnant"
   },
   "episodes": [
@@ -4575,6 +4575,12 @@
       "title": "Tu t'abonnes, tu tombes du ciel ! Le champ d'Assya est fini... et Champi tombe à l'eau",
       "video_verdict": "PUBLIABLE",
       "closed_at": "2026-12-07T15:56:51+00:00"
+    },
+    {
+      "episode": "EP005",
+      "title": "Tout le monde finit le pont... et de l'autre côté, un œuf géant !",
+      "video_verdict": "PUBLIABLE",
+      "closed_at": "2026-12-09T06:13:11+00:00"
     }
   ],
   "vote_history": [

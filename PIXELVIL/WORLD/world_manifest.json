@@ -73,7 +73,12 @@
     "MESH_bld_bridge_stage1": "7c7825a437ab367260b31bcd",
     "MESH_mofu_flamme_4_echarpe": "f0a5d7948e25fa3a9b51cab6",
     "MESH_mofu_caillou_1_aucun": "c41e10bc489641ddbef07574",
-    "MESH_mofu_feuille_1_fleur": "078c02ec4ebba948175f24db"
+    "MESH_mofu_feuille_1_fleur": "078c02ec4ebba948175f24db",
+    "MESH_bld_bridge_stage2": "5181f3fb800f9fcfb49fdbf3",
+    "MESH_bld_mystery_egg": "0d9ba8c90fd37a66e1fd68af",
+    "MESH_bld_mystery_egg_egg": "58347946ddac0e4a48aa8ac2",
+    "MESH_mofu_goutte_4_noeud": "bfb4d8cfb074edccc0e55266",
+    "MESH_mofu_feuille_4_noeud": "9ab645ba7b01b1c2ca466f70"
   },
   "materials": {
     "PV_accessory_1": "289994c80edfc44d9f851f86",
@@ -145,7 +150,12 @@
     "PV_mofu_flamme_v3": "1919e64c658b14253dcffbe9",
     "PV_roof_blue": "db147525ff0ab336eeab8af7",
     "PV_roof_red": "8a64f8785f64ab23f222526f",
-    "PV_mofu_flamme_v4": "16074321fc42d2387392cad4"
+    "PV_mofu_flamme_v4": "16074321fc42d2387392cad4",
+    "PV_holo_gold": "6a0cccc4cbdaa1cff098da2c",
+    "PV_mofu_feuille_v4": "8ed1c45175732ddcbc54b64c",
+    "PV_mofu_goutte_v4": "c38feecfcea097acc3e1b009",
+    "PV_roof_red_dark": "2028fb1814672a63f5caed90",
+    "PV_window_glow": "b705f03dd9322f75e8333286"
   },
   "history": [
     {
@@ -195,9 +205,15 @@
       "at": "2026-12-07T15:56:52+00:00",
       "meshes": 70,
       "materials": 70
+    },
+    {
+      "episode": "EP005",
+      "at": "2026-12-09T06:13:12+00:00",
+      "meshes": 75,
+      "materials": 75
     }
   ],
-  "village_blend_sha256": "979db5dc5c94767b63d2f809b38fc5460bd8e9d18cc32e67db5dc7f31976fb91",
-  "village_state_sha256": "f4061f0a5ae023706513bd31adcf5974fce3185ac71690e0266f392e260ddcbb",
-  "last_episode": "EP004"
+  "village_blend_sha256": "8bc03720fda992b2244799bd4035f6620ee2c1f7516e33c7e95e17f6deda2301",
+  "village_state_sha256": "dcd1a0251080b21704c9ebf103a63dbc610030c1700443832f2d20642ff9db87",
+  "last_episode": "EP005"
 }

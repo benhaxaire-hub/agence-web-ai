@@ -237,32 +237,32 @@ plafonnée à 89 s.
 
 ## 14. État actuel du projet
 
-- **Monde** : 280 éléments de nature, 6 bâtiments (`bld_0001` maison abandonnée ; `bld_0002` + `bld_0003` parc
-  aquatique TERMINÉ ; `bld_0004` + `bld_0005` « Le champ d'Assya » TERMINÉ ; `bld_0006` pont de la rivière,
-  **étape 1** — à finir avec un nouveau type `bridge_stage2`, ne jamais modifier `bridge_stage1`), 27 Mofus
-  (5 fondateurs + « Abonné n°1 » à « Abonné n°22 »), terrains A/C libres, B construit. Dernière version validée :
-  `HISTORY/backups/village_after_EP004.blend` = `WORLD/village_backup.blend` (2026-12-07).
-- **EP001**, **EP002** (HD), **EP003** (mixte) : TERMINÉS, PUBLIABLES.
-- **EP004** : TERMINÉ, PUBLIABLE (2026-12-07) — `EXPORTS/EP004/PIXELVIL_EP004_FINAL_MIXTE.mp4` : 63,5 s,
-  0–51,5 s en HD, la fin en basse résolution agrandie (délai 17 h 30). HD complète possible plus tard (reprise
-  du rendu à l'image 1237). Rapport (recherche « conversion », sources) : `HISTORY/EP004_REPORT.md`.
-- **Statistiques** (captures) : EP001 558 vues, EP002 535, EP003 13,6 K mais 0 commentaire et +3 abonnés →
-  l'EP004 vise la CONVERSION (promesse montrée dès la 1re seconde, demande de commentaire en un mot).
-- **Règle d'histoire (VALIDÉE le 2026-12-05)** : caisse du village — chaque nouveau Mofu (= abonné) apporte une
-  pièce ; jauge SANS chiffre (voir § 1). Les nouveaux Mofus « tombent du ciel » à leur arrivée.
-- **Promesse faite dans l'EP004** : les spectateurs écrivent en commentaire le PRÉNOM de leur Mofu → les Mofus
-  prennent ces prénoms dans un prochain épisode (changement autorisé `authorized_changes.change`, champ du nom).
-- **Son** : pièces trop fortes selon le créateur → `sfx_gain {"coin": 0.15}` dans `episode.json` (garder pour la suite).
-- **Voix** : Nolan (Higgsfield) réglage v3 (§ 9) ; champ `speak` pour les pseudos difficiles à lire.
-- **Abonnés** : 22 au 2026-12-07, pseudos inconnus (`owner: null`).
-- **Durée de rendu** : HD ≈ 12–16 s/image sur 4 cœurs (≈ 5–6 h pour 64 s) ; basse résolution ≈ 2,5 s/image
-  avec 2 rendus en parallèle. Lancer le rendu HD au moins 7 h avant l'heure de publication.
+- **Monde** : 280 éléments de nature, 8 bâtiments (`bld_0001` maison abandonnée ; `bld_0002` + `bld_0003` parc
+  aquatique TERMINÉ ; `bld_0004` + `bld_0005` champ d'Assya TERMINÉ ; `bld_0006` + `bld_0007` pont de la rivière
+  TERMINÉ ; `bld_0008` **œuf mystère** sur l'autre rive, PAS ENCORE ÉCLOS), 29 Mofus (5 fondateurs + « Abonné n°1 »
+  à « Abonné n°24 »), terrains A/C libres, B construit. Dernière version validée :
+  `HISTORY/backups/village_after_EP005.blend` = `WORLD/village_backup.blend` (2026-12-09).
+- **EP001**, **EP002** (HD), **EP003** (mixte), **EP004** (mixte), **EP005** (HD complète) : TERMINÉS, PUBLIABLES.
+- **Statistiques** : EP003 13,6 K vues ; EP004 ≈ 70 vues, 0 abonné (selon le créateur) ; TikTok Studio 7 j
+  (2026-12-08) : 12 K vues, 24 followers nets. Cause la plus probable de l'EP004 : règle officielle TikTok sur
+  le fil Pour toi (contenu qui incite à s'abonner en échange de quelque chose) — non confirmée (demander au
+  créateur si l'EP004 est « non éligible au fil Pour toi » dans TikTok Studio). Le créateur a CHOISI de garder
+  la promesse « abonne-toi = ton Mofu » (2026-12-08). Voir `HISTORY/EP005_REPORT.md` § 1.
+- **Règles d'histoire** : caisse du village (1 nouveau Mofu = 1 pièce, jauge sans chiffre) ; sans assez de pièces,
+  les Mofus peuvent finir un petit chantier ensemble (EP005) ; les nouveaux Mofus tombent du ciel.
+- **Suite promise (EP005)** : ce qui sort de l'œuf = le commentaire le plus liké sous l'EP005 → éclosion =
+  NOUVEAU type (ne jamais modifier `mystery_egg`).
+- **Son** : `sfx_gain {"coin": 0.15}` (pièces plus douces, demande du créateur) — à garder.
+- **Voix** : Nolan (Higgsfield) réglage v3 (§ 9). Solde Higgsfield après EP005 ≈ 11 crédits (≈ 10 par épisode).
+- **Abonnés** : 24 au 2026-12-08, pseudos inconnus (`owner: null`).
+- **Durée de rendu** : HD ≈ 14–18 s/image (≈ 6–7 h pour 64 s) ; le rendu reprend seul après une interruption
+  (relancer la même commande). Lancer le rendu HD au moins 8 h avant l'heure de publication.
 
 ## 15. ÉTAT ACTUEL & PROCHAINE TÂCHE
 
-**À faire par le propriétaire** : publier `EXPORTS/EP004/PIXELVIL_EP004_FINAL_MIXTE.mp4` (description :
-`EPISODES/EP004/tiktok_description.txt`), épingler « Écris le prénom de ton Mofu 👇 », répondre aux commentaires.
+**À faire par le propriétaire** : publier `EXPORTS/EP005/PIXELVIL_EP005_FINAL_HD.mp4` (description :
+`EPISODES/EP005/tiktok_description.txt`), épingler « Devine ce qui va sortir de l'œuf 👇 », répondre aux
+commentaires ; vérifier dans TikTok Studio l'éligibilité au fil Pour toi.
 
-**Prochaine tâche (EP005)** : recevoir les prénoms commentés (et les likes), le nombre d'abonnés et les stats →
-renommer les Mofus concernés (changement autorisé), accueillir les nouveaux (chute du ciel), avancer le pont
-(`bridge_stage2`) si des pièces arrivent. `PRODUCTION_GUIDE.md` étapes 2 à 11.
+**Prochaine tâche (EP006)** : recevoir le commentaire le plus liké (ce qui sort de l'œuf), le nombre d'abonnés et
+les stats → modèle d'éclosion (nouveau type), accueillir les nouveaux Mofus. `PRODUCTION_GUIDE.md` étapes 2 à 11.

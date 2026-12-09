@@ -1,0 +1,30 @@
+{
+  "episode": "EP005",
+  "version": "FINAL_HD",
+  "output": "EXPORTS/EP005/PIXELVIL_EP005_FINAL_HD.mp4",
+  "duration_s": 64.09235416666667,
+  "frames": 1538,
+  "fps": 24,
+  "voice": "Nolan",
+  "voice_id": "f6220329-670e-59b3-81c4-3583926c577e",
+  "voice_provider": "Higgsfield",
+  "voice_drift_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "subtitle_chunks": 47
+}

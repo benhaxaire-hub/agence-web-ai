@@ -1,7 +1,7 @@
 # EP005 — RAPPORT DE PRODUCTION
 
 **Titre** : « Tout le monde finit le pont... et de l'autre côté, un œuf géant ! »
-**Date** : 2026-12-08 · **Statut** : EN COURS — rendu HD complet
+**Date** : 2026-12-08 · **Statut** : TERMINÉ — PUBLIABLE (HD complète)
 **Données transmises par le créateur (2026-12-08)** :
 - message : l'EP004 a fait **au plus ~70 vues** et **aucun abonné** ; « fais en sorte que celle-là marche, cherche
   ce que TikTok promeut » ;
@@ -82,7 +82,15 @@ Voix officielle inchangée : Higgsfield « Nolan » `f6220329-670e-59b3-81c4-358
 échouée (solde avant : 21,18 crédits). Sélection : `AUDIO/VOICES/EP005/voice_selection.json`.
 
 ## 9. Fichiers générés et contrôle qualité
-(à compléter après rendu, montage et QA)
+- **Version livrée** : `EXPORTS/EP005/PIXELVIL_EP005_FINAL_HD.mp4` (+ `.srt`) — 1080×1920, entièrement en HD
+  native, 64,1 s, −14,1 LUFS, −1,4 dBTP, voix calée (écart max 0,00 s), continuité OK, éléments précédents
+  conservés → **PUBLIABLE** (seul avertissement : durée hors de la cible 75–80 s, choix volontaire > 60 s).
+  Planche de contrôle visuelle vérifiée (chutes, construction, traversée, œuf, textes, appel final).
+- Rendu : ≈ 14–18 s/image ; interrompu 2 fois par des redémarrages de l'environnement (images 204 et 1064),
+  repris à chaque fois sans perte (reprise automatique de `render_episode.py`).
+- Clôture : `HISTORY/states/state_after_EP005.json`, `HISTORY/backups/village_after_EP005.blend`
+  (= `WORLD/village_backup.blend`) ; statut de `bld_0006` mis à jour (changement autorisé ; sauvegarde avant :
+  `HISTORY/backups/village_state_before_EP005_status.json`).
 
 ## 10. Problèmes et solutions
 | Problème | Solution |

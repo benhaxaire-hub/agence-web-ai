@@ -148,3 +148,18 @@ Ne jamais supprimer d'entrée. Format : date · épisode · modification · rais
   fin en basse résolution (version mixte).
 - **Résultat** : `EXPORTS/EP004/PIXELVIL_EP004_FINAL_MIXTE.mp4` — 63,5 s, −14,1 LUFS, −1,2 dBTP — **PUBLIABLE** ;
   clôture : `state_after_EP004.json`, `village_after_EP004.blend`. Rapport : `HISTORY/EP004_REPORT.md`.
+
+### 2026-12-09 — EP005 « Tout le monde finit le pont... et de l'autre côté, un œuf géant ! »
+- **Ajouts permanents** : 2 Mofus « Abonné n°23 » et « Abonné n°24 » (24 abonnés) ; `bld_0007` pont, étape 2
+  (type `bridge_stage2`, complète `bld_0006` sans le modifier) ; `bld_0008` « L'œuf mystère » (type `mystery_egg`,
+  autre rive, pas encore éclos).
+- **Modification autorisée** (statut uniquement) : `bld_0006` → « terminé (complété par bld_0007) ».
+  Aucun élément déplacé ou supprimé.
+- **Raison** : EP004 ≈ 70 vues et 0 abonné → recherche « ce que TikTok promeut » (rapport § 1) ; 2 nouveaux
+  abonnés (TikTok Studio, 24 followers nets) ; histoire proposée par Claude (« Fais »), promesse d'abonnement
+  gardée sur choix du créateur.
+- **Scripts** : `pvlib/models.py` (ajouts), `generate_sound.py` (musique EP005), `.gitignore`.
+- **Production** : voix Nolan v3 inchangée (32 prises, aucune échouée). Rendu HD complet, repris 2 fois après
+  des redémarrages de l'environnement.
+- **Résultat** : `EXPORTS/EP005/PIXELVIL_EP005_FINAL_HD.mp4` — 64,1 s, −14,1 LUFS, −1,4 dBTP — **PUBLIABLE** ;
+  clôture : `state_after_EP005.json`, `village_after_EP005.blend`. Rapport : `HISTORY/EP005_REPORT.md`.

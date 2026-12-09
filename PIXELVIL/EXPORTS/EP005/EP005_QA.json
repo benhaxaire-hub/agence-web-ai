@@ -1,0 +1,92 @@
+{
+  "episode": "EP005",
+  "video": "EXPORTS/EP005/PIXELVIL_EP005_FINAL_HD.mp4",
+  "verdict": "PUBLIABLE",
+  "checks": [
+    {
+      "check": "Résolution 1080x1920",
+      "ok": true,
+      "detail": "1080x1920",
+      "blocking": true
+    },
+    {
+      "check": "Format vertical 9:16",
+      "ok": true,
+      "detail": "1080:1920",
+      "blocking": true
+    },
+    {
+      "check": "Durée 61–89 s",
+      "ok": true,
+      "detail": "64.08 s",
+      "blocking": true
+    },
+    {
+      "check": "Durée cible 75–80 s",
+      "ok": false,
+      "detail": "64.08 s",
+      "blocking": false
+    },
+    {
+      "check": "Codec H.264 yuv420p",
+      "ok": true,
+      "detail": "h264 yuv420p",
+      "blocking": true
+    },
+    {
+      "check": "Piste audio AAC 48 kHz",
+      "ok": true,
+      "detail": "aac 48000",
+      "blocking": true
+    },
+    {
+      "check": "Synchronisation (écart durée audio/vidéo < 0,1 s)",
+      "ok": true,
+      "detail": "audio 64.06 s / vidéo 64.08 s",
+      "blocking": true
+    },
+    {
+      "check": "Loudness -14 LUFS ±1",
+      "ok": true,
+      "detail": "-14.1 LUFS",
+      "blocking": true
+    },
+    {
+      "check": "Crête vraie ≤ -1 dBTP",
+      "ok": true,
+      "detail": "-1.4 dBTP",
+      "blocking": true
+    },
+    {
+      "check": "Voix off officielle présente (VOICE_CONFIG.json)",
+      "ok": true,
+      "detail": "Nolan / Higgsfield / f6220329-670e-59b3-81c4-3583926c577e",
+      "blocking": true
+    },
+    {
+      "check": "Sous-titres générés",
+      "ok": true,
+      "detail": "PIXELVIL_EP005_FINAL_HD.srt",
+      "blocking": true
+    },
+    {
+      "check": "Voix calée sur l'image (décalage max < 1,5 s)",
+      "ok": true,
+      "detail": "max 0.00 s",
+      "blocking": false
+    },
+    {
+      "check": "Continuité du village (validate_world)",
+      "ok": true,
+      "detail": "OK",
+      "blocking": true
+    },
+    {
+      "check": "Bâtiments / Mofus précédents conservés",
+      "ok": true,
+      "detail": "supprimés : []",
+      "blocking": true
+    }
+  ],
+  "at": "2026-12-09T06:12:44+00:00"
+}
