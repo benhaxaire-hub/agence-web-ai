@@ -1,0 +1,4736 @@
+{
+  "schema_version": 1,
+  "world_id": "pixelvil",
+  "version": 13,
+  "last_validated_episode": "EP005",
+  "updated_at": "2026-12-11T14:30:46+00:00",
+  "terrain": {
+    "file": "WORLD/terrain_grid.json",
+    "seed": 7,
+    "size": 52,
+    "origin": [
+      -26.0,
+      -26.0
+    ],
+    "locked": true
+  },
+  "river": {
+    "id": "river_main",
+    "polyline": [
+      [
+        -11.0,
+        12.5
+      ],
+      [
+        -8.0,
+        9.0
+      ],
+      [
+        -5.0,
+        6.5
+      ],
+      [
+        -2.0,
+        5.0
+      ],
+      [
+        1.0,
+        3.5
+      ],
+      [
+        4.0,
+        1.0
+      ],
+      [
+        6.5,
+        -2.5
+      ],
+      [
+        8.5,
+        -6.5
+      ],
+      [
+        10.5,
+        -11.0
+      ],
+      [
+        12.5,
+        -16.0
+      ],
+      [
+        14.5,
+        -22.0
+      ],
+      [
+        16.0,
+        -27.0
+      ]
+    ],
+    "pond": [
+      [
+        -11.0,
+        12.5
+      ],
+      2.4
+    ],
+    "water_level": -0.15,
+    "waterfall": "waterfall_main",
+    "locked": true
+  },
+  "permanent": {
+    "buildings": [
+      {
+        "id": "bld_0001",
+        "type": "abandoned_house",
+        "name": "La maison abandonnée",
+        "pos": [
+          8.5,
+          9.5,
+          0.0
+        ],
+        "rot": 0,
+        "status": "abandonnée",
+        "added_in": "EP001",
+        "notes": "Découverte par Champi dans l'EP001. Porte = sous-objet 'door' (charnière à gauche)."
+      },
+      {
+        "id": "bld_0002",
+        "type": "water_park_stage1",
+        "name": "Le parc aquatique de la source",
+        "pos": [
+          -11.0,
+          12.5,
+          0.0
+        ],
+        "rot": 0.0,
+        "status": "en chantier (étape 1)",
+        "added_in": "EP002",
+        "reason": "Commentaire le plus liké sous l'EP001 (@Rbz04ⵣ 🎭) : « Un Park aquatique au départ de la rivière » (nombre de likes non communiqué). Étape 1 seulement : les caisses du village sont presque vides, le grand toboggan est inachevé."
+      },
+      {
+        "id": "bld_0003",
+        "type": "water_park_stage2",
+        "name": "Le toboggan géant (parc aquatique, étape 2)",
+        "pos": [
+          -11.0,
+          12.5,
+          0.0
+        ],
+        "rot": 0.0,
+        "status": "construit (étape 2 : parc terminé)",
+        "added_in": "EP003",
+        "reason": "Règle de la caisse du village : 13 nouveaux abonnés (6 -> 19, chiffres transmis par le créateur le 2026-12-06) remplissent la caisse ; consigne du créateur : terminer le parc aquatique. Toboggan géant : commentaire « Un géant toboggan » (2 likes) sous l'EP002. Complète bld_0002 (étape 1, intacte) sans rien lui retirer."
+      },
+      {
+        "id": "bld_0004",
+        "type": "crop_field_stage1",
+        "name": "Le champ d'Assya",
+        "pos": [
+          14.0,
+          6.5,
+          0.0
+        ],
+        "rot": 0,
+        "status": "terminé (complété par bld_0005)",
+        "added_in": "EP003",
+        "reason": "Commentaire le plus liké sous l'EP002 (3 likes), de @assya.sr : « Moi j'aimerais bien une culture ou on sème de graines de plein de céréales genre blé, colza , ect ». Consigne du créateur : champ presque fini."
+      },
+      {
+        "id": "bld_0005",
+        "type": "crop_field_stage2",
+        "name": "Le champ d'Assya (terminé)",
+        "pos": [
+          14.0,
+          6.5,
+          0.0
+        ],
+        "rot": 0.0,
+        "status": "construit",
+        "added_in": "EP004",
+        "reason": "EP003 : champ du commentaire de @assya.sr (3 likes) 'presque fini' ; 3 nouveaux abonnés (19 -> 22) = les pièces qui manquaient"
+      },
+      {
+        "id": "bld_0006",
+        "type": "bridge_stage1",
+        "name": "Le pont de la rivière",
+        "pos": [
+          3.05,
+          1.52,
+          0.0
+        ],
+        "rot": 50.3,
+        "status": "terminé (complété par bld_0007)",
+        "added_in": "EP004",
+        "reason": "Commentaire de M' 🧞 sous l'EP002 : 'un pont pour la rivière !!' (2 likes) ; aucun commentaire sous l'EP003"
+      },
+      {
+        "id": "bld_0007",
+        "type": "bridge_stage2",
+        "name": "Le pont de la rivière (étape 2)",
+        "pos": [
+          3.05,
+          1.52,
+          0.0
+        ],
+        "rot": 50.3,
+        "status": "construit",
+        "added_in": "EP005",
+        "reason": "Fin du pont (idée de M' 🧞, EP002) : 2 nouveaux abonnés (22 -> 24, TikTok Studio du 2026-12-08 : 24 followers nets) apportent 2 pièces, les Mofus finissent le reste à la main"
+      },
+      {
+        "id": "bld_0008",
+        "type": "mystery_egg",
+        "name": "L'œuf mystère",
+        "pos": [
+          -1.8,
+          -0.35,
+          0.0
+        ],
+        "rot": 20.0,
+        "status": "mystère (pas encore éclos)",
+        "added_in": "EP005",
+        "reason": "Découverte de l'autre rive (EP005) ; ce qui en sortira sera décidé par le commentaire le plus liké"
+      }
+    ],
+    "nature": [
+      {
+        "id": "nat_0001",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          0.5,
+          -19.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.2,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0002",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          4.5,
+          -19.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0003",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          -9.5,
+          -17.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0004",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          -7.5,
+          -17.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.1,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0005",
+        "type": "pine",
+        "variant": 1,
+        "pos": [
+          -5.5,
+          -17.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0006",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          -0.5,
+          -17.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.95,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0007",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          -2.5,
+          -16.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.85,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0008",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          1.5,
+          -16.5,
+          0.5
+        ],
+        "rot": 0,
+        "scale": 1.15,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0009",
+        "type": "pine",
+        "variant": 1,
+        "pos": [
+          -12.5,
+          -15.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.05,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0010",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          -10.5,
+          -15.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0011",
+        "type": "pine",
+        "variant": 1,
+        "pos": [
+          -8.5,
+          -15.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0012",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          6.5,
+          -15.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0013",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          8.5,
+          -15.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.15,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0014",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          -12.5,
+          -13.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0015",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          2.5,
+          -13.5,
+          0.5
+        ],
+        "rot": 270,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0016",
+        "type": "pine",
+        "variant": 1,
+        "pos": [
+          -2.5,
+          -12.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0017",
+        "type": "pine",
+        "variant": 1,
+        "pos": [
+          0.5,
+          -12.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.05,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0018",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          4.5,
+          -12.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0019",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          7.5,
+          -12.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.1,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0020",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          6.5,
+          -10.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0021",
+        "type": "pine",
+        "variant": 1,
+        "pos": [
+          -16.5,
+          -9.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.95,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0022",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          -14.5,
+          -9.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0023",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          3.5,
+          -8.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.95,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0024",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          -10.5,
+          -7.5,
+          0.5
+        ],
+        "rot": 90,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0025",
+        "type": "pine",
+        "variant": 1,
+        "pos": [
+          -17.5,
+          -6.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.1,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0026",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          -8.5,
+          -6.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.85,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0027",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          -6.5,
+          -5.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.1,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0028",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          -17.5,
+          -4.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.1,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0029",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          -10.5,
+          -4.5,
+          0.5
+        ],
+        "rot": 180,
+        "scale": 1.05,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0030",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          -3.5,
+          -4.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.85,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0031",
+        "type": "pine",
+        "variant": 1,
+        "pos": [
+          3.5,
+          -4.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0032",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          -14.5,
+          -3.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0033",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          -7.5,
+          -3.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0034",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          -1.5,
+          -3.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.2,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0035",
+        "type": "pine",
+        "variant": 1,
+        "pos": [
+          -16.5,
+          -1.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.05,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0036",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          -3.5,
+          -1.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0037",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          -13.5,
+          -0.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.1,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0038",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          -11.5,
+          -0.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.95,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0039",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          -9.5,
+          -0.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0040",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          19.5,
+          -0.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0041",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          -16.5,
+          0.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0042",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          -11.5,
+          1.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.2,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0043",
+        "type": "pine",
+        "variant": 1,
+        "pos": [
+          -15.5,
+          2.5,
+          0.5
+        ],
+        "rot": 180,
+        "scale": 0.85,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0044",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          -18.5,
+          3.5,
+          0.5
+        ],
+        "rot": 180,
+        "scale": 1.05,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0045",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          -11.5,
+          3.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.1,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0046",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          -14.5,
+          4.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0047",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          -8.5,
+          4.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0048",
+        "type": "pine",
+        "variant": 1,
+        "pos": [
+          -17.5,
+          5.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0049",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          -11.5,
+          5.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.85,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0050",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          -15.5,
+          6.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0051",
+        "type": "pine",
+        "variant": 1,
+        "pos": [
+          -13.5,
+          6.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.2,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0052",
+        "type": "pine",
+        "variant": 1,
+        "pos": [
+          -9.5,
+          6.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.1,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0053",
+        "type": "pine",
+        "variant": 1,
+        "pos": [
+          -17.5,
+          7.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0054",
+        "type": "pine",
+        "variant": 1,
+        "pos": [
+          -11.5,
+          8.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.15,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0055",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          -14.5,
+          9.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0056",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          -15.5,
+          11.5,
+          1.0
+        ],
+        "rot": 90,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0057",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          -4.5,
+          11.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0058",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          -17.5,
+          12.5,
+          1.0
+        ],
+        "rot": 0,
+        "scale": 1.05,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0059",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          -16.5,
+          14.5,
+          1.5
+        ],
+        "rot": 90,
+        "scale": 1.15,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0060",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          -6.5,
+          14.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0061",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          -4.5,
+          14.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0062",
+        "type": "pine",
+        "variant": 1,
+        "pos": [
+          -14.5,
+          16.5,
+          2.0
+        ],
+        "rot": 0,
+        "scale": 1.15,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0063",
+        "type": "pine",
+        "variant": 1,
+        "pos": [
+          -12.5,
+          16.5,
+          2.0
+        ],
+        "rot": 90,
+        "scale": 0.95,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0064",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          -6.5,
+          16.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.1,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0065",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          -4.5,
+          16.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0066",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          -1.5,
+          16.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0067",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          -8.5,
+          17.5,
+          0.5
+        ],
+        "rot": 90,
+        "scale": 0.85,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0068",
+        "type": "pine",
+        "variant": 1,
+        "pos": [
+          1.5,
+          17.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.1,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0069",
+        "type": "pine",
+        "variant": 2,
+        "pos": [
+          7.5,
+          17.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.15,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0070",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          -6.5,
+          18.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.05,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0071",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          -2.5,
+          18.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.05,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0072",
+        "type": "pine",
+        "variant": 1,
+        "pos": [
+          -0.5,
+          18.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0073",
+        "type": "pine",
+        "variant": 1,
+        "pos": [
+          3.5,
+          18.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.15,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0074",
+        "type": "pine",
+        "variant": 0,
+        "pos": [
+          1.5,
+          19.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.15,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0075",
+        "type": "oak",
+        "variant": 0,
+        "pos": [
+          -3.5,
+          -20.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0076",
+        "type": "oak",
+        "variant": 0,
+        "pos": [
+          2.5,
+          -20.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0077",
+        "type": "oak",
+        "variant": 1,
+        "pos": [
+          -2.5,
+          -18.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.95,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0078",
+        "type": "oak",
+        "variant": 1,
+        "pos": [
+          2.5,
+          -18.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.1,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0079",
+        "type": "oak",
+        "variant": 1,
+        "pos": [
+          6.5,
+          -17.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0080",
+        "type": "oak",
+        "variant": 1,
+        "pos": [
+          8.5,
+          -17.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.15,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0081",
+        "type": "oak",
+        "variant": 2,
+        "pos": [
+          4.5,
+          -16.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0082",
+        "type": "oak",
+        "variant": 0,
+        "pos": [
+          -6.5,
+          -15.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.95,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0083",
+        "type": "oak",
+        "variant": 2,
+        "pos": [
+          -4.5,
+          -15.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.15,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0084",
+        "type": "oak",
+        "variant": 1,
+        "pos": [
+          0.5,
+          -14.5,
+          0.5
+        ],
+        "rot": 270,
+        "scale": 1.15,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0085",
+        "type": "oak",
+        "variant": 0,
+        "pos": [
+          4.5,
+          -14.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.1,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0086",
+        "type": "oak",
+        "variant": 1,
+        "pos": [
+          -14.5,
+          -13.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0087",
+        "type": "oak",
+        "variant": 2,
+        "pos": [
+          -9.5,
+          -13.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0088",
+        "type": "oak",
+        "variant": 2,
+        "pos": [
+          -6.5,
+          -13.5,
+          0.5
+        ],
+        "rot": 270,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0089",
+        "type": "oak",
+        "variant": 0,
+        "pos": [
+          -4.5,
+          -12.5,
+          0.5
+        ],
+        "rot": 90,
+        "scale": 1.15,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0090",
+        "type": "oak",
+        "variant": 0,
+        "pos": [
+          -14.5,
+          -11.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.1,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0091",
+        "type": "oak",
+        "variant": 0,
+        "pos": [
+          -11.5,
+          -11.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.85,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0092",
+        "type": "oak",
+        "variant": 2,
+        "pos": [
+          -7.5,
+          -11.5,
+          0.5
+        ],
+        "rot": 270,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0093",
+        "type": "oak",
+        "variant": 0,
+        "pos": [
+          2.5,
+          -11.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0094",
+        "type": "oak",
+        "variant": 0,
+        "pos": [
+          -5.5,
+          -10.5,
+          0.5
+        ],
+        "rot": 270,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0095",
+        "type": "oak",
+        "variant": 2,
+        "pos": [
+          -1.5,
+          -10.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0096",
+        "type": "oak",
+        "variant": 0,
+        "pos": [
+          0.5,
+          -10.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0097",
+        "type": "oak",
+        "variant": 1,
+        "pos": [
+          -12.5,
+          -9.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.85,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0098",
+        "type": "oak",
+        "variant": 1,
+        "pos": [
+          -9.5,
+          -9.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.2,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0099",
+        "type": "oak",
+        "variant": 1,
+        "pos": [
+          -3.5,
+          -9.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.85,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0100",
+        "type": "oak",
+        "variant": 0,
+        "pos": [
+          1.5,
+          -8.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0101",
+        "type": "oak",
+        "variant": 0,
+        "pos": [
+          -14.5,
+          -7.5,
+          0.5
+        ],
+        "rot": 180,
+        "scale": 1.05,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0102",
+        "type": "oak",
+        "variant": 0,
+        "pos": [
+          -6.5,
+          -7.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0103",
+        "type": "oak",
+        "variant": 1,
+        "pos": [
+          -4.5,
+          -7.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.15,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0104",
+        "type": "oak",
+        "variant": 1,
+        "pos": [
+          -0.5,
+          -7.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.95,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0105",
+        "type": "oak",
+        "variant": 2,
+        "pos": [
+          -12.5,
+          -6.5,
+          0.5
+        ],
+        "rot": 90,
+        "scale": 0.95,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0106",
+        "type": "oak",
+        "variant": 0,
+        "pos": [
+          15.5,
+          -6.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.05,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0107",
+        "type": "oak",
+        "variant": 1,
+        "pos": [
+          -14.5,
+          -5.5,
+          0.5
+        ],
+        "rot": 270,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0108",
+        "type": "oak",
+        "variant": 0,
+        "pos": [
+          -1.5,
+          -5.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.2,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0109",
+        "type": "oak",
+        "variant": 2,
+        "pos": [
+          1.5,
+          -4.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0110",
+        "type": "oak",
+        "variant": 0,
+        "pos": [
+          16.5,
+          -4.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.1,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0111",
+        "type": "oak",
+        "variant": 2,
+        "pos": [
+          -6.5,
+          -1.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.1,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0112",
+        "type": "oak",
+        "variant": 2,
+        "pos": [
+          -8.5,
+          1.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0113",
+        "type": "oak",
+        "variant": 0,
+        "pos": [
+          -6.5,
+          1.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.1,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0114",
+        "type": "oak",
+        "variant": 0,
+        "pos": [
+          -3.5,
+          1.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.1,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0115",
+        "type": "oak",
+        "variant": 1,
+        "pos": [
+          18.5,
+          1.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0116",
+        "type": "oak",
+        "variant": 2,
+        "pos": [
+          20.5,
+          1.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.2,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0117",
+        "type": "oak",
+        "variant": 1,
+        "pos": [
+          9.5,
+          16.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0118",
+        "type": "rock",
+        "variant": 0,
+        "pos": [
+          -1.35,
+          -14.26,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.99,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0119",
+        "type": "rock",
+        "variant": 0,
+        "pos": [
+          12.33,
+          -8.71,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.06,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0120",
+        "type": "rock",
+        "variant": 3,
+        "pos": [
+          2.26,
+          -6.47,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.06,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0121",
+        "type": "rock",
+        "variant": 3,
+        "pos": [
+          -4.56,
+          -5.6,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.08,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0122",
+        "type": "rock",
+        "variant": 0,
+        "pos": [
+          17.74,
+          -5.37,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.03,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0123",
+        "type": "rock",
+        "variant": 2,
+        "pos": [
+          20.31,
+          -4.67,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.04,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0124",
+        "type": "rock",
+        "variant": 3,
+        "pos": [
+          -13.3,
+          -4.5,
+          0.5
+        ],
+        "rot": 270,
+        "scale": 0.92,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0125",
+        "type": "rock",
+        "variant": 1,
+        "pos": [
+          16.72,
+          -2.4,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.08,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0126",
+        "type": "rock",
+        "variant": 2,
+        "pos": [
+          -0.73,
+          -1.73,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.94,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0127",
+        "type": "rock",
+        "variant": 1,
+        "pos": [
+          -4.74,
+          -0.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.92,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0128",
+        "type": "rock",
+        "variant": 3,
+        "pos": [
+          -6.73,
+          3.35,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.98,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0129",
+        "type": "rock",
+        "variant": 1,
+        "pos": [
+          -0.68,
+          7.56,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.09,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0130",
+        "type": "rock",
+        "variant": 1,
+        "pos": [
+          -3.34,
+          9.39,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.08,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0131",
+        "type": "rock",
+        "variant": 2,
+        "pos": [
+          16.38,
+          11.59,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.97,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0132",
+        "type": "rock",
+        "variant": 0,
+        "pos": [
+          11.29,
+          14.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.91,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0133",
+        "type": "rock",
+        "variant": 2,
+        "pos": [
+          8.71,
+          15.3,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.98,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0134",
+        "type": "bush",
+        "variant": 0,
+        "pos": [
+          5.31,
+          -20.58,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.03,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0135",
+        "type": "bush",
+        "variant": 1,
+        "pos": [
+          -6.57,
+          -18.57,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.08,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0136",
+        "type": "bush",
+        "variant": 1,
+        "pos": [
+          7.38,
+          -18.56,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.97,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0137",
+        "type": "bush",
+        "variant": 1,
+        "pos": [
+          -5.34,
+          -14.29,
+          0.5
+        ],
+        "rot": 90,
+        "scale": 0.97,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0138",
+        "type": "bush",
+        "variant": 1,
+        "pos": [
+          5.26,
+          -13.37,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.92,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0139",
+        "type": "bush",
+        "variant": 3,
+        "pos": [
+          -8.65,
+          -8.57,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0140",
+        "type": "bush",
+        "variant": 1,
+        "pos": [
+          18.63,
+          -7.6,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.98,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0141",
+        "type": "bush",
+        "variant": 1,
+        "pos": [
+          3.41,
+          -6.44,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.99,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0142",
+        "type": "bush",
+        "variant": 2,
+        "pos": [
+          17.51,
+          -5.72,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.96,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0143",
+        "type": "bush",
+        "variant": 0,
+        "pos": [
+          -18.68,
+          -5.67,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.07,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0144",
+        "type": "bush",
+        "variant": 3,
+        "pos": [
+          -16.46,
+          -5.51,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0145",
+        "type": "bush",
+        "variant": 3,
+        "pos": [
+          -11.48,
+          -5.42,
+          0.5
+        ],
+        "rot": 90,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0146",
+        "type": "bush",
+        "variant": 3,
+        "pos": [
+          -13.74,
+          -4.29,
+          0.5
+        ],
+        "rot": 0,
+        "scale": 0.91,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0147",
+        "type": "bush",
+        "variant": 1,
+        "pos": [
+          0.52,
+          -3.68,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.95,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0148",
+        "type": "bush",
+        "variant": 2,
+        "pos": [
+          17.66,
+          -2.35,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.99,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0149",
+        "type": "bush",
+        "variant": 2,
+        "pos": [
+          -8.71,
+          -1.57,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.94,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0150",
+        "type": "bush",
+        "variant": 0,
+        "pos": [
+          15.55,
+          0.49,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.04,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0151",
+        "type": "bush",
+        "variant": 2,
+        "pos": [
+          13.45,
+          1.73,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0152",
+        "type": "bush",
+        "variant": 1,
+        "pos": [
+          -10.63,
+          2.4,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.04,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0153",
+        "type": "bush",
+        "variant": 2,
+        "pos": [
+          -7.65,
+          2.63,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.05,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0154",
+        "type": "bush",
+        "variant": 1,
+        "pos": [
+          19.42,
+          3.69,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.01,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0155",
+        "type": "bush",
+        "variant": 1,
+        "pos": [
+          19.63,
+          6.48,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0156",
+        "type": "bush",
+        "variant": 1,
+        "pos": [
+          -2.56,
+          10.26,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0157",
+        "type": "bush",
+        "variant": 1,
+        "pos": [
+          -16.5,
+          10.37,
+          0.5
+        ],
+        "rot": 0,
+        "scale": 0.96,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0158",
+        "type": "bush",
+        "variant": 1,
+        "pos": [
+          -7.62,
+          12.46,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.97,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0159",
+        "type": "bush",
+        "variant": 2,
+        "pos": [
+          7.4,
+          13.72,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.04,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0160",
+        "type": "bush",
+        "variant": 1,
+        "pos": [
+          -14.28,
+          14.7,
+          2.0
+        ],
+        "rot": 270,
+        "scale": 1.02,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0161",
+        "type": "bush",
+        "variant": 0,
+        "pos": [
+          -3.31,
+          15.66,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.93,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0162",
+        "type": "bush",
+        "variant": 1,
+        "pos": [
+          -9.47,
+          16.47,
+          1.0
+        ],
+        "rot": 90,
+        "scale": 1.07,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0163",
+        "type": "bush",
+        "variant": 0,
+        "pos": [
+          -4.68,
+          18.6,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.92,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0164",
+        "type": "flowers",
+        "variant": 0,
+        "pos": [
+          -6.42,
+          -19.64,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.92,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0165",
+        "type": "flowers",
+        "variant": 2,
+        "pos": [
+          6.36,
+          -13.42,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.08,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0166",
+        "type": "flowers",
+        "variant": 1,
+        "pos": [
+          -10.73,
+          -10.3,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.07,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0167",
+        "type": "flowers",
+        "variant": 1,
+        "pos": [
+          13.3,
+          -8.49,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.96,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0168",
+        "type": "flowers",
+        "variant": 2,
+        "pos": [
+          18.64,
+          -5.68,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.05,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0169",
+        "type": "flowers",
+        "variant": 3,
+        "pos": [
+          -11.63,
+          -5.3,
+          0.5
+        ],
+        "rot": 270,
+        "scale": 0.99,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0170",
+        "type": "flowers",
+        "variant": 0,
+        "pos": [
+          4.5,
+          -5.28,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.95,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0171",
+        "type": "flowers",
+        "variant": 2,
+        "pos": [
+          -5.43,
+          -3.64,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.91,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0172",
+        "type": "flowers",
+        "variant": 0,
+        "pos": [
+          -18.74,
+          -2.74,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.06,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0173",
+        "type": "flowers",
+        "variant": 0,
+        "pos": [
+          -12.56,
+          -2.37,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.01,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0174",
+        "type": "flowers",
+        "variant": 2,
+        "pos": [
+          -0.41,
+          -1.62,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.08,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0175",
+        "type": "flowers",
+        "variant": 0,
+        "pos": [
+          2.39,
+          -1.61,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.02,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0176",
+        "type": "flowers",
+        "variant": 3,
+        "pos": [
+          16.71,
+          -0.34,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.09,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0177",
+        "type": "flowers",
+        "variant": 2,
+        "pos": [
+          -18.69,
+          0.44,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.93,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0178",
+        "type": "flowers",
+        "variant": 3,
+        "pos": [
+          -13.49,
+          3.48,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.92,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0179",
+        "type": "flowers",
+        "variant": 3,
+        "pos": [
+          19.52,
+          6.58,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.97,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0180",
+        "type": "flowers",
+        "variant": 0,
+        "pos": [
+          3.41,
+          7.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.92,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0181",
+        "type": "flowers",
+        "variant": 1,
+        "pos": [
+          -0.51,
+          7.75,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0182",
+        "type": "flowers",
+        "variant": 0,
+        "pos": [
+          -18.65,
+          10.54,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.09,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0183",
+        "type": "flowers",
+        "variant": 0,
+        "pos": [
+          -3.64,
+          12.56,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.07,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0184",
+        "type": "flowers",
+        "variant": 1,
+        "pos": [
+          -7.4,
+          13.26,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.91,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0185",
+        "type": "flowers",
+        "variant": 3,
+        "pos": [
+          12.57,
+          13.66,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.99,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0186",
+        "type": "flowers",
+        "variant": 2,
+        "pos": [
+          8.38,
+          15.62,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.07,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0187",
+        "type": "flowers",
+        "variant": 3,
+        "pos": [
+          4.53,
+          17.26,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.06,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0188",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          6.4,
+          -19.38,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.95,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0189",
+        "type": "grass",
+        "variant": 0,
+        "pos": [
+          -6.41,
+          -18.61,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.97,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0190",
+        "type": "grass",
+        "variant": 1,
+        "pos": [
+          -8.45,
+          -18.31,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.01,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0191",
+        "type": "grass",
+        "variant": 1,
+        "pos": [
+          3.6,
+          -15.53,
+          0.5
+        ],
+        "rot": 90,
+        "scale": 0.97,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0192",
+        "type": "grass",
+        "variant": 0,
+        "pos": [
+          -1.38,
+          -14.4,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.01,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0193",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          -3.65,
+          -13.62,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.96,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0194",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          6.39,
+          -13.37,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0195",
+        "type": "grass",
+        "variant": 0,
+        "pos": [
+          -9.43,
+          -11.53,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.08,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0196",
+        "type": "grass",
+        "variant": 1,
+        "pos": [
+          5.52,
+          -11.26,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.06,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0197",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          3.56,
+          -10.4,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0198",
+        "type": "grass",
+        "variant": 0,
+        "pos": [
+          14.54,
+          -9.73,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0199",
+        "type": "grass",
+        "variant": 1,
+        "pos": [
+          -13.73,
+          -8.67,
+          0.5
+        ],
+        "rot": 180,
+        "scale": 0.97,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0200",
+        "type": "grass",
+        "variant": 0,
+        "pos": [
+          5.7,
+          -8.29,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.98,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0201",
+        "type": "grass",
+        "variant": 0,
+        "pos": [
+          16.58,
+          -8.28,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.99,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0202",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          -7.66,
+          -8.25,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.01,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0203",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          2.5,
+          -7.58,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.95,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0204",
+        "type": "grass",
+        "variant": 1,
+        "pos": [
+          -16.67,
+          -7.55,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.08,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0205",
+        "type": "grass",
+        "variant": 1,
+        "pos": [
+          17.74,
+          -6.62,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.01,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0206",
+        "type": "grass",
+        "variant": 0,
+        "pos": [
+          5.47,
+          -6.57,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.09,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0207",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          -18.4,
+          -5.68,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.05,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0208",
+        "type": "grass",
+        "variant": 0,
+        "pos": [
+          -11.48,
+          -5.6,
+          0.5
+        ],
+        "rot": 0,
+        "scale": 0.96,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0209",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          -4.7,
+          -3.66,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.06,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0210",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          19.62,
+          -3.28,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.01,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0211",
+        "type": "grass",
+        "variant": 1,
+        "pos": [
+          -2.33,
+          -2.73,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.06,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0212",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          -0.39,
+          -2.42,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.09,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0213",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          -9.48,
+          -2.36,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.94,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0214",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          16.62,
+          -1.72,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.96,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0215",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          2.68,
+          -1.38,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0216",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          -5.34,
+          -0.61,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.9,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0217",
+        "type": "grass",
+        "variant": 1,
+        "pos": [
+          -18.56,
+          -0.46,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.06,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0218",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          -7.54,
+          -0.43,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.94,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0219",
+        "type": "grass",
+        "variant": 1,
+        "pos": [
+          0.55,
+          0.31,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.99,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0220",
+        "type": "grass",
+        "variant": 0,
+        "pos": [
+          14.73,
+          0.33,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.91,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0221",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          -10.28,
+          0.42,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.01,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0222",
+        "type": "grass",
+        "variant": 0,
+        "pos": [
+          -1.55,
+          1.4,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.1,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0223",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          -13.6,
+          1.48,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.07,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0224",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          9.4,
+          1.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.07,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0225",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          -18.44,
+          1.68,
+          0.5
+        ],
+        "rot": 270,
+        "scale": 0.94,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0226",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          7.54,
+          2.39,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.92,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0227",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          19.35,
+          2.63,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.04,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0228",
+        "type": "grass",
+        "variant": 0,
+        "pos": [
+          -12.7,
+          4.32,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.94,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0229",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          20.74,
+          4.65,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.99,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0230",
+        "type": "grass",
+        "variant": 1,
+        "pos": [
+          3.41,
+          5.37,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.98,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0231",
+        "type": "grass",
+        "variant": 0,
+        "pos": [
+          -18.35,
+          6.61,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.99,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0232",
+        "type": "grass",
+        "variant": 0,
+        "pos": [
+          4.52,
+          7.25,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.93,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0233",
+        "type": "grass",
+        "variant": 0,
+        "pos": [
+          -12.56,
+          7.41,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.97,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0234",
+        "type": "grass",
+        "variant": 1,
+        "pos": [
+          0.52,
+          7.56,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.94,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0235",
+        "type": "grass",
+        "variant": 1,
+        "pos": [
+          -10.25,
+          7.62,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.91,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0236",
+        "type": "grass",
+        "variant": 0,
+        "pos": [
+          -2.53,
+          11.33,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.93,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0237",
+        "type": "grass",
+        "variant": 0,
+        "pos": [
+          12.3,
+          11.36,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.96,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0238",
+        "type": "grass",
+        "variant": 1,
+        "pos": [
+          15.38,
+          11.55,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.97,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0239",
+        "type": "grass",
+        "variant": 1,
+        "pos": [
+          -14.63,
+          12.57,
+          1.0
+        ],
+        "rot": 90,
+        "scale": 1.02,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0240",
+        "type": "grass",
+        "variant": 1,
+        "pos": [
+          -6.47,
+          12.64,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.07,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0241",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          9.38,
+          13.47,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.09,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0242",
+        "type": "grass",
+        "variant": 0,
+        "pos": [
+          12.73,
+          13.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.09,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0243",
+        "type": "grass",
+        "variant": 0,
+        "pos": [
+          7.48,
+          15.42,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.07,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0244",
+        "type": "grass",
+        "variant": 0,
+        "pos": [
+          -2.35,
+          15.6,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.02,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0245",
+        "type": "grass",
+        "variant": 2,
+        "pos": [
+          -13.29,
+          15.63,
+          2.0
+        ],
+        "rot": 270,
+        "scale": 0.99,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0246",
+        "type": "grass",
+        "variant": 0,
+        "pos": [
+          -5.38,
+          15.64,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.05,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0247",
+        "type": "grass",
+        "variant": 1,
+        "pos": [
+          5.74,
+          17.37,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.97,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0248",
+        "type": "reeds",
+        "variant": 2,
+        "pos": [
+          9.33,
+          -14.38,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.08,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0249",
+        "type": "reeds",
+        "variant": 1,
+        "pos": [
+          8.57,
+          -10.66,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.1,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0250",
+        "type": "reeds",
+        "variant": 1,
+        "pos": [
+          12.58,
+          -9.44,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.03,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0251",
+        "type": "reeds",
+        "variant": 1,
+        "pos": [
+          3.38,
+          -1.69,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.04,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0252",
+        "type": "reeds",
+        "variant": 1,
+        "pos": [
+          5.41,
+          2.33,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.1,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0253",
+        "type": "reeds",
+        "variant": 1,
+        "pos": [
+          -0.41,
+          2.36,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0254",
+        "type": "reeds",
+        "variant": 2,
+        "pos": [
+          -5.39,
+          4.36,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.92,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0255",
+        "type": "reeds",
+        "variant": 0,
+        "pos": [
+          1.4,
+          5.64,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.03,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0256",
+        "type": "reeds",
+        "variant": 1,
+        "pos": [
+          -1.68,
+          6.42,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.93,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0257",
+        "type": "reeds",
+        "variant": 2,
+        "pos": [
+          -7.33,
+          6.54,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.07,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0258",
+        "type": "reeds",
+        "variant": 0,
+        "pos": [
+          -4.45,
+          8.32,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.98,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0259",
+        "type": "reeds",
+        "variant": 2,
+        "pos": [
+          -6.5,
+          10.54,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.07,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0260",
+        "type": "reeds",
+        "variant": 2,
+        "pos": [
+          -13.5,
+          10.55,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.91,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0261",
+        "type": "reeds",
+        "variant": 1,
+        "pos": [
+          -8.61,
+          13.35,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 0.92,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0262",
+        "type": "shrooms",
+        "variant": 0,
+        "pos": [
+          -1.3,
+          -19.39,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.07,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0263",
+        "type": "shrooms",
+        "variant": 2,
+        "pos": [
+          9.53,
+          -16.35,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.07,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0264",
+        "type": "shrooms",
+        "variant": 2,
+        "pos": [
+          -15.57,
+          -10.54,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.93,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0265",
+        "type": "shrooms",
+        "variant": 1,
+        "pos": [
+          -7.26,
+          -9.66,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.94,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0266",
+        "type": "shrooms",
+        "variant": 0,
+        "pos": [
+          -16.27,
+          -7.53,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.02,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0267",
+        "type": "shrooms",
+        "variant": 1,
+        "pos": [
+          -2.61,
+          -6.61,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.07,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0268",
+        "type": "shrooms",
+        "variant": 2,
+        "pos": [
+          -5.3,
+          -4.4,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.98,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0269",
+        "type": "shrooms",
+        "variant": 0,
+        "pos": [
+          -0.44,
+          -4.38,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.98,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0270",
+        "type": "shrooms",
+        "variant": 0,
+        "pos": [
+          -14.32,
+          -1.72,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.96,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0271",
+        "type": "shrooms",
+        "variant": 2,
+        "pos": [
+          -18.48,
+          1.38,
+          0.5
+        ],
+        "rot": 0,
+        "scale": 1.0,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0272",
+        "type": "shrooms",
+        "variant": 2,
+        "pos": [
+          -9.36,
+          3.25,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.91,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0273",
+        "type": "shrooms",
+        "variant": 0,
+        "pos": [
+          -18.41,
+          8.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 0.91,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0274",
+        "type": "log",
+        "variant": 0,
+        "pos": [
+          -5.5,
+          -19.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.09,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0275",
+        "type": "log",
+        "variant": 0,
+        "pos": [
+          -18.5,
+          -2.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 1.01,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0276",
+        "type": "log",
+        "variant": 0,
+        "pos": [
+          -11.5,
+          -2.5,
+          0.0
+        ],
+        "rot": 180,
+        "scale": 0.93,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0277",
+        "type": "stump",
+        "variant": 0,
+        "pos": [
+          5.5,
+          -7.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 0.91,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0278",
+        "type": "stump",
+        "variant": 0,
+        "pos": [
+          15.5,
+          -0.5,
+          0.0
+        ],
+        "rot": 0,
+        "scale": 1.07,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0279",
+        "type": "stump",
+        "variant": 0,
+        "pos": [
+          -2.5,
+          12.5,
+          0.0
+        ],
+        "rot": 270,
+        "scale": 1.07,
+        "added_in": "EP001"
+      },
+      {
+        "id": "nat_0280",
+        "type": "stump",
+        "variant": 0,
+        "pos": [
+          5.5,
+          18.5,
+          0.0
+        ],
+        "rot": 90,
+        "scale": 1.0,
+        "added_in": "EP001"
+      }
+    ],
+    "props": [],
+    "paths": [
+      {
+        "id": "path_0001",
+        "name": "Chemin de la maison à la rivière",
+        "polyline": [
+          [
+            8.5,
+            6.6
+          ],
+          [
+            7.2,
+            5.0
+          ],
+          [
+            5.6,
+            3.6
+          ],
+          [
+            4.2,
+            2.9
+          ]
+        ],
+        "added_in": "EP001"
+      }
+    ]
+  },
+  "sites": [
+    {
+      "id": "site_A",
+      "label": "Terrain à côté de la maison",
+      "center": [
+        2.0,
+        12.0
+      ],
+      "rot": 0,
+      "size": [
+        6.4,
+        6.4
+      ],
+      "candidate": "bakery",
+      "status": "libre"
+    },
+    {
+      "id": "site_B",
+      "label": "Grand terrain de la prairie",
+      "center": [
+        14.0,
+        6.5
+      ],
+      "rot": 0,
+      "size": [
+        8.0,
+        7.2
+      ],
+      "candidate": "grand_house",
+      "status": "construit (bld_0004 + bld_0005)"
+    },
+    {
+      "id": "site_C",
+      "label": "Berge de la rivière",
+      "center": [
+        11.08,
+        -2.71
+      ],
+      "rot": -153.4,
+      "size": [
+        5.4,
+        5.6
+      ],
+      "candidate": "watermill",
+      "status": "libre"
+    }
+  ],
+  "mofus": [
+    {
+      "id": "mofu_0001",
+      "name": "Champi",
+      "owner": null,
+      "role": "fondateur",
+      "species": "champignon",
+      "appearance": {
+        "color_variant": 0,
+        "accessory": "aucun"
+      },
+      "personality": "curieux et courageux, toujours le premier à explorer",
+      "home": [
+        8.5,
+        6.0,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP001",
+      "joined_at": "2026-12-03",
+      "source": "personnage officiel (fondateur)"
+    },
+    {
+      "id": "mofu_0002",
+      "name": "Feuillette",
+      "owner": null,
+      "role": "fondateur",
+      "species": "feuille",
+      "appearance": {
+        "color_variant": 0,
+        "accessory": "fleur"
+      },
+      "personality": "douce et rêveuse, adore les fleurs",
+      "home": [
+        7.1,
+        5.4,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP001",
+      "joined_at": "2026-12-03",
+      "source": "personnage officiel (fondateur)"
+    },
+    {
+      "id": "mofu_0003",
+      "name": "Galet",
+      "owner": null,
+      "role": "fondateur",
+      "species": "caillou",
+      "appearance": {
+        "color_variant": 0,
+        "accessory": "aucun"
+      },
+      "personality": "calme et solide, lent mais toujours fiable",
+      "home": [
+        9.9,
+        5.4,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP001",
+      "joined_at": "2026-12-03",
+      "source": "personnage officiel (fondateur)"
+    },
+    {
+      "id": "mofu_0004",
+      "name": "Braise",
+      "owner": null,
+      "role": "fondateur",
+      "species": "flamme",
+      "appearance": {
+        "color_variant": 0,
+        "accessory": "echarpe"
+      },
+      "personality": "survoltée, s'enthousiasme pour tout",
+      "home": [
+        6.0,
+        6.5,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP001",
+      "joined_at": "2026-12-03",
+      "source": "personnage officiel (fondateur)"
+    },
+    {
+      "id": "mofu_0005",
+      "name": "Plouf",
+      "owner": null,
+      "role": "fondateur",
+      "species": "goutte",
+      "appearance": {
+        "color_variant": 0,
+        "accessory": "noeud"
+      },
+      "personality": "farceur, ne quitte jamais la rivière très longtemps",
+      "home": [
+        11.0,
+        6.4,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP001",
+      "joined_at": "2026-12-03",
+      "source": "personnage officiel (fondateur)"
+    },
+    {
+      "id": "mofu_0006",
+      "name": "Abonné n°1",
+      "owner": null,
+      "anonymous_index": 1,
+      "role": "habitant",
+      "species": "caillou",
+      "appearance": {
+        "color_variant": 3,
+        "accessory": "fleur"
+      },
+      "personality": null,
+      "home": [
+        8.09,
+        4.94,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP002",
+      "joined_at": null,
+      "source": "abonné n°1 (pseudo non communiqué, EP002)"
+    },
+    {
+      "id": "mofu_0007",
+      "name": "Abonné n°2",
+      "owner": null,
+      "anonymous_index": 2,
+      "role": "habitant",
+      "species": "goutte",
+      "appearance": {
+        "color_variant": 2,
+        "accessory": "aucun"
+      },
+      "personality": null,
+      "home": [
+        9.01,
+        3.85,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP002",
+      "joined_at": null,
+      "source": "abonné n°2 (pseudo non communiqué, EP002)"
+    },
+    {
+      "id": "mofu_0008",
+      "name": "Abonné n°3",
+      "owner": null,
+      "anonymous_index": 3,
+      "role": "habitant",
+      "species": "champignon",
+      "appearance": {
+        "color_variant": 3,
+        "accessory": "echarpe"
+      },
+      "personality": null,
+      "home": [
+        7.63,
+        3.12,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP002",
+      "joined_at": null,
+      "source": "abonné n°3 (pseudo non communiqué, EP002)"
+    },
+    {
+      "id": "mofu_0009",
+      "name": "Abonné n°4",
+      "owner": null,
+      "anonymous_index": 4,
+      "role": "habitant",
+      "species": "caillou",
+      "appearance": {
+        "color_variant": 1,
+        "accessory": "echarpe"
+      },
+      "personality": null,
+      "home": [
+        4.91,
+        6.13,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP002",
+      "joined_at": null,
+      "source": "abonné n°4 (pseudo non communiqué, EP002)"
+    },
+    {
+      "id": "mofu_0010",
+      "name": "Abonné n°5",
+      "owner": null,
+      "anonymous_index": 5,
+      "role": "habitant",
+      "species": "feuille",
+      "appearance": {
+        "color_variant": 0,
+        "accessory": "aucun"
+      },
+      "personality": null,
+      "home": [
+        5.11,
+        8.01,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP002",
+      "joined_at": null,
+      "source": "abonné n°5 (pseudo non communiqué, EP002)"
+    },
+    {
+      "id": "mofu_0011",
+      "name": "Abonné n°6",
+      "owner": null,
+      "anonymous_index": 6,
+      "role": "habitant",
+      "species": "caillou",
+      "appearance": {
+        "color_variant": 0,
+        "accessory": "fleur"
+      },
+      "personality": null,
+      "home": [
+        8.79,
+        2.49,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP002",
+      "joined_at": null,
+      "source": "abonné n°6 (pseudo non communiqué, EP002)"
+    },
+    {
+      "id": "mofu_0012",
+      "name": "Abonné n°7",
+      "owner": null,
+      "anonymous_index": 7,
+      "role": "habitant",
+      "species": "feuille",
+      "appearance": {
+        "color_variant": 1,
+        "accessory": "noeud"
+      },
+      "personality": null,
+      "home": [
+        4.43,
+        4.86,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°7 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0013",
+      "name": "Abonné n°8",
+      "owner": null,
+      "anonymous_index": 8,
+      "role": "habitant",
+      "species": "champignon",
+      "appearance": {
+        "color_variant": 3,
+        "accessory": "fleur"
+      },
+      "personality": null,
+      "home": [
+        6.66,
+        2.27,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°8 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0014",
+      "name": "Abonné n°9",
+      "owner": null,
+      "anonymous_index": 9,
+      "role": "habitant",
+      "species": "flamme",
+      "appearance": {
+        "color_variant": 0,
+        "accessory": "noeud"
+      },
+      "personality": null,
+      "home": [
+        4.03,
+        7.05,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°9 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0015",
+      "name": "Abonné n°10",
+      "owner": null,
+      "anonymous_index": 10,
+      "role": "habitant",
+      "species": "goutte",
+      "appearance": {
+        "color_variant": 0,
+        "accessory": "noeud"
+      },
+      "personality": null,
+      "home": [
+        10.26,
+        2.49,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°10 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0016",
+      "name": "Abonné n°11",
+      "owner": null,
+      "anonymous_index": 11,
+      "role": "habitant",
+      "species": "caillou",
+      "appearance": {
+        "color_variant": 1,
+        "accessory": "fleur"
+      },
+      "personality": null,
+      "home": [
+        8.02,
+        1.5,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°11 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0017",
+      "name": "Abonné n°12",
+      "owner": null,
+      "anonymous_index": 12,
+      "role": "habitant",
+      "species": "flamme",
+      "appearance": {
+        "color_variant": 3,
+        "accessory": "aucun"
+      },
+      "personality": null,
+      "home": [
+        3.4,
+        5.57,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°12 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0018",
+      "name": "Abonné n°13",
+      "owner": null,
+      "anonymous_index": 13,
+      "role": "habitant",
+      "species": "feuille",
+      "appearance": {
+        "color_variant": 1,
+        "accessory": "echarpe"
+      },
+      "personality": null,
+      "home": [
+        3.62,
+        8.25,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°13 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0019",
+      "name": "Abonné n°14",
+      "owner": null,
+      "anonymous_index": 14,
+      "role": "habitant",
+      "species": "feuille",
+      "appearance": {
+        "color_variant": 2,
+        "accessory": "echarpe"
+      },
+      "personality": null,
+      "home": [
+        9.73,
+        1.34,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°14 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0020",
+      "name": "Abonné n°15",
+      "owner": null,
+      "anonymous_index": 15,
+      "role": "habitant",
+      "species": "champignon",
+      "appearance": {
+        "color_variant": 1,
+        "accessory": "aucun"
+      },
+      "personality": null,
+      "home": [
+        2.69,
+        6.66,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°15 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0021",
+      "name": "Abonné n°16",
+      "owner": null,
+      "anonymous_index": 16,
+      "role": "habitant",
+      "species": "champignon",
+      "appearance": {
+        "color_variant": 1,
+        "accessory": "fleur"
+      },
+      "personality": null,
+      "home": [
+        11.5,
+        1.88,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°16 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0022",
+      "name": "Abonné n°17",
+      "owner": null,
+      "anonymous_index": 17,
+      "role": "habitant",
+      "species": "champignon",
+      "appearance": {
+        "color_variant": 3,
+        "accessory": "noeud"
+      },
+      "personality": null,
+      "home": [
+        8.78,
+        0.39,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°17 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0023",
+      "name": "Abonné n°18",
+      "owner": null,
+      "anonymous_index": 18,
+      "role": "habitant",
+      "species": "champignon",
+      "appearance": {
+        "color_variant": 1,
+        "accessory": "fleur"
+      },
+      "personality": null,
+      "home": [
+        2.34,
+        8.0,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°18 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0024",
+      "name": "Abonné n°19",
+      "owner": null,
+      "anonymous_index": 19,
+      "role": "habitant",
+      "species": "flamme",
+      "appearance": {
+        "color_variant": 3,
+        "accessory": "noeud"
+      },
+      "personality": null,
+      "home": [
+        1.23,
+        7.42,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP003",
+      "joined_at": null,
+      "source": "abonné n°19 (pseudo non communiqué, EP003)"
+    },
+    {
+      "id": "mofu_0025",
+      "name": "Abonné n°20",
+      "owner": null,
+      "anonymous_index": 20,
+      "role": "habitant",
+      "species": "flamme",
+      "appearance": {
+        "color_variant": 4,
+        "accessory": "echarpe"
+      },
+      "personality": null,
+      "home": [
+        12.56,
+        11.57,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP004",
+      "joined_at": null,
+      "source": "abonné n°20 (pseudo non communiqué, EP004)"
+    },
+    {
+      "id": "mofu_0026",
+      "name": "Abonné n°21",
+      "owner": null,
+      "anonymous_index": 21,
+      "role": "habitant",
+      "species": "caillou",
+      "appearance": {
+        "color_variant": 1,
+        "accessory": "aucun"
+      },
+      "personality": null,
+      "home": [
+        6.33,
+        13.12,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP004",
+      "joined_at": null,
+      "source": "abonné n°21 (pseudo non communiqué, EP004)"
+    },
+    {
+      "id": "mofu_0027",
+      "name": "Abonné n°22",
+      "owner": null,
+      "anonymous_index": 22,
+      "role": "habitant",
+      "species": "feuille",
+      "appearance": {
+        "color_variant": 1,
+        "accessory": "fleur"
+      },
+      "personality": null,
+      "home": [
+        10.47,
+        13.08,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP004",
+      "joined_at": null,
+      "source": "abonné n°22 (pseudo non communiqué, EP004)"
+    },
+    {
+      "id": "mofu_0028",
+      "name": "Abonné n°23",
+      "owner": null,
+      "anonymous_index": 23,
+      "role": "habitant",
+      "species": "goutte",
+      "appearance": {
+        "color_variant": 4,
+        "accessory": "noeud"
+      },
+      "personality": null,
+      "home": [
+        0.3,
+        6.57,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP005",
+      "joined_at": null,
+      "source": "abonné n°23 (pseudo non communiqué, EP005)"
+    },
+    {
+      "id": "mofu_0029",
+      "name": "Abonné n°24",
+      "owner": null,
+      "anonymous_index": 24,
+      "role": "habitant",
+      "species": "feuille",
+      "appearance": {
+        "color_variant": 4,
+        "accessory": "noeud"
+      },
+      "personality": null,
+      "home": [
+        13.32,
+        0.35,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP005",
+      "joined_at": null,
+      "source": "abonné n°24 (pseudo non communiqué, EP005)"
+    },
+    {
+      "id": "mofu_0030",
+      "name": "Abonné n°25",
+      "owner": null,
+      "anonymous_index": 25,
+      "role": "habitant",
+      "species": "feuille",
+      "appearance": {
+        "color_variant": 4,
+        "accessory": "fleur"
+      },
+      "personality": null,
+      "home": [
+        12.18,
+        12.79,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP006",
+      "joined_at": null,
+      "source": "abonné n°25 (pseudo non communiqué, EP006)"
+    },
+    {
+      "id": "mofu_0031",
+      "name": "Abonné n°26",
+      "owner": null,
+      "anonymous_index": 26,
+      "role": "habitant",
+      "species": "flamme",
+      "appearance": {
+        "color_variant": 1,
+        "accessory": "aucun"
+      },
+      "personality": null,
+      "home": [
+        0.16,
+        8.34,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP006",
+      "joined_at": null,
+      "source": "abonné n°26 (pseudo non communiqué, EP006)"
+    },
+    {
+      "id": "mofu_0032",
+      "name": "Abonné n°27",
+      "owner": null,
+      "anonymous_index": 27,
+      "role": "habitant",
+      "species": "goutte",
+      "appearance": {
+        "color_variant": 4,
+        "accessory": "echarpe"
+      },
+      "personality": null,
+      "home": [
+        9.66,
+        14.08,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP006",
+      "joined_at": null,
+      "source": "abonné n°27 (pseudo non communiqué, EP006)"
+    },
+    {
+      "id": "mofu_0033",
+      "name": "Abonné n°28",
+      "owner": null,
+      "anonymous_index": 28,
+      "role": "habitant",
+      "species": "goutte",
+      "appearance": {
+        "color_variant": 4,
+        "accessory": "aucun"
+      },
+      "personality": null,
+      "home": [
+        13.85,
+        12.05,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP006",
+      "joined_at": null,
+      "source": "abonné n°28 (pseudo non communiqué, EP006)"
+    }
+  ],
+  "pending_vote": {
+    "asked_in": "EP005",
+    "question": "Devine ce qui va sortir de l'œuf : le commentaire le plus liké gagne !",
+    "type": "libre",
+    "options": [],
+    "also_asked": "Abonne-toi : au prochain épisode, c'est toi qui tombes du ciel !",
+    "status": "en attente du commentaire gagnant"
+  },
+  "episodes": [
+    {
+      "episode": "EP001",
+      "title": "J'ai créé un village... et vous allez décider de son avenir.",
+      "video_verdict": "PUBLIABLE",
+      "closed_at": "2026-12-04T09:20:21+00:00"
+    },
+    {
+      "episode": "EP002",
+      "title": "Vous avez demandé un parc aquatique... mais la caisse est presque vide !",
+      "video_verdict": "PUBLIABLE",
+      "closed_at": "2026-12-05T11:25:40+00:00"
+    },
+    {
+      "episode": "EP003",
+      "title": "La caisse déborde : le toboggan géant... et le champ d'Assya !",
+      "video_verdict": "PUBLIABLE",
+      "closed_at": "2026-12-06T15:56:49+00:00"
+    },
+    {
+      "episode": "EP004",
+      "title": "Tu t'abonnes, tu tombes du ciel ! Le champ d'Assya est fini... et Champi tombe à l'eau",
+      "video_verdict": "PUBLIABLE",
+      "closed_at": "2026-12-07T15:56:51+00:00"
+    },
+    {
+      "episode": "EP005",
+      "title": "Tout le monde finit le pont... et de l'autre côté, un œuf géant !",
+      "video_verdict": "PUBLIABLE",
+      "closed_at": "2026-12-09T06:13:11+00:00"
+    }
+  ],
+  "vote_history": [
+    {
+      "asked_in": "EP001",
+      "question": "Qu'est-ce qu'on construit ?",
+      "options": [
+        {
+          "num": 1,
+          "label": "Une boulangerie",
+          "type": "bakery",
+          "site": "site_A"
+        },
+        {
+          "num": 2,
+          "label": "Une grande maison",
+          "type": "grand_house",
+          "site": "site_B"
+        },
+        {
+          "num": 3,
+          "label": "Un moulin au bord de la rivière",
+          "type": "watermill",
+          "site": "site_C"
+        }
+      ],
+      "status": "résolu",
+      "resolved_in": "EP002",
+      "winning_comment": {
+        "author": "@Rbz04ⵣ 🎭",
+        "text": "Un Park aquatique au départ de la rivière",
+        "likes": "non communiqué (aucun nombre affiché ni inventé)",
+        "source": "transmis par le créateur le 2026-12-05 (commentaire le plus liké sous l'EP001)",
+        "note": "Hors des 3 options proposées dans l'EP001 : la règle « le commentaire le plus liké décide » prime. Les terrains A/B/C restent libres."
+      }
+    },
+    {
+      "asked_in": "EP002",
+      "question": "Qu'est-ce qu'on ajoute ensuite à Pixelvil ?",
+      "type": "libre",
+      "options": [],
+      "also_asked": "Noms pour les 6 Mofus « Abonné n°1..6 »",
+      "status": "résolu",
+      "resolved_in": "EP003",
+      "winning_comment": {
+        "author": "@assya.sr",
+        "text": "Moi j'aimerais bien une culture ou on sème de graines de plein de céréales genre blé, colza , ect",
+        "likes": 3,
+        "source": "capture d'écran TikTok transmise par le créateur le 2026-12-06 (commentaire le plus liké sous l'EP002, badge « Premier commentaire »)",
+        "runners_up": [
+          {
+            "author": "non visible sur la capture",
+            "text": "Un géant toboggan",
+            "likes": 2
+          },
+          {
+            "author": "M' 🧞",
+            "text": "un pont pour la rivière !!",
+            "likes": 2
+          }
+        ]
+      }
+    }
+  ]
+}

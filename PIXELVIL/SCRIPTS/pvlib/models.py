@@ -822,6 +822,166 @@ def mystery_egg_egg(mb):
                   scale=(1, 1, 0.45), subdiv=1, rot=(0, math.acos(v), a))      # aplatie le long de la normale
 
 
+
+# ───────────── EP006 : l'œuf a éclos → coquille cassée, bébé dragon, bar à sirops ─────────────
+def _shell_band(mb, r, h, z0, v0, v1, mat, segs=20, teeth=0, tooth_h=0.0, thick=0.035):
+    """Bande d'ellipsoïde (coquille) entre les latitudes v0 et v1 (-1 bas .. 1 haut), double paroi,
+    bord supérieur en zigzag si teeth > 0. Repère : centre de l'œuf en (0, 0, z0 + h/2)."""
+    def pt(a, v, rr):
+        c = math.sqrt(max(0.0, 1 - v * v))
+        return (rr * c * math.cos(a), rr * c * math.sin(a), z0 + h / 2 + v * h / 2)
+    n = 6
+    for i in range(n):
+        va, vb = v0 + (v1 - v0) * i / n, v0 + (v1 - v0) * (i + 1) / n
+        for k in range(segs):
+            a0, a1 = 2 * math.pi * k / segs, 2 * math.pi * (k + 1) / segs
+            for rr, rev in ((r, False), (r - thick, True)):
+                q = [pt(a0, va, rr), pt(a1, va, rr), pt(a1, vb, rr), pt(a0, vb, rr)]
+                mb.quad(q[::-1] if rev else q, mat)
+    if teeth:
+        for k in range(segs):
+            a0, a1 = 2 * math.pi * k / segs, 2 * math.pi * (k + 1) / segs
+            am = (a0 + a1) / 2
+            up = v1 + (tooth_h if k % 2 == 0 else tooth_h * 0.35)
+            for rr in (r, r - thick):
+                mb.quad([pt(a0, v1, rr), pt(a1, v1, rr), pt(am, min(up, 0.98), rr)], mat)
+
+
+def hatched_egg_shell(mb):
+    """EP006 — la coquille de l'œuf éclos (posée dans le nid de bld_0008, qui reste en place) :
+    moitié basse au bord en zigzag, chapeau tombé à côté, éclats dans la paille."""
+    h, r = EGG_H, 0.5
+    _shell_band(mb, r, h, 0.16, -0.97, -0.05, "mush_cream", teeth=1, tooth_h=0.22)
+    rng = _rng("hatched_egg_shell")
+    for k in range(6):                                                # taches sur la moitié basse
+        a = 2 * math.pi * k / 6 + 0.3
+        v = rng.uniform(-0.65, -0.2)
+        rr = r * math.sqrt(1 - v * v) * 0.99
+        mb.sphere(0.09, (rr * math.cos(a), rr * math.sin(a), 0.16 + h / 2 + v * h / 2),
+                  "flower_purple" if k % 2 else "holo_gold", scale=(1, 1, 0.45), subdiv=1, rot=(0, math.acos(v), a))
+    # chapeau de coquille tombé à côté du nid (renversé), avec deux taches
+    cap = MeshBuilder()
+    _shell_band(cap, r, h, 0.0, 0.35, 0.97, "mush_cream", segs=16)
+    cap.sphere(0.09, (0.2, 0.1, 1.2), "flower_purple", scale=(1, 1, 0.45), subdiv=1)
+    tmp = cap.to_mesh("_tmp_cap")
+    m = (Vector((0.95, 0.55, 0.0)))
+    import mathutils
+    mat4 = (mathutils.Matrix.Translation(m) @ mathutils.Euler((R(150), R(10), R(30))).to_matrix().to_4x4()
+            @ mathutils.Matrix.Translation(Vector((0, 0, -1.05))))
+    for poly in tmp.polygons:
+        pts = [tuple(mat4 @ tmp.vertices[i].co) for i in poly.vertices]
+        if len(pts) >= 3:
+            mb.quad(pts, "mush_cream" if poly.material_index == 0 else "flower_purple")
+    bpy.data.meshes.remove(tmp)
+    for k in range(9):                                                # petits éclats
+        a = rng.uniform(0, 2 * math.pi)
+        d = rng.uniform(0.75, 1.35)
+        s = rng.uniform(0.07, 0.13)
+        mb.box((s, s * 0.8, 0.03), (d * math.cos(a), d * math.sin(a), 0.04 + (0.3 if d < 0.8 else 0)),
+               "mush_cream", rot=(R(rng.uniform(-25, 25)), R(rng.uniform(-25, 25)), a))
+
+
+DRAGON_GREEN = "#6CCB86"
+DRAGON_BELLY = "#F6E7B0"
+DRAGON_WING = "#F4907A"
+DRAGON_SPIKE = "#F7B347"
+
+
+def baby_dragon(mb):
+    """EP006 — BÉBÉ DRAGON (idée de userr_d69k). Origine aux pieds, face vers -Y (comme les Mofus).
+    Les ailes sont des pièces séparées (wing_l / wing_r) pour pouvoir battre."""
+    g, b, sp = get_mat("dragon_green", DRAGON_GREEN), get_mat("dragon_belly", DRAGON_BELLY), \
+        get_mat("dragon_spike", DRAGON_SPIKE)
+    mb.sphere(0.4, (0, 0.05, 0.45), g, scale=(1, 1.08, 0.98))                       # corps
+    mb.sphere(0.3, (0, -0.16, 0.42), b, scale=(0.95, 0.6, 1.0))                     # ventre
+    mb.sphere(0.36, (0, -0.2, 1.02), g, scale=(1.05, 1, 0.92))                      # tête (chibi)
+    mb.sphere(0.2, (0, -0.5, 0.93), g, scale=(1.15, 1, 0.75))                       # museau
+    mb.sphere(0.13, (0, -0.56, 0.86), b, scale=(1.3, 0.7, 0.5), subdiv=1)           # dessous du museau
+    for sx in (-1, 1):
+        mb.sphere(0.025, (sx * 0.07, -0.68, 0.97), "mofu_mouth", subdiv=1)           # narines
+        mb.sphere(0.085, (sx * 0.17, -0.5, 1.1), "mofu_eye", scale=(0.85, 0.5, 1.2), subdiv=2)   # yeux
+        mb.sphere(0.03, (sx * 0.17 - 0.03, -0.55, 1.15), "mofu_eye_shine", subdiv=1)
+        mb.sphere(0.05, (sx * 0.27, -0.45, 0.97), "mofu_cheek", scale=(1.2, 0.4, 0.7), subdiv=1)
+        mb.cyl(0.07, 0.0, 0.26, (sx * 0.15, -0.08, 1.36), sp, segs=8, rot=(R(-30), R(sx * 18), 0), smooth=True)  # cornes
+        mb.sphere(0.12, (sx * 0.34, -0.38, 0.62), g, scale=(0.8, 1, 0.7))          # bras
+        mb.sphere(0.13, (sx * 0.22, -0.12, 0.1), g, scale=(1, 1.3, 0.6))            # pieds
+        for t in (-1, 0, 1):
+            mb.sphere(0.03, (sx * 0.22 + t * 0.06, -0.28, 0.07), "mush_cream", subdiv=1)   # griffes
+    mb.sphere(0.07, (0, -0.48, 0.32), b, scale=(1, 0.5, 0.6), subdiv=1)
+    for k, (y, z) in enumerate([(0.15, 1.3), (0.3, 1.0), (0.42, 0.78), (0.45, 0.55)]):  # piquants du dos
+        mb.cyl(0.08 - k * 0.008, 0.0, 0.18, (0, y, z), sp, segs=6, rot=(R(40 + k * 18), 0, 0), smooth=True)
+    pts = [(0, 0.42, 0.25), (0.05, 0.62, 0.2), (0.14, 0.8, 0.22), (0.26, 0.92, 0.3), (0.38, 0.98, 0.42)]
+    for k, p in enumerate(pts):                                                      # queue
+        mb.sphere(0.15 - k * 0.022, p, g, scale=(1, 1, 0.9), subdiv=2)
+    mb.prism(0.22, 0.06, 0.2, (0.46, 1.02, 0.46), sp, rot=(0, R(-60), R(30)))       # bout de queue
+
+
+def _dragon_wing(mb, side):
+    w = get_mat("dragon_wing", DRAGON_WING)
+    g = get_mat("dragon_green", DRAGON_GREEN)
+    mb.cyl(0.04, 0.03, 0.46, (side * 0.2, 0.04, 0.16), g, segs=6, rot=(0, R(side * 60), 0))  # os
+    mb.quad([(0, 0, 0), (side * 0.42, 0.02, 0.3), (side * 0.5, 0.1, -0.02), (side * 0.18, 0.2, -0.12)], w)
+    mb.quad([(0, 0, 0), (side * 0.18, 0.2, -0.12), (side * 0.5, 0.1, -0.02), (side * 0.42, 0.02, 0.3)], w)
+
+
+def baby_dragon_wing_l(mb):
+    _dragon_wing(mb, -1)
+
+
+def baby_dragon_wing_r(mb):
+    _dragon_wing(mb, 1)
+
+
+SYRUP_COLORS = ["#E8505B", "#F7B347", "#6CCB86", "#7B8CE8"]
+
+
+def syrup_bar(mb):
+    """EP006 — BAR À SIROPS (idée d'Ethan.hct « un bar », version village) : comptoir en bois, auvent
+    rayé, enseigne avec un verre, grandes bouteilles de sirop, tabourets champignons, grand verre du dragon.
+    Face avant (clients) vers -Y."""
+    mb.box((2.4, 1.6, 0.12), (0, 0.1, 0.06), "stone_light")                      # dalle
+    mb.box((2.2, 0.5, 0.78), (0, -0.25, 0.45), "wood")                           # comptoir
+    mb.box((2.34, 0.62, 0.08), (0, -0.27, 0.88), "wood_dark")                    # plateau
+    for k in range(5):
+        mb.box((0.04, 0.02, 0.6), (-0.9 + k * 0.45, -0.51, 0.45), "wood_dark")   # lattes
+    mb.box((2.2, 0.16, 1.9), (0, 0.78, 1.05), "wood_light")                      # mur du fond
+    for sx in (-1, 1):
+        mb.box((0.12, 0.12, 2.1), (sx * 1.1, -0.45, 1.05), "wood_dark")          # poteaux
+        mb.box((0.12, 0.12, 2.1), (sx * 1.1, 0.75, 1.05), "wood_dark")
+    for k in range(8):                                                           # auvent rayé
+        mb.box((0.3, 1.6, 0.07), (-1.05 + k * 0.3, 0.12, 2.2), "roof_red" if k % 2 == 0 else "awning_white",
+               rot=(R(-14), 0, 0))
+    for k in range(8):
+        mb.box((0.3, 0.06, 0.18), (-1.05 + k * 0.3, -0.7, 1.95), "roof_red" if k % 2 == 0 else "awning_white")
+    mb.box((1.3, 0.08, 0.5), (0, -0.74, 2.5), "wood_dark")                       # enseigne
+    mb.box((1.2, 0.06, 0.42), (0, -0.78, 2.5), "awning_white")
+    mb.cyl(0.11, 0.08, 0.24, (0, -0.83, 2.48), "flower_pink", segs=10)          # verre sur l'enseigne
+    mb.box((0.03, 0.03, 0.18), (0.06, -0.83, 2.64), "flower_yellow", rot=(0, R(20), 0))
+    for k in range(3):                                                           # étagère + bocaux
+        mb.box((1.9, 0.22, 0.05), (0, 0.62, 1.0 + k * 0.42), "wood")
+    for k, c in enumerate(SYRUP_COLORS):                                         # grandes bouteilles
+        m = get_mat(f"syrup_{k}", c)
+        x = -0.75 + k * 0.5
+        mb.cyl(0.13, 0.13, 0.42, (x, 0.6, 1.25), m, segs=10, smooth=True)
+        mb.cyl(0.13, 0.05, 0.12, (x, 0.6, 1.52), m, segs=10, smooth=True)
+        mb.cyl(0.045, 0.045, 0.12, (x, 0.6, 1.63), "awning_white", segs=8)
+        mb.box((0.18, 0.02, 0.14), (x, 0.46, 1.25), "awning_white")
+        mb.cyl(0.07, 0.07, 0.16, (-0.6 + k * 0.4, 0.62, 1.94), m, segs=8, smooth=True)   # petits bocaux
+    for k, c in enumerate(SYRUP_COLORS[:3]):                                     # verres sur le comptoir
+        m = get_mat(f"syrup_{k}", c)
+        x = -0.85 + k * 0.32
+        mb.cyl(0.07, 0.06, 0.16, (x, -0.3, 1.0), "holo", segs=10)
+        mb.cyl(0.062, 0.055, 0.11, (x, -0.3, 0.98), m, segs=10)
+    for sx in (-0.6, 0.0, 0.6):                                                  # tabourets champignons
+        mb.cyl(0.07, 0.07, 0.34, (sx, -0.95, 0.17), "mush_cream", segs=8)
+        mb.sphere(0.2, (sx, -0.95, 0.38), "mush_red", scale=(1, 1, 0.4), subdiv=2)
+    # le GRAND VERRE du dragon (paille + sirop vert) au bout du comptoir
+    gm = get_mat("syrup_2", SYRUP_COLORS[2])
+    mb.cyl(0.2, 0.16, 0.5, (0.85, -0.3, 1.16), "holo", segs=12)
+    mb.cyl(0.18, 0.15, 0.38, (0.85, -0.3, 1.12), gm, segs=12)
+    mb.box((0.04, 0.04, 0.55), (0.92, -0.3, 1.45), "flower_pink", rot=(0, R(18), 0))
+    mb.sphere(0.06, (0.75, -0.42, 1.36), "flower_yellow", subdiv=1)
+
 BUILDINGS = {
     "abandoned_house": dict(fn=abandoned_house, footprint=(4.4, 4.4),
                             parts={"door": dict(fn=abandoned_door, loc=(-0.5, -1.96, 0.3))}),
@@ -839,6 +999,11 @@ BUILDINGS = {
     "bridge_stage2": dict(fn=bridge_stage2, footprint=(5.6, 1.6), parts={}),
     "mystery_egg": dict(fn=mystery_egg_nest, footprint=(2.2, 2.2),
                         parts={"egg": dict(fn=mystery_egg_egg, loc=(0, 0, 0.16))}),
+    "hatched_egg_shell": dict(fn=hatched_egg_shell, footprint=(2.6, 2.6), parts={}),
+    "baby_dragon": dict(fn=baby_dragon, footprint=(1.2, 1.6),
+                        parts={"wing_l": dict(fn=baby_dragon_wing_l, loc=(-0.2, 0.2, 0.75)),
+                               "wing_r": dict(fn=baby_dragon_wing_r, loc=(0.2, 0.2, 0.75))}),
+    "syrup_bar": dict(fn=syrup_bar, footprint=(2.6, 2.4), parts={}),
 }
 
 

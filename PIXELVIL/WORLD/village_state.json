@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "world_id": "pixelvil",
-  "version": 12,
+  "version": 17,
   "last_validated_episode": "EP005",
-  "updated_at": "2026-12-09T06:13:11+00:00",
+  "updated_at": "2026-12-11T14:31:14+00:00",
   "terrain": {
     "file": "WORLD/terrain_grid.json",
     "seed": 7,
@@ -187,9 +187,61 @@
           0.0
         ],
         "rot": 20.0,
-        "status": "mystère (pas encore éclos)",
+        "status": "éclos (EP006) : coquille cassée = bld_0009, bébé dragon = bld_0011",
         "added_in": "EP005",
-        "reason": "Découverte de l'autre rive (EP005) ; ce qui en sortira sera décidé par le commentaire le plus liké"
+        "reason": "Découverte de l'autre rive (EP005) ; ce qui en sortira sera décidé par le commentaire le plus liké",
+        "hidden_parts": [
+          "egg"
+        ],
+        "history": [
+          {
+            "episode": "EP006",
+            "change": "pièce bld_0008__egg masquée",
+            "reason": "Commentaire le plus liké sous l'EP005 : « Un dragon » (userr_d69k, 1 like) — l'œuf éclot"
+          }
+        ]
+      },
+      {
+        "id": "bld_0009",
+        "type": "hatched_egg_shell",
+        "name": "La coquille de l'œuf éclos",
+        "pos": [
+          -1.8,
+          -0.35,
+          0.0
+        ],
+        "rot": 20.0,
+        "status": "construit",
+        "added_in": "EP006",
+        "reason": "Commentaire le plus liké sous l'EP005 : « Un dragon » (userr_d69k, 1 like, capture du 2026-12-11) — l'œuf de bld_0008 a éclos"
+      },
+      {
+        "id": "bld_0010",
+        "type": "syrup_bar",
+        "name": "Le bar à sirops",
+        "pos": [
+          2.2,
+          -3.1,
+          0.0
+        ],
+        "rot": 45.0,
+        "status": "construit",
+        "added_in": "EP006",
+        "reason": "Commentaire sous l'EP005 : « Un bar » (Ethan.hct, capture du 2026-12-11), version village : bar à sirops ; construit avec les 4 pièces des abonnés n°25 à 28"
+      },
+      {
+        "id": "bld_0011",
+        "type": "baby_dragon",
+        "name": "Le bébé dragon",
+        "pos": [
+          4.0,
+          -2.55,
+          0.0
+        ],
+        "rot": 45.0,
+        "status": "éclos, pas encore de nom",
+        "added_in": "EP006",
+        "reason": "Commentaire le plus liké sous l'EP005 : « Un dragon » (userr_d69k, 1 like, capture du 2026-12-11)"
       }
     ],
     "nature": [
@@ -4541,6 +4593,94 @@
       "added_in": "EP005",
       "joined_at": null,
       "source": "abonné n°24 (pseudo non communiqué, EP005)"
+    },
+    {
+      "id": "mofu_0030",
+      "name": "Abonné n°25",
+      "owner": null,
+      "anonymous_index": 25,
+      "role": "habitant",
+      "species": "feuille",
+      "appearance": {
+        "color_variant": 4,
+        "accessory": "fleur"
+      },
+      "personality": null,
+      "home": [
+        12.18,
+        12.79,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP006",
+      "joined_at": null,
+      "source": "abonné n°25 (pseudo non communiqué, EP006)"
+    },
+    {
+      "id": "mofu_0031",
+      "name": "Abonné n°26",
+      "owner": null,
+      "anonymous_index": 26,
+      "role": "habitant",
+      "species": "flamme",
+      "appearance": {
+        "color_variant": 1,
+        "accessory": "aucun"
+      },
+      "personality": null,
+      "home": [
+        0.16,
+        8.34,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP006",
+      "joined_at": null,
+      "source": "abonné n°26 (pseudo non communiqué, EP006)"
+    },
+    {
+      "id": "mofu_0032",
+      "name": "Abonné n°27",
+      "owner": null,
+      "anonymous_index": 27,
+      "role": "habitant",
+      "species": "goutte",
+      "appearance": {
+        "color_variant": 4,
+        "accessory": "echarpe"
+      },
+      "personality": null,
+      "home": [
+        9.66,
+        14.08,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP006",
+      "joined_at": null,
+      "source": "abonné n°27 (pseudo non communiqué, EP006)"
+    },
+    {
+      "id": "mofu_0033",
+      "name": "Abonné n°28",
+      "owner": null,
+      "anonymous_index": 28,
+      "role": "habitant",
+      "species": "goutte",
+      "appearance": {
+        "color_variant": 4,
+        "accessory": "aucun"
+      },
+      "personality": null,
+      "home": [
+        13.85,
+        12.05,
+        0.0
+      ],
+      "facing_deg": 45,
+      "added_in": "EP006",
+      "joined_at": null,
+      "source": "abonné n°28 (pseudo non communiqué, EP006)"
     }
   ],
   "pending_vote": {

@@ -1,0 +1,308 @@
+{
+  "episode": "EP006",
+  "title": "L'œuf éclot : c'est un bébé dragon ! (et le village lui construit un bar à sirops)",
+  "status": "en production (version mixte)",
+  "winning_comment": {
+    "author": "userr_d69k",
+    "text": "Un dragon",
+    "likes": 1,
+    "badge": "Premier commentaire",
+    "source": "capture TikTok du 2026-12-11 (IMG_0505), commentaires sous l'EP005 « Le pont »"
+  },
+  "comments_used": [
+    {
+      "author": "userr_d69k",
+      "text": "Un dragon",
+      "likes": 1,
+      "source": "capture du 2026-12-11 — commentaire le plus liké : ce qui sort de l'œuf"
+    },
+    {
+      "author": "Ethan.hct",
+      "text": "Un bar",
+      "likes": 0,
+      "source": "capture du 2026-12-11 — 2e commentaire, réalisé à la demande du créateur (« Dragon et bar ») en version village : un bar à sirops"
+    }
+  ],
+  "community_request": "Consignes du créateur (2026-12-11) : « Fais la suite ». Questionnaire : accroche « Dragon et bar » (le dragon dès la 1re seconde, plus d'accroche « tu t'abonnes... tu apparais ici ») ; délai « Aujourd'hui, mixte ».",
+  "subscribers": {
+    "before": 24,
+    "after": 28,
+    "source": "capture du profil TikTok @pixelville6 du 2026-12-11 (IMG_0506) : 28 followers -> 4 nouveaux, pseudos inconnus -> « Abonné n°25 » à « Abonné n°28 »"
+  },
+  "stats_seen": {
+    "EP001_views": 579,
+    "EP002_views": 547,
+    "EP003_views": "13,6 K",
+    "EP004_views": 93,
+    "EP005_views": 84,
+    "EP005_likes": 12,
+    "EP005_comments": 2,
+    "followers": 28,
+    "total_likes": 123,
+    "source": "captures du 2026-12-11 (IMG_0505, IMG_0506)"
+  },
+  "fps": 24,
+  "duration_s": 62.5,
+  "max_duration_s": 89.0,
+  "min_duration_s": 61.0,
+  "authorized_changes": {
+    "add": [
+      "mofu_0030",
+      "mofu_0031",
+      "mofu_0032",
+      "mofu_0033",
+      "bld_0009",
+      "bld_0010",
+      "bld_0011"
+    ],
+    "remove": [],
+    "move": [],
+    "change": [
+      {
+        "id": "bld_0008",
+        "field": "status + pièce « egg » masquée (hide_part.py)",
+        "to": "éclos (EP006) : coquille cassée = bld_0009, bébé dragon = bld_0011"
+      }
+    ]
+  },
+  "story_rules_introduced": [
+    "L'œuf (bld_0008) a éclos : sa pièce « egg » est masquée (pas supprimée), la coquille cassée bld_0009 (hatched_egg_shell) est dans le nid.",
+    "Le bébé dragon (bld_0011, baby_dragon, ailes animables wing_l/wing_r) vit à côté du bar à sirops ; il n'a pas encore de nom : le nom = commentaire le plus liké sous l'EP006.",
+    "Bar à sirops (bld_0010, syrup_bar) sur l'autre rive, au sud du nid, construit avec les 4 pièces des abonnés n°25 à 28 (règle de la caisse : 1 abonné = 1 pièce).",
+    "Le « bar » d'un commentaire devient un bar à SIROPS (village familial, pas d'alcool)."
+  ],
+  "sfx_gain": {
+    "coin": 0.15
+  },
+  "virality": {
+    "source": "captures du 2026-12-11 + recherche du 2026-12-08 (HISTORY/EP005_REPORT.md)",
+    "diagnosis": "EP003 (accroche « LA CAISSE DÉBORDE ! », promesse seulement à la fin) : 13,6 K vues. EP004 et EP005 (accroche « TU T'ABONNES... TU APPARAIS ICI ! », même vignette) : 93 et 84 vues. L'accroche-promesse est la différence la plus nette.",
+    "applied": [
+      "accroche = l'événement (l'œuf éclot) dès l'image 1, titre « L'ŒUF ÉCLOT ! »",
+      "promesse « abonne-toi = ton Mofu » seulement à la fin (comme l'EP003)",
+      "vignette différente des EP004/EP005 (dragon)",
+      "question finale facile à commenter : donner un nom au dragon"
+    ]
+  },
+  "voice_lines": [
+    {
+      "id": "L01",
+      "cue": 0.3,
+      "text": "Ça craque... l'œuf est en train d'éclore !"
+    },
+    {
+      "id": "L02",
+      "cue": 3.0,
+      "text": "C'est un bébé dragon !"
+    },
+    {
+      "id": "L03",
+      "cue": 5.2,
+      "text": "Bravo, tu l'avais deviné !"
+    },
+    {
+      "id": "L04",
+      "cue": 7.6,
+      "text": "Il veut rugir comme un grand..."
+    },
+    {
+      "id": "L05",
+      "cue": 10.4,
+      "text": "Atchoum ! Oups... une petite flamme !"
+    },
+    {
+      "id": "L06",
+      "cue": 13.6,
+      "text": "Et maintenant, il a très, très soif..."
+    },
+    {
+      "id": "L07",
+      "cue": 17.0,
+      "text": "Heureusement, quatre nouveaux habitants tombent du ciel !"
+    },
+    {
+      "id": "L08",
+      "cue": 22.6,
+      "text": "Et chacun apporte une pièce pour le village !"
+    },
+    {
+      "id": "L09",
+      "cue": 26.4,
+      "text": "Avec ces quatre pièces... on construit un bar !"
+    },
+    {
+      "id": "L10",
+      "cue": 30.6,
+      "text": "Un bar à sirops, pour le petit dragon !"
+    },
+    {
+      "id": "L11",
+      "cue": 34.6,
+      "text": "Le bébé dragon s'envole jusqu'au bar..."
+    },
+    {
+      "id": "L12",
+      "cue": 38.6,
+      "text": "Il goûte le sirop..."
+    },
+    {
+      "id": "L13",
+      "cue": 41.6,
+      "text": "Trop bon ! Une flamme en forme de cœur !"
+    },
+    {
+      "id": "L14",
+      "cue": 46.0,
+      "text": "Mais il n'a pas encore de nom..."
+    },
+    {
+      "id": "L15",
+      "cue": 49.2,
+      "text": "Donne-lui un nom en commentaire : le plus liké gagne !"
+    },
+    {
+      "id": "L16",
+      "cue": 54.0,
+      "text": "Abonne-toi : au prochain épisode, c'est toi qui tombes du ciel !"
+    },
+    {
+      "id": "L17",
+      "cue": 58.6,
+      "text": "On se retrouve à Pixelvil !"
+    }
+  ],
+  "titles": [
+    {
+      "t0": 0.1,
+      "t1": 2.9,
+      "text": "L'ŒUF ÉCLOT !",
+      "pos": "top",
+      "style": "hook"
+    },
+    {
+      "t0": 3.0,
+      "t1": 6.6,
+      "text": "C'EST UN\nBÉBÉ DRAGON !",
+      "pos": "top",
+      "style": "hook"
+    },
+    {
+      "t0": 10.4,
+      "t1": 13.2,
+      "text": "OUPS !",
+      "pos": "top"
+    },
+    {
+      "t0": 13.6,
+      "t1": 16.6,
+      "text": "IL A TRÈS SOIF...",
+      "pos": "top"
+    },
+    {
+      "t0": 17.0,
+      "t1": 20.4,
+      "text": "+4 NOUVEAUX\nHABITANTS !",
+      "pos": "top"
+    },
+    {
+      "t0": 30.4,
+      "t1": 34.2,
+      "text": "UN BAR À SIROPS !",
+      "pos": "top"
+    },
+    {
+      "t0": 41.6,
+      "t1": 45.6,
+      "text": "TROP BON !",
+      "pos": "top"
+    },
+    {
+      "t0": 46.0,
+      "t1": 62.5,
+      "text": "COMMENT S'APPELLE\nLE DRAGON ?",
+      "pos": "top"
+    }
+  ],
+  "comment_cards": [
+    {
+      "t0": 5.0,
+      "t1": 9.6,
+      "y": 640,
+      "header": "TU L'AS DEVINÉ !",
+      "author": "userr_d69k",
+      "likes": 1,
+      "text": "Un dragon"
+    },
+    {
+      "t0": 30.6,
+      "t1": 34.6,
+      "y": 640,
+      "header": "ET TON IDÉE AUSSI !",
+      "author": "Ethan.hct",
+      "text": "Un bar"
+    }
+  ],
+  "labels": [
+    {
+      "track": "new_26",
+      "t0": 18.3,
+      "t1": 20.6,
+      "num": "+1",
+      "text": "ABONNÉ N°26",
+      "color": "#fff0b0",
+      "scale": 0.7
+    },
+    {
+      "track": "new_25",
+      "t0": 21.0,
+      "t1": 22.6,
+      "num": "+1",
+      "text": "N°25",
+      "color": "#fff0b0",
+      "scale": 0.6
+    },
+    {
+      "track": "new_27",
+      "t0": 21.4,
+      "t1": 22.6,
+      "num": "+1",
+      "text": "N°27",
+      "color": "#fff0b0",
+      "scale": 0.6
+    },
+    {
+      "track": "new_28",
+      "t0": 21.8,
+      "t1": 22.6,
+      "num": "+1",
+      "text": "N°28",
+      "color": "#fff0b0",
+      "scale": 0.6
+    }
+  ],
+  "bubbles": [
+    {
+      "track": "dragon_head",
+      "t0": 14.2,
+      "t1": 16.6,
+      "text": "..."
+    },
+    {
+      "track": "dragon_head",
+      "t0": 42.2,
+      "t1": 44.2,
+      "text": "!"
+    }
+  ],
+  "subtitles_hidden": [],
+  "cta": {
+    "t0": 58.6,
+    "text": "SON NOM EN COMMENTAIRE\nABONNE-TOI = TON MOFU !"
+  },
+  "vote": {
+    "question": "Donne un nom au bébé dragon : le commentaire le plus liké gagne !",
+    "type": "libre",
+    "options": [],
+    "also_asked": "Abonne-toi : au prochain épisode, c'est toi qui tombes du ciel !"
+  }
+}

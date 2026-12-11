@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    "Nouveaux meshes non encore enregistrés : MESH_bld_baby_dragon, MESH_bld_baby_dragon_wing_l, MESH_bld_baby_dragon_wing_r, MESH_bld_hatched_egg_shell, MESH_bld_syrup_bar, MESH_mofu_feuille_4_fleur, MESH_mofu_flamme_1_aucun, MESH_mofu_goutte_4_aucun, MESH_mofu_goutte_4_echarpe",
+    "Nouveaux materials non encore enregistrés : PV_dragon_belly, PV_dragon_green, PV_dragon_spike, PV_dragon_wing, PV_mofu_flamme_v1, PV_syrup_0, PV_syrup_1, PV_syrup_2, PV_syrup_3"
+  ],
+  "diff": null,
+  "counts": {
+    "items": 324,
+    "meshes": 84,
+    "materials": 84
+  }
+}

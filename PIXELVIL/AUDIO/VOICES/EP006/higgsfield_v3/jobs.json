@@ -1,0 +1,138 @@
+{
+  "voice": {
+    "provider": "Higgsfield",
+    "model": "seed_audio_1_5",
+    "voice_type": "preset",
+    "voice_id": "f6220329-670e-59b3-81c4-3583926c577e",
+    "name": "Nolan",
+    "voice_style": "Présentateur de dessin animé français, très joyeux et enthousiaste, souriant, intonations très variées, pas criard",
+    "pitch_rate": 2,
+    "speech_rate": 40,
+    "format": "mp3"
+  },
+  "generated_at": "2026-12-11",
+  "reason": "EP006 — réglages officiels v3 (inchangés) ; 1 prise par réplique (solde Higgsfield 8,54 crédits avant génération) ; 4 soumissions refusées une première fois par la limite de 6 tâches simultanées puis soumises de nouveau (aucune génération échouée)",
+  "prompts": {
+    "L01": "Ça craque... l'œuf est en train d'éclore !",
+    "L02": "C'est un bébé dragon !",
+    "L03": "Bravo, tu l'avais deviné !",
+    "L04": "Il veut rugir comme un grand...",
+    "L05": "Atchoum ! Oups... une petite flamme !",
+    "L06": "Et maintenant, il a très, très soif...",
+    "L07": "Heureusement, quatre nouveaux habitants tombent du ciel !",
+    "L08": "Et chacun apporte une pièce pour le village !",
+    "L09": "Avec ces quatre pièces... on construit un bar !",
+    "L10": "Un bar à sirops, pour le petit dragon !",
+    "L11": "Le bébé dragon s'envole jusqu'au bar...",
+    "L12": "Il goûte le sirop...",
+    "L13": "Trop bon ! Une flamme en forme de cœur !",
+    "L14": "Mais il n'a pas encore de nom...",
+    "L15": "Donne-lui un nom en commentaire : le plus liké gagne !",
+    "L16": "Abonne-toi : au prochain épisode, c'est toi qui tombes du ciel !",
+    "L17": "On se retrouve à Pixelvil !"
+  },
+  "jobs": {
+    "L01_take1": {
+      "job_id": "edb4d919-3b50-4f56-9e0c-3b081c8a8199",
+      "file": "L01_take1.mp3",
+      "duration": 2.482,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261211_143208_edb4d919-3b50-4f56-9e0c-3b081c8a8199.mp3"
+    },
+    "L02_take1": {
+      "job_id": "aa4cd1c9-e89c-4d32-a1ff-353486f3146f",
+      "file": "L02_take1.mp3",
+      "duration": 1.149,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261211_143208_aa4cd1c9-e89c-4d32-a1ff-353486f3146f.mp3"
+    },
+    "L03_take1": {
+      "job_id": "1fd1a3dd-d03e-491f-a9e7-c3d9275f9867",
+      "file": "L03_take1.mp3",
+      "duration": 1.28,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261211_143213_1fd1a3dd-d03e-491f-a9e7-c3d9275f9867.mp3"
+    },
+    "L04_take1": {
+      "job_id": "f01dd2e4-bdc0-4a4a-b728-cfeeebf10820",
+      "file": "L04_take1.mp3",
+      "duration": 1.62,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261211_143207_f01dd2e4-bdc0-4a4a-b728-cfeeebf10820.mp3"
+    },
+    "L05_take1": {
+      "job_id": "e2c1c822-58d1-47a1-b1a4-9aaaa152d629",
+      "file": "L05_take1.mp3",
+      "duration": 2.247,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261211_143208_e2c1c822-58d1-47a1-b1a4-9aaaa152d629.mp3"
+    },
+    "L06_take1": {
+      "job_id": "8b5e5f90-96f2-4c10-85b9-cc60351c518d",
+      "file": "L06_take1.mp3",
+      "duration": 2.273,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261211_143212_8b5e5f90-96f2-4c10-85b9-cc60351c518d.mp3"
+    },
+    "L07_take1": {
+      "job_id": "cf83fbaf-7099-432a-acff-203bf3b026ea",
+      "file": "L07_take1.mp3",
+      "duration": 2.482,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261211_143402_cf83fbaf-7099-432a-acff-203bf3b026ea.mp3"
+    },
+    "L08_take1": {
+      "job_id": "bc98f3a5-df86-44e8-be25-351629338868",
+      "file": "L08_take1.mp3",
+      "duration": 2.377,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261211_143311_bc98f3a5-df86-44e8-be25-351629338868.mp3"
+    },
+    "L09_take1": {
+      "job_id": "c6d96bf4-1627-4905-8a45-294bbeba1469",
+      "file": "L09_take1.mp3",
+      "duration": 2.56,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261211_143403_c6d96bf4-1627-4905-8a45-294bbeba1469.mp3"
+    },
+    "L10_take1": {
+      "job_id": "bd987869-db42-4bc3-b45e-e419cf1ab3f7",
+      "file": "L10_take1.mp3",
+      "duration": 1.933,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261211_143311_bd987869-db42-4bc3-b45e-e419cf1ab3f7.mp3"
+    },
+    "L11_take1": {
+      "job_id": "71554fc5-7eea-48a6-b600-752c85cade59",
+      "file": "L11_take1.mp3",
+      "duration": 2.299,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261211_143404_71554fc5-7eea-48a6-b600-752c85cade59.mp3"
+    },
+    "L12_take1": {
+      "job_id": "42ee43af-f423-44f3-9da8-1658ca6e9f68",
+      "file": "L12_take1.mp3",
+      "duration": 1.202,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261211_143403_42ee43af-f423-44f3-9da8-1658ca6e9f68.mp3"
+    },
+    "L13_take1": {
+      "job_id": "007fb756-809f-436e-b7c7-510a5f1f12ca",
+      "file": "L13_take1.mp3",
+      "duration": 2.038,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261211_143402_007fb756-809f-436e-b7c7-510a5f1f12ca.mp3"
+    },
+    "L14_take1": {
+      "job_id": "eba1437c-7849-4ce9-96d5-f03121f53472",
+      "file": "L14_take1.mp3",
+      "duration": 1.646,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261211_143511_eba1437c-7849-4ce9-96d5-f03121f53472.mp3"
+    },
+    "L15_take1": {
+      "job_id": "d9fa58bd-064f-4629-9dd4-bf7dd08dfd3a",
+      "file": "L15_take1.mp3",
+      "duration": 2.403,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261211_143513_d9fa58bd-064f-4629-9dd4-bf7dd08dfd3a.mp3"
+    },
+    "L16_take1": {
+      "job_id": "e9c268ed-ebff-405c-8db1-18f4de458d77",
+      "file": "L16_take1.mp3",
+      "duration": 3.291,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261211_143513_e9c268ed-ebff-405c-8db1-18f4de458d77.mp3"
+    },
+    "L17_take1": {
+      "job_id": "0d63e873-f762-45ae-b75c-bf03ee2145da",
+      "file": "L17_take1.mp3",
+      "duration": 1.515,
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxVRnhBKjjnT8q4uu3W4yxsi1S/hf_20261211_143825_0d63e873-f762-45ae-b75c-bf03ee2145da.mp3"
+    }
+  }
+}
