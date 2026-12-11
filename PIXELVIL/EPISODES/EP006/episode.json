@@ -181,7 +181,7 @@
     },
     {
       "t0": 3.0,
-      "t1": 6.6,
+      "t1": 5.0,
       "text": "C'EST UN\nBÉBÉ DRAGON !",
       "pos": "top",
       "style": "hook"
@@ -190,42 +190,48 @@
       "t0": 10.4,
       "t1": 13.2,
       "text": "OUPS !",
-      "pos": "top"
+      "pos": "top",
+      "style": "big"
     },
     {
       "t0": 13.6,
       "t1": 16.6,
-      "text": "IL A TRÈS SOIF...",
-      "pos": "top"
+      "text": "IL A TRÈS\nSOIF...",
+      "pos": "top",
+      "style": "big"
     },
     {
       "t0": 17.0,
       "t1": 20.4,
       "text": "+4 NOUVEAUX\nHABITANTS !",
-      "pos": "top"
+      "pos": "top",
+      "style": "big"
     },
     {
       "t0": 30.4,
       "t1": 34.2,
-      "text": "UN BAR À SIROPS !",
-      "pos": "top"
+      "text": "UN BAR\nÀ SIROPS !",
+      "pos": "top",
+      "style": "big"
     },
     {
       "t0": 41.6,
       "t1": 45.6,
       "text": "TROP BON !",
-      "pos": "top"
+      "pos": "top",
+      "style": "big"
     },
     {
       "t0": 46.0,
       "t1": 62.5,
-      "text": "COMMENT S'APPELLE\nLE DRAGON ?",
-      "pos": "top"
+      "text": "QUEL NOM\nPOUR LUI ?",
+      "pos": "top",
+      "style": "big"
     }
   ],
   "comment_cards": [
     {
-      "t0": 5.0,
+      "t0": 5.1,
       "t1": 9.6,
       "y": 640,
       "header": "TU L'AS DEVINÉ !",
@@ -236,7 +242,7 @@
     {
       "t0": 30.6,
       "t1": 34.6,
-      "y": 640,
+      "y": 860,
       "header": "ET TON IDÉE AUSSI !",
       "author": "Ethan.hct",
       "text": "Un bar"
