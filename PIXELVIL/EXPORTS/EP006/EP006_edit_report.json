@@ -1,0 +1,31 @@
+{
+  "episode": "EP006",
+  "version": "FINAL_MIXTE",
+  "output": "EXPORTS/EP006/PIXELVIL_EP006_FINAL_MIXTE.mp4",
+  "duration_s": 63.08595833333334,
+  "frames": 1514,
+  "fps": 24,
+  "voice": "Nolan",
+  "voice_id": "f6220329-670e-59b3-81c4-3583926c577e",
+  "voice_provider": "Higgsfield",
+  "voice_drift_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "subtitle_chunks": 44
+}

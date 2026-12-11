@@ -163,3 +163,20 @@ Ne jamais supprimer d'entrée. Format : date · épisode · modification · rais
   des redémarrages de l'environnement.
 - **Résultat** : `EXPORTS/EP005/PIXELVIL_EP005_FINAL_HD.mp4` — 64,1 s, −14,1 LUFS, −1,4 dBTP — **PUBLIABLE** ;
   clôture : `state_after_EP005.json`, `village_after_EP005.blend`. Rapport : `HISTORY/EP005_REPORT.md`.
+
+### 2026-12-11 — EP006 « L'œuf éclot : c'est un bébé dragon ! (et le village lui construit un bar à sirops) »
+- **Ajouts permanents** : 4 Mofus « Abonné n°25 » à « Abonné n°28 » (28 abonnés) ; `bld_0009` coquille de l'œuf
+  éclos (type `hatched_egg_shell`, dans le nid de `bld_0008`) ; `bld_0010` « Le bar à sirops » (type `syrup_bar`,
+  (2.2, −3.1)) ; `bld_0011` « Le bébé dragon » (type `baby_dragon`, (4.0, −2.55), pas encore de nom).
+- **Modification autorisée** : `bld_0008` — pièce `egg` masquée (pas supprimée) + statut « éclos (EP006) »
+  (nouveau script `hide_part.py`, sauvegarde `village_before_EP006_hide_bld_0008__egg.blend`).
+  Aucun élément déplacé ou supprimé.
+- **Raison** : commentaire le plus liké sous l'EP005 « Un dragon » (userr_d69k, 1 like) + « Un bar » (Ethan.hct),
+  repris à la demande du créateur ; 4 nouveaux abonnés (capture du profil, 28 followers). Accroche changée
+  (l'œuf éclot dès l'image 1, promesse d'abonnement seulement à la fin) après le constat EP003 13,6 K vues /
+  EP004-EP005 < 100 vues.
+- **Scripts** : `pvlib/models.py` (ajouts), `hide_part.py` (nouveau), `generate_sound.py` (musique EP006).
+- **Production** : voix Nolan v3 inchangée (17 prises, 1 par réplique). Version mixte demandée (« aujourd'hui ») :
+  HD native 0–4,1 s (images 1–100), basse résolution ensuite.
+- **Résultat** : `EXPORTS/EP006/PIXELVIL_EP006_FINAL_MIXTE.mp4` — 63,1 s, −14,1 LUFS, −1,2 dBTP — **PUBLIABLE** ;
+  clôture : `state_after_EP006.json`, `village_after_EP006.blend`. Rapport : `HISTORY/EP006_REPORT.md`.

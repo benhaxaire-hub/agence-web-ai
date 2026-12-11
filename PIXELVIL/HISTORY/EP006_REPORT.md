@@ -1,7 +1,7 @@
 # EP006 — RAPPORT DE PRODUCTION
 
 **Titre** : « L'œuf éclot : c'est un bébé dragon ! (et le village lui construit un bar à sirops) »
-**Date** : 2026-12-11 · **Statut** : EN COURS (rendu mixte)
+**Date** : 2026-12-11 · **Statut** : TERMINÉ — PUBLIABLE (version mixte)
 **Données transmises par le créateur (captures du 2026-12-11)** :
 - commentaires sous l'EP005 « Le pont » (84 vues, 12 J'aime, 2 commentaires) :
   **userr_d69k « Un dragon » — 1 like** (« Premier commentaire ») → le plus liké ; Ethan.hct « Un bar » — 0 like ;
@@ -74,3 +74,34 @@ Voix officielle inchangée : Higgsfield « Nolan » `f6220329-670e-59b3-81c4-358
 `voice_style` officiel, `pitch_rate 2`, `speech_rate 40`, mp3. 17 répliques × **1 prise** (solde avant : 8,54
 crédits — une seule prise pour garder une réserve) ; 4 soumissions d'abord refusées par la limite de 6 tâches
 simultanées, soumises de nouveau ; aucune génération échouée. Sélection : `AUDIO/VOICES/EP006/voice_selection.json`.
+
+## 8. Fichiers générés et contrôle qualité
+- **Version livrée** : `EXPORTS/EP006/PIXELVIL_EP006_FINAL_MIXTE.mp4` (+ `.srt`) — 1080×1920, 63,1 s, −14,1 LUFS,
+  −1,2 dBTP, voix calée (écart max 0,00 s), continuité OK, éléments précédents conservés → **PUBLIABLE** (seul
+  avertissement : durée hors de la cible 75–80 s, choix volontaire). Planche de 20 images vérifiée (éclosion,
+  dragon, cartes, chutes, bar, vol, verre, cœur, question, appel final).
+- **Pourquoi « mixte »** : délai « aujourd'hui ». Images 1–100 (0–4,1 s : l'œuf qui tremble et l'éclosion) en HD
+  native (`frames_hd/`), images 101–1500 en basse résolution 360×640 (`frames/`) agrandies ×3 au montage
+  (`frames_mix/`, `edit_video.py --hd --frames-dir frames_mix`).
+- Rendu : basse résolution ≈ 4,5 s/image effective (2 rendus en parallèle) ; HD ≈ 34 s/image sur ces gros plans
+  (deux fois plus lent que l'EP005). Le premier lanceur (`run_mix.sh`) a été arrêté par la limite de 2 h des
+  tâches de fond : relancé avec `run_mix2.sh` (basse résolution 25–399 puis reprise HD), HD arrêtée à 19 h 10
+  (Paris) à l'image 100.
+- Clôture : `HISTORY/states/state_after_EP006.json`, `HISTORY/backups/village_after_EP006.blend`
+  (= `WORLD/village_backup.blend`).
+
+## 9. Problèmes et solutions
+| Problème | Solution |
+|---|---|
+| Supprimer l'œuf aurait cassé le contrôle de continuité (empreinte de maillage disparue) | La pièce `egg` est masquée, pas supprimée (`hide_part.py`) ; la coquille cassée est un nouveau bâtiment |
+| Bar d'abord testé à l'ouest du nid : caché par la forêt | Recherche d'une place dégagée → (2.2, −3.1), au sud du nid, visible en lacet 105° (test dans une copie) |
+| Boire au grand verre du comptoir aurait mis le dragon de dos | Champi lui apporte un grand verre (objet temporaire) devant lui |
+| Flamme d'éternuement invisible (petits cubes cachés par la tête) | Cône de flamme temporaire pointé vers l'avant |
+| Plusieurs places de Mofus dans l'eau ou dans le bar | Places recalculées (terre ferme, hors arbres, hors emprise du bar) |
+| Titre « COMMENT S'APPELLE LE DRAGON ? » trop large ; cartes qui chevauchaient des titres | « QUEL NOM POUR LUI ? » ; horaires et hauteur des cartes ajustés (test de montage avant le rendu) |
+| HD deux fois plus lente que prévu | Basse résolution de secours d'abord pour toute la vidéo, HD seulement sur l'accroche |
+
+## 10. Prochain épisode (EP007)
+Demander au créateur : le commentaire le plus liké sous l'EP006 (le **nom du dragon**), le nombre d'abonnés,
+les vues de l'EP006. Solde Higgsfield après l'EP006 : **4,38 crédits** (consulté le 2026-12-11) : l'EP006 a coûté 4,16 crédits pour
+17 prises → assez pour environ une voix d'épisode à 1 prise par réplique, sans marge → recharger bientôt.

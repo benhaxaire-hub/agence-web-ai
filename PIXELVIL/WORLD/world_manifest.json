@@ -78,7 +78,16 @@
     "MESH_bld_mystery_egg": "0d9ba8c90fd37a66e1fd68af",
     "MESH_bld_mystery_egg_egg": "58347946ddac0e4a48aa8ac2",
     "MESH_mofu_goutte_4_noeud": "bfb4d8cfb074edccc0e55266",
-    "MESH_mofu_feuille_4_noeud": "9ab645ba7b01b1c2ca466f70"
+    "MESH_mofu_feuille_4_noeud": "9ab645ba7b01b1c2ca466f70",
+    "MESH_bld_hatched_egg_shell": "301c429dc392f034257c33ba",
+    "MESH_bld_syrup_bar": "b21e32d916693336442654fb",
+    "MESH_bld_baby_dragon": "5b4ac5a6eff1d8b3435e5dab",
+    "MESH_bld_baby_dragon_wing_l": "7a0484f35af3060573d93dff",
+    "MESH_bld_baby_dragon_wing_r": "36d9f30e6a5cfc1d9d86e1f2",
+    "MESH_mofu_feuille_4_fleur": "ddbea4e8aa3ea029c098a905",
+    "MESH_mofu_flamme_1_aucun": "b98d18ef564c5f1cfacb1953",
+    "MESH_mofu_goutte_4_echarpe": "f7b8411da42b0cd68cc8b74d",
+    "MESH_mofu_goutte_4_aucun": "d00f072397d04ec10f985843"
   },
   "materials": {
     "PV_accessory_1": "289994c80edfc44d9f851f86",
@@ -155,7 +164,16 @@
     "PV_mofu_feuille_v4": "8ed1c45175732ddcbc54b64c",
     "PV_mofu_goutte_v4": "c38feecfcea097acc3e1b009",
     "PV_roof_red_dark": "2028fb1814672a63f5caed90",
-    "PV_window_glow": "b705f03dd9322f75e8333286"
+    "PV_window_glow": "b705f03dd9322f75e8333286",
+    "PV_dragon_belly": "3bfb616c59425dcf32b554e4",
+    "PV_dragon_green": "7daef200cca564ece38224bb",
+    "PV_dragon_spike": "3df6aa8b9f9c23e6f3b0c6d1",
+    "PV_dragon_wing": "f0d98e43e76cfff8d9a81114",
+    "PV_mofu_flamme_v1": "83e3930e8ee871688c281d01",
+    "PV_syrup_0": "bd90e589f86fa3742aba864a",
+    "PV_syrup_1": "3df6aa8b9f9c23e6f3b0c6d1",
+    "PV_syrup_2": "7daef200cca564ece38224bb",
+    "PV_syrup_3": "0e7da09d72e081ca8acd3780"
   },
   "history": [
     {
@@ -211,9 +229,15 @@
       "at": "2026-12-09T06:13:12+00:00",
       "meshes": 75,
       "materials": 75
+    },
+    {
+      "episode": "EP006",
+      "at": "2026-12-11T18:13:35+00:00",
+      "meshes": 84,
+      "materials": 84
     }
   ],
-  "village_blend_sha256": "8bc03720fda992b2244799bd4035f6620ee2c1f7516e33c7e95e17f6deda2301",
-  "village_state_sha256": "dcd1a0251080b21704c9ebf103a63dbc610030c1700443832f2d20642ff9db87",
-  "last_episode": "EP005"
+  "village_blend_sha256": "7fa76bedfe4c1a9cac18493ad9969c4bd6c78b03344b69f14547f3cb7fc6794e",
+  "village_state_sha256": "8f29551159c650938191a7f53c6935f28ed4f7ea0be8a29054c1f5cc2d64d7a0",
+  "last_episode": "EP006"
 }

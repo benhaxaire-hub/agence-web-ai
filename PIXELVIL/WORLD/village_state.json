@@ -2,8 +2,8 @@
   "schema_version": 1,
   "world_id": "pixelvil",
   "version": 17,
-  "last_validated_episode": "EP005",
-  "updated_at": "2026-12-11T14:31:14+00:00",
+  "last_validated_episode": "EP006",
+  "updated_at": "2026-12-11T18:13:34+00:00",
   "terrain": {
     "file": "WORLD/terrain_grid.json",
     "seed": 7,
@@ -4684,8 +4684,8 @@
     }
   ],
   "pending_vote": {
-    "asked_in": "EP005",
-    "question": "Devine ce qui va sortir de l'œuf : le commentaire le plus liké gagne !",
+    "asked_in": "EP006",
+    "question": "Donne un nom au bébé dragon : le commentaire le plus liké gagne !",
     "type": "libre",
     "options": [],
     "also_asked": "Abonne-toi : au prochain épisode, c'est toi qui tombes du ciel !",
@@ -4721,6 +4721,12 @@
       "title": "Tout le monde finit le pont... et de l'autre côté, un œuf géant !",
       "video_verdict": "PUBLIABLE",
       "closed_at": "2026-12-09T06:13:11+00:00"
+    },
+    {
+      "episode": "EP006",
+      "title": "L'œuf éclot : c'est un bébé dragon ! (et le village lui construit un bar à sirops)",
+      "video_verdict": "PUBLIABLE",
+      "closed_at": "2026-12-11T18:13:34+00:00"
     }
   ],
   "vote_history": [
@@ -4782,6 +4788,22 @@
             "likes": 2
           }
         ]
+      }
+    },
+    {
+      "asked_in": "EP005",
+      "question": "Devine ce qui va sortir de l'œuf : le commentaire le plus liké gagne !",
+      "type": "libre",
+      "options": [],
+      "also_asked": "Abonne-toi : au prochain épisode, c'est toi qui tombes du ciel !",
+      "status": "résolu",
+      "resolved_in": "EP006",
+      "winning_comment": {
+        "author": "userr_d69k",
+        "text": "Un dragon",
+        "likes": 1,
+        "badge": "Premier commentaire",
+        "source": "capture TikTok du 2026-12-11 (IMG_0505), commentaires sous l'EP005 « Le pont »"
       }
     }
   ]

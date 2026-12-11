@@ -237,32 +237,35 @@ plafonnée à 89 s.
 
 ## 14. État actuel du projet
 
-- **Monde** : 280 éléments de nature, 8 bâtiments (`bld_0001` maison abandonnée ; `bld_0002` + `bld_0003` parc
-  aquatique TERMINÉ ; `bld_0004` + `bld_0005` champ d'Assya TERMINÉ ; `bld_0006` + `bld_0007` pont de la rivière
-  TERMINÉ ; `bld_0008` **œuf mystère** sur l'autre rive, PAS ENCORE ÉCLOS), 29 Mofus (5 fondateurs + « Abonné n°1 »
-  à « Abonné n°24 »), terrains A/C libres, B construit. Dernière version validée :
-  `HISTORY/backups/village_after_EP005.blend` = `WORLD/village_backup.blend` (2026-12-09).
-- **EP001**, **EP002** (HD), **EP003** (mixte), **EP004** (mixte), **EP005** (HD complète) : TERMINÉS, PUBLIABLES.
-- **Statistiques** : EP003 13,6 K vues ; EP004 ≈ 70 vues, 0 abonné (selon le créateur) ; TikTok Studio 7 j
-  (2026-12-08) : 12 K vues, 24 followers nets. Cause la plus probable de l'EP004 : règle officielle TikTok sur
-  le fil Pour toi (contenu qui incite à s'abonner en échange de quelque chose) — non confirmée (demander au
-  créateur si l'EP004 est « non éligible au fil Pour toi » dans TikTok Studio). Le créateur a CHOISI de garder
-  la promesse « abonne-toi = ton Mofu » (2026-12-08). Voir `HISTORY/EP005_REPORT.md` § 1.
-- **Règles d'histoire** : caisse du village (1 nouveau Mofu = 1 pièce, jauge sans chiffre) ; sans assez de pièces,
-  les Mofus peuvent finir un petit chantier ensemble (EP005) ; les nouveaux Mofus tombent du ciel.
-- **Suite promise (EP005)** : ce qui sort de l'œuf = le commentaire le plus liké sous l'EP005 → éclosion =
-  NOUVEAU type (ne jamais modifier `mystery_egg`).
-- **Son** : `sfx_gain {"coin": 0.15}` (pièces plus douces, demande du créateur) — à garder.
-- **Voix** : Nolan (Higgsfield) réglage v3 (§ 9). Solde Higgsfield après EP005 ≈ 11 crédits (≈ 10 par épisode).
-- **Abonnés** : 24 au 2026-12-08, pseudos inconnus (`owner: null`).
-- **Durée de rendu** : HD ≈ 14–18 s/image (≈ 6–7 h pour 64 s) ; le rendu reprend seul après une interruption
-  (relancer la même commande). Lancer le rendu HD au moins 8 h avant l'heure de publication.
+- **Monde** : 280 éléments de nature, 11 bâtiments (`bld_0001` maison abandonnée ; `bld_0002` + `bld_0003` parc
+  aquatique TERMINÉ ; `bld_0004` + `bld_0005` champ d'Assya TERMINÉ ; `bld_0006` + `bld_0007` pont TERMINÉ ;
+  `bld_0008` nid de l'œuf — ÉCLOS, pièce `egg` masquée ; `bld_0009` coquille cassée dans le nid ; `bld_0010` bar à
+  sirops (2.2, −3.1) ; `bld_0011` **bébé dragon** (4.0, −2.55), PAS ENCORE DE NOM), 33 Mofus (5 fondateurs +
+  « Abonné n°1 » à « Abonné n°28 »), terrains A/C libres, B construit. Dernière version validée :
+  `HISTORY/backups/village_after_EP006.blend` = `WORLD/village_backup.blend` (2026-12-11).
+- **EP001**, **EP002** (HD), **EP003** (mixte), **EP004** (mixte), **EP005** (HD), **EP006** (mixte, HD 0–4,1 s) :
+  TERMINÉS, PUBLIABLES.
+- **Statistiques** (captures du 2026-12-11) : EP001 579, EP002 547, **EP003 13,6 K**, EP004 93, EP005 84 vues ;
+  28 followers, 123 J'aime. EP003 (accroche = événement, promesse d'abonnement seulement à la fin) contre
+  EP004/EP005 (accroche « TU T'ABONNES... TU APPARAIS ICI ! ») → depuis l'EP006 : accroche = l'événement dès
+  l'image 1, promesse seulement à la fin (choix du créateur « Dragon et bar », 2026-12-11).
+- **Règles d'histoire** : caisse du village (1 nouveau Mofu = 1 pièce, jauge sans chiffre) ; les nouveaux Mofus
+  tombent du ciel ; un « bar » demandé = bar à SIROPS (village familial).
+- **Suite promise (EP006)** : le NOM du bébé dragon = commentaire le plus liké sous l'EP006.
+- **Outils** : `hide_part.py` masque une pièce d'un bâtiment sans la supprimer (la suppression casserait le
+  contrôle d'empreintes).
+- **Son** : `sfx_gain {"coin": 0.15}` — à garder.
+- **Voix** : Nolan (Higgsfield) réglage v3 (§ 9). Solde Higgsfield après EP006 : 4,38 crédits (≈ 0,25 par prise).
+- **Durée de rendu** : HD ≈ 14–34 s/image selon le plan ; basse résolution ≈ 4,5 s/image (2 en parallèle).
+  Les tâches de fond s'arrêtent après 2 h : relancer (reprise automatique). Version mixte = basse résolution
+  partout d'abord, puis HD sur l'accroche.
 
 ## 15. ÉTAT ACTUEL & PROCHAINE TÂCHE
 
-**À faire par le propriétaire** : publier `EXPORTS/EP005/PIXELVIL_EP005_FINAL_HD.mp4` (description :
-`EPISODES/EP005/tiktok_description.txt`), épingler « Devine ce qui va sortir de l'œuf 👇 », répondre aux
-commentaires ; vérifier dans TikTok Studio l'éligibilité au fil Pour toi.
+**À faire par le propriétaire** : publier `EXPORTS/EP006/PIXELVIL_EP006_FINAL_MIXTE.mp4` (description :
+`EPISODES/EP006/tiktok_description.txt`), épingler « Quel nom pour le bébé dragon ? 👇 », répondre aux
+commentaires ; recharger les crédits Higgsfield.
 
-**Prochaine tâche (EP006)** : recevoir le commentaire le plus liké (ce qui sort de l'œuf), le nombre d'abonnés et
-les stats → modèle d'éclosion (nouveau type), accueillir les nouveaux Mofus. `PRODUCTION_GUIDE.md` étapes 2 à 11.
+**Prochaine tâche (EP007)** : recevoir le commentaire le plus liké sous l'EP006 (nom du dragon), le nombre
+d'abonnés et les vues → baptême du dragon (changement autorisé : `name`/statut de `bld_0011`), accueillir les
+nouveaux Mofus. `PRODUCTION_GUIDE.md` étapes 2 à 11.
