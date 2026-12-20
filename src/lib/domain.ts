@@ -123,6 +123,30 @@ export function slugify(s: string) {
     .replace(/^-|-$/g, "");
 }
 
+const SMALL_WORDS = new Set(["le", "la", "les", "de", "du", "des", "sur", "sous", "en", "et", "aux", "au", "lès", "l", "d"]);
+
+/** « SAINT-ROMAIN-DE-COLBOSC » (SIRENE, en capitales) → « Saint-Romain-de-Colbosc ». */
+export function cityLabel(city: string | null | undefined): string {
+  if (!city) return "";
+  let first = true;
+  return city
+    .toLowerCase()
+    .split(/([\s\-'’]+)/)
+    .map((part) => {
+      if (!part || /^[\s\-'’]+$/.test(part)) return part;
+      const out = !first && SMALL_WORDS.has(part) ? part : part.charAt(0).toUpperCase() + part.slice(1);
+      first = false;
+      return out;
+    })
+    .join("");
+}
+
+/** « MOREL CONSTRUCTION (MOREL CONSTRUCTION) » → « MOREL CONSTRUCTION » (enseigne identique à la dénomination). */
+export function displayName(name: string): string {
+  const m = name.match(/^(.*?)\s*\((.*)\)\s*$/);
+  return m && slugify(m[1]) === slugify(m[2]) ? m[1].trim() : name.trim();
+}
+
 /** Clé de dédoublonnage : SIREN si connu, sinon nom normalisé + code postal. */
 export function dedupeKey(p: { siren?: string | null; name: string; postcode?: string | null }) {
   if (p.siren) return `siren:${p.siren}`;

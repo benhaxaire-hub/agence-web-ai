@@ -2,7 +2,7 @@ import "server-only";
 import { appUrl } from "../env";
 import crypto from "node:crypto";
 import { batch, get, parseJson, run } from "../db";
-import { tradeByKey } from "../domain";
+import { cityLabel, displayName, tradeByKey } from "../domain";
 import { getSettings } from "../settings";
 import { designFor, ICONS, type Design } from "./designer";
 
@@ -38,7 +38,7 @@ const telHref = (p: string) => `tel:${p.replace(/[^\d+]/g, "")}`;
 export function contentFromProspect(p: Record<string, unknown>): { content: SiteContent; missing: string[] } {
   const trade = tradeByKey(p.trade as string);
   const missing: string[] = [];
-  const city = (p.city as string) || "";
+  const city = cityLabel(p.city as string);
   if (!city) missing.push("Ville de l'entreprise");
   if (!p.phone) missing.push("Téléphone (aucun numéro public vérifié)");
   if (!p.email) missing.push("E-mail de contact (formulaire utilisé à la place)");
@@ -50,7 +50,7 @@ export function contentFromProspect(p: Record<string, unknown>): { content: Site
   return {
     missing,
     content: {
-      businessName: String(p.name),
+      businessName: displayName(String(p.name)),
       tradeLabel: trade?.label ?? "Artisan",
       city,
       postcode: (p.postcode as string) || undefined,

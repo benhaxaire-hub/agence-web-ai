@@ -22,3 +22,7 @@
 | D18 | **Netlify Free + Turso** remplace Render comme cible gratuite | Usage commercial autorisé, pas de veille d'1 min, import GitHub sans clé API ; client libSQL « web » (sans binaire natif) | Render (veille, l'utilisateur n'a pas de clé), Koyeb (carte bancaire exigée depuis 2026) |
 | D19 | **Secrets dérivés** (HMAC du jeton de base) si `SESSION_SECRET`/`CRON_SECRET` absents ; `APP_URL` lu depuis `URL` (Netlify) | 3 variables à saisir au lieu de 6 ; secrets propres à l'installation | Saisie manuelle de secrets aléatoires |
 | D20 | **Budget temps serverless** (7 s par exécution de file, délais réseau ≤ 6 s) + fonction planifiée Netlify toutes les 15 min | Limite ~10 s des fonctions gratuites | Fonctions d'arrière-plan (payantes) |
+
+## 2026-12-20 — Liens absolus réécrits à l'affichage
+Les démos et brouillons d'e-mails peuvent être générés ailleurs qu'en production (poste local, nuit de travail autonome). Plutôt que de stocker un gabarit, on réécrit à l'affichage `…/demo/<jeton>` et `…/api/contact/<jeton>` vers l'adresse publique actuelle (`rebaseAppUrls`, lien relatif dans `/demo/[token]` pour respecter la CSP `form-action 'self'`). Compatible avec les données déjà en base.
+

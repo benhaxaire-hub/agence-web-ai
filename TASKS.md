@@ -1,6 +1,8 @@
 # Tâches restantes (par priorité)
 
 ## Nécessite l'utilisateur
+- [ ] **Priorité argent** : 24 démos prêtes en base → déployer (Netlify), valider les démos, trouver le numéro (PagesJaunes/Google Maps), appeler. Voir `PLAN_ARGENT.md`.
+- [ ] Statut pour facturer (micro-entreprise, inscription gratuite sur formalites.entreprise.gouv.fr) puis Paramètres > Votre entreprise.
 - [ ] Importer le dépôt sur Netlify : `DEPLOY_NETLIFY.md` (jeton Turso + 3 variables).
 - [ ] Vérifier sur Netlify : /api/health, recherche réelle SIRENE + OSM, fonction planifiée `agents`.
 - [ ] Passer le dépôt GitHub en privé.
@@ -8,6 +10,7 @@
 - [ ] Optionnel : clé `ANTHROPIC_API_KEY` + activer l'IA (budget par défaut 5 $/mois).
 
 ## Technique
+- [ ] Seuil de qualification : sans OSM le score plafonne à 53 (< 55) → revoir le barème quand OSM est indisponible.
 - [ ] Tester Overpass (OSM) depuis l'hébergement final (téléphones/sites publics → meilleur scoring).
 - [ ] Envoi SMTP optionnel (Brevo/Resend) derrière l'autorisation existante (`approved` → `sent`).
 - [ ] Sauvegardes : export Turso régulier (`turso db shell agence .dump`).

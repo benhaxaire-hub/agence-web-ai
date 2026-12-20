@@ -1,4 +1,4 @@
-# État du projet — 2026-12-01
+# État du projet — 2026-12-20
 
 ## Phases
 | Phase | État |
@@ -22,6 +22,13 @@
 - Migration libSQL (async) : E2E 8/8 OK en mode fichier, suppression OK, lint « promesses oubliées » OK. 
 - **Turso réel testé** : E2E 8/8 contre `agence-benhxr` avec secrets dérivés (sans SESSION_SECRET/CRON_SECRET/APP_URL) ; données de test effacées ensuite.
 - Code sur GitHub : `benhaxaire-hub/agence-web-ai` (branche `main`, dépôt public → à passer en privé).
+
+## Nuit du 2026-12-20 (travail autonome, rien envoyé, rien dépensé)
+- Base Turso `agence` remplie en réel : 219 prospects SIRENE (10 métiers, rayon 30 km du Havre), 24 démos générées (v2) et toutes `qa_passed` (score QA 83–94).
+- 29 audits restés en file : quota journalier du prospecteur (200) atteint → s'exécutent au prochain passage.
+- Aucun prospect n'atteint 55 (seuil « qualifié ») : sans OSM, pas de téléphone/site → max 53. Cibles choisies à la main : PME locales récentes ou avec salariés, hors grands groupes/franchises.
+- Correctifs : liens démo/formulaire réécrits vers l'adresse publique (`rebaseAppUrls`) ; villes SIRENE en casse normale, enseigne dupliquée retirée (`cityLabel`, `displayName`).
+- Rien n'a été approuvé, envoyé ni publié : les 24 démos attendent la validation humaine (Projets → « À valider »).
 
 ## Non vérifié / limites connues
 - Overpass (OSM) et appels IA réels : non testés ici (réseau bloqué / pas de clé).

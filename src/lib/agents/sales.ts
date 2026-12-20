@@ -1,7 +1,7 @@
 import "server-only";
 import { appUrl } from "../env";
 import { all, get, log, parseJson, run } from "../db";
-import { tradeByKey, type Offer } from "../domain";
+import { cityLabel, displayName, tradeByKey, type Offer } from "../domain";
 import { getSettings } from "../settings";
 import { aiAvailable, complete } from "../ai";
 import type { WebAudit } from "./web-audit";
@@ -32,6 +32,7 @@ function findings(p: Record<string, unknown>): string[] {
 export async function templateEmail(p: Record<string, unknown>, demoUrl: string | null) {
   const s = await getSettings();
   const trade = tradeByKey(p.trade as string)?.label.toLowerCase() ?? "artisan";
+  p = { ...p, name: displayName(String(p.name)), city: cityLabel(p.city as string) || null };
   const f = findings(p);
   const sender = s.company.legalName || s.agencyName;
   const subject = `${p.name} : une proposition de site internet${p.city ? ` à ${p.city}` : ""}`;

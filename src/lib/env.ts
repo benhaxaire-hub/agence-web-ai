@@ -18,6 +18,18 @@ export function appUrl(): string {
   return (process.env.APP_URL || process.env.URL || process.env.RENDER_EXTERNAL_URL || "http://localhost:3000").replace(/\/$/, "");
 }
 
+/**
+ * Brouillons d'e-mails et HTML des démos contiennent des liens absolus (démo, formulaire) calculés
+ * au moment de leur création, parfois depuis une autre adresse (poste local, préproduction).
+ * À l'affichage, on les réécrit vers l'adresse publique actuelle (`base` vide = lien relatif).
+ */
+export function rebaseAppUrls(text: string, base: string = appUrl()): string {
+  return text.replace(
+    /https?:\/\/[^\s"'<>/]+\/(demo|api\/contact)\/([A-Za-z0-9_-]+)/g,
+    (_m, kind: string, token: string) => `${base}/${kind}/${token}`,
+  );
+}
+
 /** Hébergement serverless (Netlify/AWS Lambda) : requêtes coupées vers 10 s → on travaille par tranches. */
 export const SERVERLESS = !!(process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME);
 export const timeBudgetMs = () => Number(process.env.TIME_BUDGET_MS) || (SERVERLESS ? 7000 : 0);
