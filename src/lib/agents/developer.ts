@@ -27,6 +27,7 @@ export interface SiteContent {
   intro?: string; // texte fourni/validé par le client (sinon phrase neutre)
   photos: string[]; // URLs fournies par le client uniquement
   legal: { publisher?: string; host?: string; director?: string };
+  edited?: boolean; // contenu modifié à la main (formulaire du projet) : jamais écrasé par une régénération
 }
 
 const esc = (s: unknown) =>
@@ -62,7 +63,8 @@ export function contentFromProspect(p: Record<string, unknown>): { content: Site
       services: (trade?.services ?? ["Prestation principale"]).map((t) => ({ title: t, toConfirm: true })),
       zone: city ? `${city} et ses environs` : "",
       photos: [],
-      legal: {},
+      // Éditeur = dénomination légale SIRENE (le nom affiché est seulement mis en forme).
+      legal: displayName(String(p.name)) !== String(p.name).trim() ? { publisher: String(p.name).trim() } : {},
     },
   };
 }
@@ -233,8 +235,12 @@ export async function generateSite(prospectId: number, override?: { design?: Par
     prospectId,
   );
   const fresh = contentFromProspect(p);
-  // On conserve les modifications manuelles déjà faites sur le contenu.
-  const content: SiteContent = { ...fresh.content, ...parseJson<Partial<SiteContent>>(existing?.content, {}), ...override?.content };
+  // Contenu modifié à la main : conservé tel quel. Sinon, les champs déduits du prospect sont recalculés
+  // (corrections de mise en forme du nom, de la ville, nouveau téléphone vérifié…).
+  const stored = parseJson<Partial<SiteContent>>(existing?.content, {});
+  const content: SiteContent = stored.edited
+    ? { ...fresh.content, ...stored, ...override?.content }
+    : { ...stored, ...fresh.content, ...override?.content };
   const design: Design = { ...designFor(p.trade as string), ...parseJson<Partial<Design>>(existing?.design, {}), ...override?.design };
   const token = existing?.token ?? crypto.randomBytes(12).toString("base64url");
   const html = renderSite(content, design, { demo: true, agencyName: s.agencyName, formEndpoint: `${appUrl()}/api/contact/${token}` });

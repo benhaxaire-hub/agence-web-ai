@@ -52,13 +52,14 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
           <div className="grid gap-2 sm:grid-cols-2">
             <label>Raison sociale / nom<input name="legalName" defaultValue={s.company.legalName} /></label>
             <label>Statut juridique<input name="status" defaultValue={s.company.status} placeholder="ex : micro-entreprise" /></label>
-            <label>SIRET<input name="siret" inputMode="numeric" defaultValue={s.company.siret} /></label>
+            <label>SIREN<input name="siren" inputMode="numeric" defaultValue={s.company.siren} placeholder="9 chiffres" /></label>
+            <label>SIRET<input name="siret" inputMode="numeric" defaultValue={s.company.siret} placeholder="14 chiffres (avis de situation INSEE)" /></label>
             <label>Adresse<input name="address" defaultValue={s.company.address} /></label>
             <label>E-mail<input name="email" type="email" defaultValue={s.company.email} /></label>
             <label>Téléphone<input name="phone" type="tel" defaultValue={s.company.phone} /></label>
             <label>Régime de TVA<select name="vatMode" defaultValue={s.company.vatMode}><option value="franchise">Franchise en base (pas de TVA facturée)</option><option value="normal">TVA facturée</option></select></label>
             <label>Taux de TVA (%)<input name="vatRate" type="number" step="0.1" defaultValue={s.company.vatRate} /></label>
-            <label className="sm:col-span-2">Mentions légales du devis (à valider avec votre comptable — jamais générées automatiquement)<textarea name="legalMentions" rows={4} defaultValue={s.company.legalMentions} /></label>
+            <label className="sm:col-span-2">Autres mentions du devis (à valider avec votre comptable ; « TVA non applicable, art. 293 B du CGI » est ajoutée automatiquement en franchise)<textarea name="legalMentions" rows={4} defaultValue={s.company.legalMentions} /></label>
           </div>
         </Card>
 

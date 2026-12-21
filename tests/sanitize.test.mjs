@@ -26,3 +26,42 @@ test("isNonDiffusible : détecte la diffusion partielle SIRENE", () => {
 test("finiteArgs : NaN/±Infinity → null, le reste inchangé", () => {
   assert.deepEqual(finiteArgs([1, NaN, Infinity, -Infinity, "a", null, 0, 2.5]), [1, null, null, null, "a", null, 0, 2.5]);
 });
+
+import { displayName, cityLabel } from "../src/lib/domain.ts";
+
+test("displayName : nom commercial lisible, jamais inventé", () => {
+  assert.equal(displayName("SAS ENTREPRISE RITZ"), "Entreprise Ritz");
+  assert.equal(displayName("CYRIL SEVENO (CYRIL SEVENO ELECTRICITE)"), "Cyril Seveno Électricité");
+  assert.equal(displayName("LE HAVRE RENOVATION (TECHNITOIT)"), "Technitoit");
+  assert.equal(displayName("ALL RENOV 76"), "All Renov 76");
+  assert.equal(displayName("SARL BTP DE LA COTE"), "BTP de la Cote");
+  assert.equal(displayName("Plomberie Dupont"), "Plomberie Dupont");
+  assert.equal(displayName("JEAN DUPONT (JEAN DUPONT)"), "Jean Dupont");
+  assert.equal(displayName("SAS"), "SAS");
+  assert.equal(displayName("LES COMPAGNONS DE L'ENVIRONNEMENT (LCE)"), "LCE");
+  assert.equal(displayName("MATER'S GARAGE"), "Mater's Garage");
+  assert.equal(displayName("LES PAYSAGES D'ALBATRE"), "Les Paysages d'Albatre");
+  assert.equal(displayName("CONTROLE LOCATION (C.L.I.M.M)"), "C.L.I.M.M");
+  assert.equal(displayName("NMA BUILDING"), "NMA Building");
+  assert.equal(displayName("R&L PAYSAGES"), "R&L Paysages");
+  assert.equal(cityLabel("DIVES-SUR-MER"), "Dives-sur-Mer");
+});
+
+import { senderName } from "../src/lib/domain.ts";
+
+test("senderName : suffixe EI retiré à l'oral, repli sur le nom de l'agence", () => {
+  assert.equal(senderName({ agencyName: "AGENCE", company: { legalName: "Jean DUPONT EI" } }), "Jean DUPONT");
+  assert.equal(senderName({ agencyName: "AGENCE", company: { legalName: "Jean DUPONT (EI)" } }), "Jean DUPONT");
+  assert.equal(senderName({ agencyName: "AGENCE", company: { legalName: "" } }), "AGENCE");
+  assert.equal(senderName({ agencyName: "AGENCE", company: { legalName: "LEI SAS" } }), "LEI SAS");
+});
+
+import { recommendedOffers, DEFAULT_SETTINGS } from "../src/lib/domain.ts";
+
+test("recommendedOffers : vitrine si salariés, one-page sinon, maintenance toujours", () => {
+  const keys = (b) => recommendedOffers(b, DEFAULT_SETTINGS.offers).map((o) => o.key);
+  assert.deepEqual(keys("03"), ["vitrine", "maintenance"]);
+  assert.deepEqual(keys("00"), ["onepage", "maintenance"]);
+  assert.deepEqual(keys(null), ["onepage", "maintenance"]);
+  assert.deepEqual(keys("NN"), ["onepage", "maintenance"]);
+});

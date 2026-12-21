@@ -32,10 +32,11 @@ step("prospect sans téléphone + démo");
 await page.goto(`${app}/calls`);
 const card = () => page.locator("section", { hasText: name });
 await card().waitFor();
-assert.ok(await card().getByText("Saint-Romain-de-Colbosc").isVisible(), "ville en casse normale");
+assert.ok(await card().getByText("Couvreur · Saint-Romain-de-Colbosc").isVisible(), "ville en casse normale");
+assert.match(await card().locator("p", { hasText: "Bonjour, je suis bien chez" }).innerText(), /Test Appel \d+.*couvreur à Saint-Romain-de-Colbosc.*Formule conseillée : Site one-page 249,00\s€ \+ Maintenance mensuelle 39,00\s€\/mois/s);
 assert.match(await card().getByRole("link", { name: "PagesJaunes" }).getAttribute("href"), /pagesjaunes\.fr/);
 assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, "débordement mobile");
-step("carte : recherche du numéro proposée, pas de débordement mobile");
+step("carte : pitch personnalisé + formule conseillée, recherche du numéro, pas de débordement mobile");
 
 await card().locator("input[name=phone]").fill("02 35 11 22 33");
 await card().locator("input[name=source]").fill("PagesJaunes");
@@ -49,6 +50,17 @@ await card().getByRole("button", { name: "Valider la démo" }).click();
 await card().getByRole("link", { name: "SMS avec la démo" }).waitFor();
 assert.match(decodeURIComponent(await card().getByRole("link", { name: "SMS avec la démo" }).getAttribute("href")), /^sms:0235112233\?&body=.*\/demo\/[\w-]+/);
 step("validation humaine → SMS prérempli avec le lien de démo");
+
+await card().getByRole("button", { name: "Préparer le devis" }).click();
+await page.waitForURL(/\/quotes\/\d+$/);
+const quote = await page.locator("article").innerText();
+assert.match(quote, /Site one-page/);
+assert.match(quote, /Maintenance mensuelle/);
+assert.match(quote, /TVA non applicable, art\. 293 B du CGI/);
+assert.match(quote, /SIRET : à compléter/);
+assert.match(quote, /BROUILLON — NON VALABLE/);
+step("devis en un clic : formule conseillée, mention de franchise de TVA, brouillon tant que l'entreprise est incomplète");
+await page.goto(`${app}/calls`);
 
 await card().getByRole("button", { name: "Appelé" }).click();
 await card().getByText("Contacté").waitFor();

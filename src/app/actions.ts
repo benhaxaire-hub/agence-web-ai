@@ -203,6 +203,7 @@ export async function editSite(f: FormData) {
     services: services.length ? services : c.services,
     photos,
     legal: { director: str(f, "director") ?? undefined, host: str(f, "host") ?? undefined, publisher: str(f, "publisher") ?? undefined },
+    edited: true,
   };
   const design: Partial<Design> = { ...parseJson<Partial<Design>>(site.design, {}) };
   const tpl = str(f, "template");
@@ -360,7 +361,8 @@ export async function saveSettingsAction(f: FormData) {
   const newPrice = Number(f.get("new_offer_price"));
   if (newLabel && newPrice > 0) s.offers.push({ key: `o${Date.now()}`, label: newLabel, price: newPrice, recurring: f.get("new_offer_recurring") === "on" });
   s.company = {
-    legalName: str(f, "legalName") ?? "", status: str(f, "status") ?? "", siret: str(f, "siret") ?? "",
+    legalName: str(f, "legalName") ?? "", status: str(f, "status") ?? "",
+    siren: (str(f, "siren") ?? "").replace(/\s/g, ""), siret: (str(f, "siret") ?? "").replace(/\s/g, ""),
     address: str(f, "address") ?? "", email: str(f, "email") ?? "", phone: str(f, "phone") ?? "",
     vatMode: f.get("vatMode") === "normal" ? "normal" : "franchise", vatRate: num(f, "vatRate") || 20,
     legalMentions: str(f, "legalMentions") ?? "",

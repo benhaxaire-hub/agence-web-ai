@@ -59,6 +59,7 @@ export interface Settings {
   company: {
     legalName: string;
     status: string; // ex : micro-entreprise, SASU…
+    siren: string; // connu dès l'immatriculation ; SIRET = SIREN + NIC de l'établissement
     siret: string;
     address: string;
     email: string;
@@ -96,6 +97,7 @@ export const DEFAULT_SETTINGS: Settings = {
   company: {
     legalName: "",
     status: "",
+    siren: "",
     siret: "",
     address: "",
     email: "",
@@ -142,9 +144,57 @@ export function cityLabel(city: string | null | undefined): string {
 }
 
 /** « MOREL CONSTRUCTION (MOREL CONSTRUCTION) » → « MOREL CONSTRUCTION » (enseigne identique à la dénomination). */
+const LEGAL_FORM = /^(SARL|SAS|SASU|EURL|EIRL|EI|SA|SNC|SCOP|ETS|ETABLISSEMENTS?)\.?\s+/i;
+// Mots courants des noms SIRENE (écrits sans accents en majuscules) : on rétablit l'accent à l'affichage.
+const ACCENTED: Record<string, string> = {
+  electricite: "électricité", electricien: "électricien", electrique: "électrique", renovation: "rénovation",
+  renovations: "rénovations", batiment: "bâtiment", batiments: "bâtiments", decoration: "décoration",
+  ebenisterie: "ébénisterie", etancheite: "étanchéité", energie: "énergie", energies: "énergies",
+  energetique: "énergétique", depannage: "dépannage", securite: "sécurité", proprete: "propreté",
+  creation: "création", creations: "créations", interieur: "intérieur", interieurs: "intérieurs",
+  exterieur: "extérieur", amenagement: "aménagement", amenagements: "aménagements", elagage: "élagage",
+  metallerie: "métallerie", facade: "façade", facades: "façades", general: "général", generale: "générale",
+  generales: "générales", menage: "ménage", mecanique: "mécanique", freres: "frères", pere: "père",
+  reparation: "réparation", reparations: "réparations", equipement: "équipement", equipements: "équipements",
+  ecologique: "écologique", maconnerie: "maçonnerie", macon: "maçon", platrerie: "plâtrerie", chaumiere: "chaumière",
+};
+const COMMON_SHORT = new Set([
+  "all", "bat", "pro", "eco", "art", "top", "sol", "net", "mer", "bel", "bon", "max",
+  "le", "la", "les", "de", "du", "des", "et", "aux", "au", "ta", "ma", "mon", "ton", "sa", "son", "sur",
+]);
+
+/** Mise en forme d'un mot écrit tout en majuscules (sigles conservés : BTP, NMA, C.L.I.M.M, 2EIS…). */
+function wordCase(w: string, first: boolean, afterApostrophe: boolean, elided: boolean): string {
+  if (!/[A-Z]/.test(w) || /[a-z]/.test(w)) return w;
+  const low = w.toLowerCase();
+  if (afterApostrophe && w.length === 1) return low; // MATER'S → Mater's
+  if (!first && SMALL_WORDS.has(low) && (w.length > 1 || elided)) return low; // de la, d'Albâtre
+  if (/[.\d]/.test(w) || (w.length <= 3 && !COMMON_SHORT.has(low)) || !/[AEIOUY]/.test(w)) return w;
+  const base = ACCENTED[low] ?? low;
+  return base.charAt(0).toUpperCase() + base.slice(1);
+}
+
+/**
+ * Nom commercial lisible à partir du nom SIRENE (affichage seulement ; le nom légal reste en base) :
+ * enseigne entre parenthèses préférée, forme juridique en tête retirée, MAJUSCULES mises en casse normale.
+ */
 export function displayName(name: string): string {
-  const m = name.match(/^(.*?)\s*\((.*)\)\s*$/);
-  return m && slugify(m[1]) === slugify(m[2]) ? m[1].trim() : name.trim();
+  const raw = name.trim();
+  const m = raw.match(/^(.*?)\s*\((.*)\)\s*$/);
+  let n = m ? (m[2].trim() || m[1].trim()) : raw;
+  const stripped = n.replace(LEGAL_FORM, "").trim();
+  if (stripped) n = stripped;
+  if (/[a-z]/.test(n) || LEGAL_FORM.test(`${n} `)) return n; // casse déjà choisie par l'entreprise / forme seule
+  let first = true;
+  const parts = n.split(/([\s\-'’&/]+)/);
+  return parts
+    .map((part, i) => {
+      if (!part || /^[\s\-'’&/]+$/.test(part)) return part;
+      const out = wordCase(part, first, i > 0 && /['’]$/.test(parts[i - 1]), /^['’]/.test(parts[i + 1] ?? ""));
+      first = false;
+      return out;
+    })
+    .join("");
 }
 
 /** Clé de dédoublonnage : SIREN si connu, sinon nom normalisé + code postal. */
@@ -207,3 +257,21 @@ export const ADMIN_STEPS: [key: string, label: string, help: string][] = [
   ["bank", "Compte bancaire pour l'activité", "Dédié obligatoire si le CA dépasse 10 000 € deux années civiles de suite"],
   ["insurance", "Assurance RC Pro", "Non obligatoire pour cette activité, recommandée"],
 ];
+
+/** Mention imposée par le régime de franchise en base de TVA (art. 293 B du CGI). */
+export const VAT_FRANCHISE_MENTION = "TVA non applicable, art. 293 B du CGI";
+
+/** Nom à l'oral et en signature : dénomination sans le suffixe « EI » (gardé sur devis et factures). */
+export function senderName(s: Pick<Settings, "agencyName" | "company">): string {
+  return (s.company.legalName || "").replace(/\s*\(?\b(EI|EIRL)\)?\s*$/i, "").trim() || s.agencyName;
+}
+
+/**
+ * Formule conseillée pour l'appel (règle fixe, modifiable) : entreprise avec salariés (tranche SIRENE ≥ 01)
+ * → site vitrine ; sinon → one-page. La maintenance mensuelle est toujours proposée en complément.
+ */
+export function recommendedOffers(staffBand: string | null | undefined, offers: Offer[]): Offer[] {
+  const employs = !!staffBand && /^\d\d$/.test(staffBand) && staffBand !== "00";
+  const main = offers.find((o) => o.key === (employs ? "vitrine" : "onepage")) ?? offers.find((o) => !o.recurring);
+  return [main, offers.find((o) => o.recurring)].filter((o): o is Offer => !!o);
+}

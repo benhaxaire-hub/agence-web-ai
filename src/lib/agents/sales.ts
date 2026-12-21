@@ -1,7 +1,7 @@
 import "server-only";
 import { appUrl } from "../env";
 import { all, get, log, parseJson, run } from "../db";
-import { cityLabel, displayName, tradeByKey, type Offer } from "../domain";
+import { cityLabel, displayName, senderName, tradeByKey, type Offer } from "../domain";
 import { getSettings } from "../settings";
 import { aiAvailable, complete } from "../ai";
 import type { WebAudit } from "./web-audit";
@@ -34,7 +34,7 @@ export async function templateEmail(p: Record<string, unknown>, demoUrl: string 
   const trade = tradeByKey(p.trade as string)?.label.toLowerCase() ?? "artisan";
   p = { ...p, name: displayName(String(p.name)), city: cityLabel(p.city as string) || null };
   const f = findings(p);
-  const sender = s.company.legalName || s.agencyName;
+  const sender = senderName(s);
   const subject = `${p.name} : une proposition de site internet${p.city ? ` à ${p.city}` : ""}`;
   const body = [
     "Bonjour,",
@@ -68,7 +68,7 @@ export async function draftEmail(prospectId: number, kind: "initial" | "followup
   let { subject, body } = await templateEmail(p, demoUrl);
   if (kind === "followup") {
     subject = `Re: ${subject}`;
-    body = `Bonjour,\n\nJe me permets de revenir vers vous au sujet de ma proposition de site internet pour ${p.name}${demoUrl ? ` (maquette : ${demoUrl})` : ""}.\nAvez-vous eu le temps d'y jeter un œil ?\n\nBien cordialement,\n${(await getSettings()).company.legalName || (await getSettings()).agencyName}\n\n—\nPour ne plus être contacté, répondez « STOP ».`;
+    body = `Bonjour,\n\nJe me permets de revenir vers vous au sujet de ma proposition de site internet pour ${p.name}${demoUrl ? ` (maquette : ${demoUrl})` : ""}.\nAvez-vous eu le temps d'y jeter un œil ?\n\nBien cordialement,\n${senderName(await getSettings())}\n\n—\nPour ne plus être contacté, répondez « STOP ».`;
   }
   let ai = 0;
   if (kind === "initial" && await aiAvailable()) {
