@@ -44,6 +44,7 @@
   - entreprise saisie en base (nom légal EI, statut, SIREN, franchise de TVA) ; devis avec « TVA non applicable, art. 293 B du CGI », « SIRET : à compléter ».
   Restent à fournir par l'utilisateur : adresse, téléphone, e-mail, SIRET.
 - 2026-12-21 — **Envoi automatique** (autorisation de l'utilisateur) : `scripts/outbox.mjs` + tâche planifiée Claude (Gmail), garde-fous dans `DECISIONS.md`. Aucun envoi à ce jour : 0 prospect avec adresse e-mail (SIRENE n'en publie pas ; recherche web sur 4 entreprises : rien) et démos encore en 401 (protection Netlify). Adresses désormais relevées sur les sites des entreprises à l'audit.
+- 2026-12-21 20:15 UTC — **Production publique vérifiée** : /api/health, /demo/…, manifeste et icônes en 200 ; fonction planifiée Netlify OK (tâche témoin #1403 exécutée à 20:15:39). File : 440 audits + suite « nettoyage » (quota prospecteur du jour atteint, reprise après minuit UTC).
 - Rien n'a été approuvé, envoyé ni publié : les 24 démos attendent la validation humaine (Projets → « À valider »).
 
 ## Non vérifié / limites connues
