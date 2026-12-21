@@ -3,6 +3,7 @@ import { Page } from "@/components/ui";
 import { logout } from "../../actions";
 
 const LINKS = [
+  ["/entreprise", "Mon entreprise", "Chiffre d'affaires à déclarer, échéances URSSAF, démarches"],
   ["/calls", "À appeler", "Démos prêtes : trouver le numéro, appeler, envoyer la démo"],
   ["/agents", "Agents IA", "File de tâches, erreurs, coûts"],
   ["/sales", "Commercial", "E-mails, devis, relances, paiements"],

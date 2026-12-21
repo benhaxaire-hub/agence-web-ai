@@ -171,3 +171,39 @@ export const SITE_STATUS: Record<string, [string, "ok" | "warn" | "bad" | "brand
   approved: ["Validé", "ok"],
   published: ["Publié", "ok"],
 };
+
+// ---------- Micro-entreprise : périodes de déclaration du chiffre d'affaires (URSSAF) ----------
+export type DeclarationFrequency = "monthly" | "quarterly";
+export interface DeclPeriod { start: string; end: string; label: string; due: string }
+
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+
+/** Période contenant `today` et période précédente. Échéance : dernier jour du mois qui suit la fin de période. */
+export function declarationPeriods(today: Date, freq: DeclarationFrequency): { current: DeclPeriod; previous: DeclPeriod } {
+  const size = freq === "monthly" ? 1 : 3;
+  const y = today.getUTCFullYear();
+  const startMonth = Math.floor(today.getUTCMonth() / size) * size;
+  const period = (sm: number): DeclPeriod => {
+    const start = new Date(Date.UTC(y, sm, 1));
+    const end = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + size, 0));
+    const due = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth() + 2, 0));
+    const label = freq === "monthly"
+      ? `${MONTHS[start.getUTCMonth()]} ${start.getUTCFullYear()}`
+      : `${Math.floor(start.getUTCMonth() / 3) + 1}${start.getUTCMonth() === 0 ? "er" : "e"} trimestre ${start.getUTCFullYear()}`;
+    return { start: iso(start), end: iso(end), label, due: iso(due) };
+  };
+  return { current: period(startMonth), previous: period(startMonth - size) };
+}
+
+/** Étapes administratives d'une micro-entreprise de prestations de services (cochées à la main). */
+export const ADMIN_STEPS: [key: string, label: string, help: string][] = [
+  ["declared", "Déclaration de création faite", "Guichet unique : formalites.entreprise.gouv.fr"],
+  ["siret", "SIRET reçu", "Courrier ou e-mail de l'INSEE ; vérifiable sur annuaire-entreprises.data.gouv.fr"],
+  ["urssaf", "Espace URSSAF activé", "autoentrepreneur.urssaf.fr : c'est là que se déclare le chiffre d'affaires"],
+  ["impots", "Espace professionnel impots.gouv.fr créé", "Utile pour la CFE (exonérée l'année de création)"],
+  ["settings", "Paramètres de l'agence remplis", "Nom, SIRET, adresse, téléphone, e-mail : apparaissent sur devis et e-mails"],
+  ["legal", "Mentions légales et CGV relues", "À valider soi-même ou avec un professionnel : l'outil ne les rédige pas"],
+  ["bank", "Compte bancaire pour l'activité", "Dédié obligatoire si le CA dépasse 10 000 € deux années civiles de suite"],
+  ["insurance", "Assurance RC Pro", "Non obligatoire pour cette activité, recommandée"],
+];

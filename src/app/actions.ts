@@ -4,8 +4,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { checkPassword, createSession, destroySession, requireAuth } from "@/lib/auth";
 import { batch, get, log, parseJson, run } from "@/lib/db";
-import { dedupeKey, STAGES, TRADES, type Settings } from "@/lib/domain";
-import { getSettings, saveSettings } from "@/lib/settings";
+import { ADMIN_STEPS, dedupeKey, STAGES, TRADES, type Settings } from "@/lib/domain";
+import { getAdmin, getSettings, saveAdmin, saveSettings } from "@/lib/settings";
 import { enqueue, runQueue } from "@/lib/orchestrator";
 import { auditProspect, rescore } from "@/lib/agents/prospector";
 import { generateSite, type SiteContent } from "@/lib/agents/developer";
@@ -371,4 +371,14 @@ export async function saveSettingsAction(f: FormData) {
   await saveSettings(s);
   revalidatePath("/", "layout");
   redirect("/settings?saved=1");
+}
+
+export async function saveAdminAction(f: FormData) {
+  await requireAuth();
+  const a = await getAdmin();
+  if (f.has("declaration")) a.declaration = f.get("declaration") === "monthly" ? "monthly" : "quarterly";
+  if (f.has("steps")) a.checklist = Object.fromEntries(ADMIN_STEPS.map(([k]) => [k, f.get(k) === "on"]));
+  await saveAdmin(a);
+  revalidatePath("/entreprise");
+  revalidatePath("/");
 }
