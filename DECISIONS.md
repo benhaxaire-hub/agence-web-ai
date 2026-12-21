@@ -26,3 +26,7 @@
 ## 2026-12-20 — Liens absolus réécrits à l'affichage
 Les démos et brouillons d'e-mails peuvent être générés ailleurs qu'en production (poste local, nuit de travail autonome). Plutôt que de stocker un gabarit, on réécrit à l'affichage `…/demo/<jeton>` et `…/api/contact/<jeton>` vers l'adresse publique actuelle (`rebaseAppUrls`, lien relatif dans `/demo/[token]` pour respecter la CSP `form-action 'self'`). Compatible avec les données déjà en base.
 
+
+## 2026-12-21 — File serverless : échéance unique et reprise
+Limite Netlify gratuite : 10 s par requête. `runQueue` fixe une échéance (7 s) ; chaque `fetch` prend un délai ≤ temps restant ; les tâches à appels externes (recherche, génération, audit d'un site) ne démarrent qu'en tête d'exécution ; une recherche s'interrompt avant l'échéance et se met en file avec `offset` (chaîne bornée : l'offset croît jusqu'au nombre de candidats). Écarté : fonctions d'arrière-plan (payantes), baisser la limite de recherche (perd des prospects).
+Toute écriture SQL convertit NaN/±Infinity en NULL (`finiteArgs`) : une donnée externe invalide ne doit jamais faire échouer une tâche entière.

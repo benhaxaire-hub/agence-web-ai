@@ -1,6 +1,7 @@
 # Tâches restantes (par priorité)
 
 ## Nécessite l'utilisateur
+- [ ] **Bloquant** : Netlify → Site configuration → Access & security → Visitor access → désactiver la protection de la production (aujourd'hui 401 pour tout visiteur non connecté à Netlify : démos, manifeste, cron).
 - [ ] **Priorité argent** : 24 démos prêtes en base → déployer (Netlify), valider les démos, trouver le numéro (PagesJaunes/Google Maps), appeler. Voir `PLAN_ARGENT.md`.
 - [ ] Statut pour facturer (micro-entreprise, inscription gratuite sur formalites.entreprise.gouv.fr) puis Paramètres > Votre entreprise.
 - [ ] Importer le dépôt sur Netlify : `DEPLOY_NETLIFY.md` (jeton Turso + 3 variables).
@@ -18,4 +19,4 @@
 - [ ] Notifications push (Web Push) pour demandes reçues via formulaires.
 - [ ] Upload de photos client (aujourd'hui : URL https fournies).
 - [ ] Migration Postgres si plusieurs utilisateurs ou hébergement serverless (Vercel).
-- [ ] Tests unitaires du scoring et du moteur QA.
+- [ ] Tests unitaires du scoring et du moteur QA (garde-fous SIRENE/SQL : fait, `tests/sanitize.test.mjs`).

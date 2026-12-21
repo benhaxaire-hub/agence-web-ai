@@ -1,4 +1,4 @@
-# État du projet — 2026-12-20
+# État du projet — 2026-12-21
 
 ## Phases
 | Phase | État |
@@ -32,6 +32,10 @@
 - 2026-12-21 : prospection élargie (100/métier) → 826 prospects ; correctif SIRENE : fiches en diffusion partielle (`[NON-DIFFUSIBLE]`) ignorées (faisait échouer l'insertion : coordonnées NaN) ; 40 démos supplémentaires → 64 démos `qa_passed` au total. Relance « nettoyage » et 440 audits en file (quota du jour atteint).
 - 2026-12-21 : page **Mon entreprise** (`/entreprise`) : CA encaissé par période URSSAF (mensuelle/trimestrielle) + échéance, étapes de démarrage cochables, identité. Icônes PNG → appli installable sur PC (Chrome/Edge, 0 erreur d'installabilité).
 - 2026-12-21 : **Cockpit** (`cockpit/index.html`), application Claude privée et installable sur PC : tableau de bord, liste d'appels, micro-entreprise (encaissements, échéances URSSAF, démarches), Gmail (lecture), assistant Claude intégré. Données = copie de Turso (64 démos, 826 prospects) écrite dans la base de l'artefact ; resynchronisation manuelle.
+- 2026-12-21 — **Production Netlify** (`agence-web-ai.netlify.app`, branche `main`). Correctifs :
+  - tâche #333 (« Only finite numbers ») : cause = coordonnées SIRENE `[NON-DIFFUSIBLE]` → NaN ; fiches ignorées + garde-fou `finiteArgs` sur toutes les écritures (`db.ts`) ; test `tests/sanitize.test.mjs` (`npm test`).
+  - file serverless : échéance globale (`setDeadline`/`msLeft`) appliquée aux appels réseau ; tâches réseau seulement en début d'exécution ; recherche reprenable (`offset`). Mesuré en mode NETLIFY : recherche 100 → 6,2 s puis suite ; 10 audits ≈ 20 ms en local. 440 audits en file = audits sans site (base seule).
+  - **401 sur tout le site, manifeste compris** : ce n'est pas le code (aucun middleware), c'est la protection d'accès Netlify (« Login Redirect » vers app.netlify.com/edge-access). Elle bloque aussi `/api/cron` (fonction planifiée) et les liens `/demo/…` envoyés aux prospects → à désactiver par l'utilisateur dans Netlify.
 - Rien n'a été approuvé, envoyé ni publié : les 24 démos attendent la validation humaine (Projets → « À valider »).
 
 ## Non vérifié / limites connues

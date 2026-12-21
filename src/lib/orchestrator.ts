@@ -1,7 +1,7 @@
 import "server-only";
 import { all, get, log, parseJson, run } from "./db";
 import { getSettings } from "./settings";
-import { timeBudgetMs } from "./env";
+import { SERVERLESS, setDeadline, timeBudgetMs } from "./env";
 import { auditProspect, searchProspects } from "./agents/prospector";
 import { generateSite } from "./agents/developer";
 import { runQa } from "./agents/qa";
@@ -37,8 +37,11 @@ async function handle(type: TaskType, p: Record<string, number | string>): Promi
   const s = await getSettings();
   switch (type) {
     case "prospect.search": {
-      const r = await searchProspects({ trade: String(p.trade), limit: p.limit ? Number(p.limit) : undefined });
+      const limit = p.limit ? Number(p.limit) : undefined;
+      const r = await searchProspects({ trade: String(p.trade), limit, offset: p.offset ? Number(p.offset) : 0 });
       for (const id of r.newIds) await enqueue("prospect.audit", { prospectId: id });
+      // Reprise bornée : l'offset ne fait que croître jusqu'au nombre de candidats, donc la chaîne se termine.
+      if (r.next !== null) await enqueue("prospect.search", { trade: String(p.trade), ...(limit ? { limit } : {}), offset: r.next });
       return { ...r, newIds: r.newIds.length };
     }
     case "prospect.audit":
@@ -62,6 +65,23 @@ export async function runQueue(max?: number) {
   const limit = max ?? s.automation.maxTasksPerRun;
   const started = Date.now();
   const budget = timeBudgetMs(); // 0 = illimité
+  if (budget) setDeadline(started + budget);
+  try {
+    return await drain(s, limit, started, budget);
+  } finally {
+    setDeadline(0);
+  }
+}
+
+/** Tâches qui font des appels réseau externes : en serverless, seulement en début d'exécution (budget plein). */
+async function isHeavy(type: TaskType, payload: string) {
+  if (type === "prospect.search" || type === "site.generate") return true;
+  if (type !== "prospect.audit") return false;
+  const id = Number(parseJson<{ prospectId?: number }>(payload, {}).prospectId);
+  return !!(await get("SELECT 1 FROM prospects WHERE id=? AND website IS NOT NULL", id));
+}
+
+async function drain(s: Awaited<ReturnType<typeof getSettings>>, limit: number, started: number, budget: number) {
   const done: { id: number; type: string; ok: boolean; info: string }[] = [];
   // Récupère les tâches restées « running » après un crash.
   await run("UPDATE tasks SET status='queued' WHERE status='running' AND started_at < datetime('now','-15 minutes')");
@@ -79,6 +99,7 @@ export async function runQueue(max?: number) {
       ...blocked,
     );
     if (!t) break;
+    if (SERVERLESS && i > 0 && (await isHeavy(t.type, t.payload))) break; // budget plein requis
     await run("UPDATE tasks SET status='running', attempts=attempts+1, started_at=datetime('now') WHERE id=?", t.id);
     try {
       const result = await handle(t.type, parseJson(t.payload, {}));

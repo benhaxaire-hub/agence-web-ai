@@ -33,5 +33,18 @@ export function rebaseAppUrls(text: string, base: string = appUrl()): string {
 /** Hébergement serverless (Netlify/AWS Lambda) : requêtes coupées vers 10 s → on travaille par tranches. */
 export const SERVERLESS = !!(process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME);
 export const timeBudgetMs = () => Number(process.env.TIME_BUDGET_MS) || (SERVERLESS ? 7000 : 0);
-/** Délai réseau maximal adapté à l'hébergement. */
-export const netTimeout = (ms: number) => (SERVERLESS ? Math.min(ms, 6000) : ms);
+
+/**
+ * Échéance de l'exécution en cours (0 = aucune). Une instance serverless traite une requête à la fois :
+ * runQueue la fixe, chaque appel réseau et chaque boucle longue s'y plient, pour ne jamais dépasser
+ * la limite des fonctions Netlify gratuites (10 s).
+ */
+let deadline = 0;
+export const setDeadline = (at: number) => { deadline = at; };
+/** Millisecondes restantes avant l'échéance (Infinity sans échéance). */
+export const msLeft = () => (deadline ? deadline - Date.now() : Infinity);
+/** Délai réseau maximal adapté à l'hébergement et à l'échéance en cours. */
+export const netTimeout = (ms: number) => {
+  const t = SERVERLESS ? Math.min(ms, 6000) : ms;
+  return deadline ? Math.max(300, Math.min(t, msLeft())) : t;
+};

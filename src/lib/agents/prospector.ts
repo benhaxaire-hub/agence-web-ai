@@ -4,6 +4,8 @@ import { cachedFetch, sleep } from "../http";
 import { dedupeKey, distanceKm, slugify, tradeByKey, tradeByNaf, type Trade } from "../domain";
 import { getSettings } from "../settings";
 import { auditWebsite, type WebAudit } from "./web-audit";
+import { coord, isNonDiffusible } from "../sanitize";
+import { msLeft } from "../env";
 
 /**
  * AGENT PROSPECTEUR — 100 % déterministe (aucun appel IA).
@@ -25,11 +27,6 @@ interface Candidate {
 }
 
 const now = () => new Date().toISOString();
-/** Coordonnée SIRENE → nombre fini, sinon absente (certaines fiches renvoient une valeur vide ou non numérique). */
-const coord = (v: string | number | undefined | null) => {
-  const n = typeof v === "number" ? v : v ? Number(v) : NaN;
-  return Number.isFinite(n) ? n : undefined;
-};
 
 // ---------- Source 1 : SIRENE ----------
 interface ReResult {
@@ -42,7 +39,7 @@ interface ReResult {
 async function fromSirene(trade: Trade, lat: number, lon: number, radiusKm: number, limit: number): Promise<Candidate[]> {
   const out: Candidate[] = [];
   const perPage = 25;
-  for (let page = 1; out.length < limit && page <= 4; page++) {
+  for (let page = 1; out.length < limit && page <= 4 && msLeft() > 2000; page++) {
     const url =
       `https://recherche-entreprises.api.gouv.fr/near_point?lat=${lat}&long=${lon}&radius=${Math.min(radiusKm, 50)}` +
       `&activite_principale=${trade.naf.join(",")}&etat_administratif=A&per_page=${perPage}&page=${page}`;
@@ -52,7 +49,7 @@ async function fromSirene(trade: Trade, lat: number, lon: number, radiusKm: numb
       const e = r.matching_etablissements?.find((m) => m.etat_administratif !== "F") ?? r.siege;
       if (!e) continue;
       // Diffusion partielle demandée par l'entrepreneur (adresse/coordonnées masquées) : on respecte ce choix, fiche ignorée.
-      if (JSON.stringify(e).includes("NON-DIFFUSIBLE")) continue;
+      if (isNonDiffusible(e)) continue;
       const src: Source = { field: "identité, adresse, NAF, date de création", source: "SIRENE (API Recherche d'entreprises)", url: `https://annuaire-entreprises.data.gouv.fr/entreprise/${r.siren}`, at: now() };
       out.push({
         name: r.nom_complet,
@@ -164,7 +161,11 @@ export function webStatusFromAudit(website: string | null | undefined, a: WebAud
 }
 
 /** Recherche + enregistrement. Renvoie le nombre de nouveaux prospects. */
-export async function searchProspects(opts: { trade: string; limit?: number }) {
+/**
+ * Recherche reprenable : `offset` = nombre de candidats déjà traités. Si l'échéance de l'exécution approche,
+ * on s'arrête et on renvoie `next` (les réponses SIRENE/OSM sont en cache 72 h, la reprise ne refait pas d'appel).
+ */
+export async function searchProspects(opts: { trade: string; limit?: number; offset?: number }) {
   const s = await getSettings();
   const trade = tradeByKey(opts.trade);
   if (!trade) throw new Error(`Métier inconnu : ${opts.trade}`);
@@ -180,7 +181,12 @@ export async function searchProspects(opts: { trade: string; limit?: number }) {
 
   let created = 0, updated = 0;
   const newIds: number[] = [];
-  for (const c of mergeCandidates(sir, osm)) {
+  const all = mergeCandidates(sir, osm);
+  const offset = opts.offset ?? 0;
+  let next: number | null = null;
+  for (let i = offset; i < all.length; i++) {
+    if (i > offset && msLeft() < 1500) { next = i; break; } // suite à la prochaine exécution
+    const c = all[i];
     if (c.lat && c.lon && distanceKm({ lat, lon }, { lat: c.lat, lon: c.lon }) > radiusKm) continue;
     const key = dedupeKey(c);
     const existing = await get<{ id: number; sources: string }>(
@@ -211,7 +217,7 @@ export async function searchProspects(opts: { trade: string; limit?: number }) {
     newIds.push(id);
     created++;
   }
-  return { created, updated, newIds, sirene: sir.length, osm: osm.length, warnings: errors };
+  return { created, updated, newIds, next, sirene: sir.length, osm: osm.length, warnings: errors };
 }
 
 /** Recalcule statut web + score (sans réseau). */

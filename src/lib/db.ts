@@ -2,6 +2,7 @@ import "server-only";
 import type { Client, InValue } from "@libsql/client";
 import fs from "node:fs";
 import path from "node:path";
+import { finiteArgs } from "./sanitize";
 
 /**
  * Base SQLite via libSQL :
@@ -193,18 +194,18 @@ function toObjects(rs: { columns: string[]; rows: ArrayLike<unknown>[] }) {
 }
 
 export async function all<T = Row>(sql: string, ...args: Param[]): Promise<T[]> {
-  return toObjects(await (await db()).execute({ sql, args })) as T[];
+  return toObjects(await (await db()).execute({ sql, args: finiteArgs(args) })) as T[];
 }
 export async function get<T = Row>(sql: string, ...args: Param[]): Promise<T | undefined> {
   return (await all<T>(sql, ...args))[0];
 }
 export async function run(sql: string, ...args: Param[]) {
-  const rs = await (await db()).execute({ sql, args });
+  const rs = await (await db()).execute({ sql, args: finiteArgs(args) });
   return { changes: rs.rowsAffected, lastInsertRowid: Number(rs.lastInsertRowid ?? 0) };
 }
 /** Plusieurs écritures atomiques (transaction côté serveur). */
 export async function batch(stmts: [string, ...Param[]][]) {
-  await (await db()).batch(stmts.map(([sql, ...args]) => ({ sql, args })), "write");
+  await (await db()).batch(stmts.map(([sql, ...args]) => ({ sql, args: finiteArgs(args) })), "write");
 }
 
 /** Journal d'activité (traçabilité de chaque étape du workflow). */
