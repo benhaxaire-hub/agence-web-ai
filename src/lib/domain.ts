@@ -275,3 +275,11 @@ export function recommendedOffers(staffBand: string | null | undefined, offers: 
   const main = offers.find((o) => o.key === (employs ? "vitrine" : "onepage")) ?? offers.find((o) => !o.recurring);
   return [main, offers.find((o) => o.recurring)].filter((o): o is Offer => !!o);
 }
+
+/** « à Rouen », « au Havre », « aux Andelys » (préposition contractée devant Le / Les). */
+export function inCity(city: string | null | undefined): string {
+  if (!city) return "";
+  if (/^Le\s/.test(city)) return `au ${city.slice(3)}`;
+  if (/^Les\s/.test(city)) return `aux ${city.slice(4)}`;
+  return `à ${city}`;
+}

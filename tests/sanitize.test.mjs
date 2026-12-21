@@ -65,3 +65,13 @@ test("recommendedOffers : vitrine si salariés, one-page sinon, maintenance touj
   assert.deepEqual(keys(null), ["onepage", "maintenance"]);
   assert.deepEqual(keys("NN"), ["onepage", "maintenance"]);
 });
+
+import { inCity } from "../src/lib/domain.ts";
+
+test("inCity : prépositions contractées", () => {
+  assert.equal(inCity("Le Havre"), "au Havre");
+  assert.equal(inCity("Les Andelys"), "aux Andelys");
+  assert.equal(inCity("Deauville"), "à Deauville");
+  assert.equal(inCity("La Rivière-Saint-Sauveur"), "à La Rivière-Saint-Sauveur");
+  assert.equal(inCity(""), "");
+});

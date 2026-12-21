@@ -1,36 +1,44 @@
-# Plan pour encaisser les premiers euros (≈ 1 h, coût 0 €)
+# Plan pour encaisser les premiers euros (coût 0 €)
 
-L'idée : vendre des sites internet à des artisans locaux qui n'en ont pas, **en leur montrant leur site déjà fait**.
-L'outil fait le travail lourd (trouver les entreprises, fabriquer les maquettes, les contrôler) ; vous faites ce qui exige un humain : appeler, valider, signer, encaisser.
+Le principe : vendre des sites internet à des artisans locaux qui n'en ont pas, **en leur montrant leur site déjà fait**.
+L'outil fait le travail lourd : trouver les entreprises, fabriquer les maquettes, les contrôler, préparer pitchs, e-mails et devis.
+Vous faites ce qui exige un humain : valider, appeler, envoyer, signer, encaisser.
 
-## Déjà fait pendant la nuit (dans votre base Turso `agence`)
-- **826 entreprises réelles** autour du Havre (SIRENE officiel, 10 métiers, rayon 30 km), chacune avec sa source.
-- **64 maquettes de sites** prêtes et contrôlées, pour des PME locales : récentes ou avec salariés, sans grand groupe ni franchise.
-- Contrôle web sur 6 d'entre elles : **aucun site internet trouvé**. Ce sont donc les bonnes cibles.
-- Rien n'a été envoyé, publié ni payé.
+## Où on en est (2026-12-21)
+- Production : `https://agence-web-ai.netlify.app` (Netlify gratuit, branche `main`), base Turso.
+- **826 entreprises réelles** autour du Havre (SIRENE, avec leur source) et **64 maquettes** contrôlées (64/64 `qa_passed`, 0 erreur navigateur, mobile et ordinateur).
+- Les noms sont affichés lisiblement (ex. « SAS ENTREPRISE RITZ » → « Entreprise Ritz ») ; le nom légal reste dans les mentions légales.
+- Pour chacune des 64 :
+  - une **fiche d'appel** (page *À appeler*) avec un pitch personnalisé (nom, métier, ville, ancienneté), la formule conseillée et le lien de démo ;
+  - un **e-mail de présentation** en brouillon (page *Commercial*).
+- **Devis en un clic** depuis la fiche d'appel. Il porte la formule conseillée, la maintenance, le SIREN et la mention « TVA non applicable, art. 293 B du CGI ». Il reste marqué « BROUILLON » tant que le SIRET et l'adresse manquent.
+- Rien n'a été envoyé, publié ni facturé.
 
-Ce que l'outil ne peut pas faire seul, et ne doit pas faire : contacter quelqu'un en votre nom, signer, facturer. Pour encaisser légalement, il faut aussi un statut (voir l'étape 0).
+## Bloquant n° 1 — à faire par vous (2 min)
+La production renvoie **401 à tout visiteur non connecté à Netlify** : la protection d'accès du site est active. Le code de l'application n'y est pour rien.
+Conséquences :
+- les prospects ne peuvent pas ouvrir leur démo ;
+- la fonction planifiée ne peut pas lancer la file ;
+- le manifeste ne se charge pas.
 
-## Étapes du matin
-0. **Statut (si vous n'en avez pas)** : micro-entreprise, inscription **gratuite** sur formalites.entreprise.gouv.fr (≈ 20 min). Le SIRET arrive sous quelques jours ; vous pouvez prospecter en attendant, mais vous ne facturerez qu'avec lui.
-1. **Mettre l'appli en ligne** : `DEPLOY_NETLIFY.md` (gratuit, ≈ 5 min). Sans cela, les liens de démo ne s'ouvrent pas chez le client.
-   Jeton Turso : en créer un sans expiration (celui de la nuit expire sous 48 h et n'a été conservé nulle part).
-2. **Paramètres → Votre entreprise** : nom, téléphone, e-mail. Ils apparaissent dans les e-mails et les devis.
-3. **Accueil → « À appeler »** (ou Plus → À appeler) : tout se fait sur cette page, sur le téléphone.
-   - *Voir la démo* (30 s) puis *Valider la démo* si elle est correcte.
-   - *PagesJaunes* / *Google Maps* ouvrent la recherche du numéro (SIRENE ne publie pas les téléphones) ; le noter avec sa source → *Enregistrer*.
-   - *Appeler* (script dépliable en haut de page), puis *SMS avec la démo* : message prérempli avec le lien.
-   - Noter le résultat : *Appelé*, *Intéressé*, *Rappeler*, *Pas intéressé* ou *Ne plus contacter*.
-4. **E-mail** (si le prospect le préfère) : fiche prospect → *Préparer un e-mail* ; puis Commercial → *Autoriser l'envoi* → *Ouvrir dans ma messagerie*.
-5. **Devis** : depuis la fiche prospect, formule « Site vitrine » (399 €) ou « One-page » (249 €), avec maintenance à 39 €/mois.
+À faire : Netlify → *Site configuration* → *Access & security* → *Visitor access* → protection **désactivée** pour la production.
+Le mot de passe de l'application continue de protéger l'administration ; seules `/demo/…` et `/api/contact/…` sont publiques.
 
-## Script d'appel (60 secondes)
-> Bonjour, [prénom] de [votre entreprise], au Havre. Je fais des sites internet pour les artisans du coin.
-> Je n'ai pas trouvé de site pour [entreprise], alors je vous en ai préparé un exemple, gratuit et sans engagement. Il n'est pas publié.
-> Je peux vous l'envoyer par SMS pour que vous jetiez un œil ? … Parfait. Si ça vous plaît, on le complète avec vos photos et vos vraies prestations, à partir de 249 €.
-
-Si la personne dit non ou « ne m'appelez plus », cochez *ne plus contacter* sur la fiche (`opt_out`).
+## Étapes
+1. **Paramètres → Votre entreprise** : déjà saisis (nom légal, statut, SIREN, franchise de TVA).
+   Restent à compléter :
+   - **adresse** (obligatoire sur un devis) ;
+   - **téléphone** et **e-mail** (affichés dans le pitch, les SMS et les e-mails) ;
+   - **SIRET** dès réception de l'avis de situation INSEE.
+2. **À appeler** (sur le téléphone), pour chaque carte :
+   1. *Voir la démo* (30 s), puis *Valider la démo*.
+   2. Chercher le numéro avec les boutons *PagesJaunes* / *Google Maps* (SIRENE ne publie pas les téléphones), puis *Enregistrer* avec sa source.
+   3. *Appeler* en lisant le pitch de la carte, puis *SMS avec la démo*.
+   4. Noter le résultat : *Appelé*, *Intéressé*, *Rappeler*, *Pas intéressé* ou *Ne plus contacter*.
+3. **Intéressé** → *Préparer le devis* (formule conseillée : vitrine 399 € si l'entreprise a des salariés, one-page 249 € sinon, + maintenance 39 €/mois). Ajustez la formule sur la fiche prospect si besoin (pro 499 €, avancé 649 €).
+4. **E-mail** si le prospect le préfère : *Commercial* → brouillon déjà prêt → *Autoriser l'envoi* → *Ouvrir dans ma messagerie* → saisir son adresse (ou l'enregistrer d'abord sur la fiche prospect).
+5. **Facturation** : vos statuts démarrent le **01/01/2027**. Prospectez et faites signer dès maintenant, mais émettez devis définitifs et factures à partir de cette date, avec le SIRET.
 
 ## Ordre de grandeur (hypothèse, pas une promesse)
-2 signatures sur 24 appels (64 démos disponibles) × 399 € = **≈ 800 €**, plus 2 × 39 €/mois de maintenance.
-La file des agents continue ensuite toute seule (fonction planifiée toutes les 15 min) : elle trouve et note de nouveaux prospects chaque jour.
+Taux de signature de 5 % sur les 64 appels, avec une formule moyenne à 320 € : **≈ 1 000 €**, plus environ 3 × 39 €/mois de maintenance.
+La file des agents continue ensuite toute seule toutes les 15 min (une fois la protection Netlify levée) et trouve de nouveaux prospects chaque jour.

@@ -2,7 +2,7 @@ import "server-only";
 import { appUrl } from "../env";
 import crypto from "node:crypto";
 import { batch, get, parseJson, run } from "../db";
-import { cityLabel, displayName, tradeByKey } from "../domain";
+import { cityLabel, displayName, inCity, tradeByKey } from "../domain";
 import { getSettings } from "../settings";
 import { designFor, ICONS, type Design } from "./designer";
 
@@ -76,8 +76,8 @@ function fontStack(f: Design["font"]) {
 }
 
 export function renderSite(c: SiteContent, d: Design, opts: { demo: boolean; agencyName: string; formEndpoint: string }) {
-  const title = `${c.businessName} — ${c.tradeLabel}${c.city ? ` à ${c.city}` : ""}`;
-  const desc = `${c.businessName}, ${c.tradeLabel.toLowerCase()}${c.city ? ` à ${c.city}` : ""}. ${c.services.slice(0, 3).map((s) => s.title).join(", ")}. Contactez-nous pour un devis.`;
+  const title = `${c.businessName} — ${c.tradeLabel}${c.city ? ` ${inCity(c.city)}` : ""}`;
+  const desc = `${c.businessName}, ${c.tradeLabel.toLowerCase()}${c.city ? ` ${inCity(c.city)}` : ""}. ${c.services.slice(0, 3).map((s) => s.title).join(", ")}. Contactez-nous pour un devis.`;
   const call = c.phone
     ? `<a class="btn" href="${telHref(c.phone)}">${icon("phone", 18)} Appeler ${esc(c.phone)}</a>`
     : `<a class="btn" href="#contact">${icon("mail", 18)} Demander un devis</a>`;
@@ -169,8 +169,8 @@ ${opts.demo ? `<div class="demo" role="note">Proposition de site <strong>non off
 <main id="top">
 <section class="${heroClass}"><div class="wrap"><div>
 <div class="badge">${icon(d.icon, 16)} ${esc(c.tradeLabel)}${c.city ? ` · ${esc(c.city)}` : ""}</div>
-<h1>${esc(c.tradeLabel)}${c.city ? ` à ${esc(c.city)}` : ""}<br>${esc(c.businessName)}</h1>
-<p>${esc(c.intro || `${c.businessName} vous accompagne pour vos travaux${c.zone ? ` à ${c.zone}` : ""}. Contactez-nous pour en parler et obtenir un devis.`)}</p>
+<h1>${esc(c.tradeLabel)}${c.city ? ` ${esc(inCity(c.city))}` : ""}<br>${esc(c.businessName)}</h1>
+<p>${esc(c.intro || `${c.businessName} vous accompagne pour vos travaux${c.zone ? ` ${inCity(c.zone)}` : ""}. Contactez-nous pour en parler et obtenir un devis.`)}</p>
 <div class="cta">${call}<a class="btn alt" href="#services">Nos services</a></div>
 </div>${d.template === "classique" ? `<div class="card-ill">${icon(d.icon, 96)}</div>` : ""}</div></section>
 
@@ -205,7 +205,7 @@ ${c.city ? `<li>${icon("pin")}<span>${esc(c.city)}</span></li>` : ""}
 </form></div></section>
 </main>
 <footer><div class="wrap">
-<p><strong>${esc(c.businessName)}</strong> — ${esc(c.tradeLabel)}${c.city ? ` à ${esc(c.city)}` : ""}</p>
+<p><strong>${esc(c.businessName)}</strong> — ${esc(c.tradeLabel)}${c.city ? ` ${esc(inCity(c.city))}` : ""}</p>
 <div class="legal" id="mentions"><strong>Mentions légales.</strong> Éditeur : ${esc(c.legal.publisher || c.businessName)}${c.siren ? `, SIREN ${esc(c.siren)}` : ""}${c.address ? `, ${esc(c.address)}` : ""}. Directeur de la publication : ${esc(c.legal.director || "[à compléter]")}. Hébergeur : ${esc(c.legal.host || "[à compléter]")}.</div>
 <div class="legal" id="confidentialite"><strong>Confidentialité.</strong> Les données du formulaire (nom, coordonnées, message) sont utilisées uniquement pour répondre à votre demande et ne sont ni cédées ni utilisées à d'autres fins. Vous pouvez demander leur suppression à tout moment en nous contactant. Ce site n'utilise pas de cookies de suivi.</div>
 </div></footer>

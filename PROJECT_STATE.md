@@ -36,6 +36,13 @@
   - tâche #333 (« Only finite numbers ») : cause = coordonnées SIRENE `[NON-DIFFUSIBLE]` → NaN ; fiches ignorées + garde-fou `finiteArgs` sur toutes les écritures (`db.ts`) ; test `tests/sanitize.test.mjs` (`npm test`).
   - file serverless : échéance globale (`setDeadline`/`msLeft`) appliquée aux appels réseau ; tâches réseau seulement en début d'exécution ; recherche reprenable (`offset`). Mesuré en mode NETLIFY : recherche 100 → 6,2 s puis suite ; 10 audits ≈ 20 ms en local. 440 audits en file = audits sans site (base seule).
   - **401 sur tout le site, manifeste compris** : ce n'est pas le code (aucun middleware), c'est la protection d'accès Netlify (« Login Redirect » vers app.netlify.com/edge-access). Elle bloque aussi `/api/cron` (fonction planifiée) et les liens `/demo/…` envoyés aux prospects → à désactiver par l'utilisateur dans Netlify.
+- 2026-12-21 — **Préparation de la vente** (voir `PLAN_ARGENT.md`) :
+  - 64 démos vérifiées au navigateur (390 et 1280 px) : 0 erreur JS, 0 débordement, 0 image cassée, 0 texte « undefined/NaN » ;
+  - démos régénérées (jetons inchangés) avec noms lisibles (`displayName`) et villes en casse normale, puis 64/64 `qa_passed` ;
+  - fiche d'appel par démo (`/calls`) : pitch personnalisé, formule conseillée, bouton « Préparer le devis » ;
+  - 64 e-mails de présentation en brouillon (aucun envoi) ;
+  - entreprise saisie en base (nom légal EI, statut, SIREN, franchise de TVA) ; devis avec « TVA non applicable, art. 293 B du CGI », « SIRET : à compléter ».
+  Restent à fournir par l'utilisateur : adresse, téléphone, e-mail, SIRET.
 - Rien n'a été approuvé, envoyé ni publié : les 24 démos attendent la validation humaine (Projets → « À valider »).
 
 ## Non vérifié / limites connues

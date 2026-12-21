@@ -1,7 +1,7 @@
 import "server-only";
 import { appUrl } from "../env";
 import { all, get, log, parseJson, run } from "../db";
-import { cityLabel, displayName, senderName, tradeByKey, type Offer } from "../domain";
+import { cityLabel, displayName, inCity, senderName, tradeByKey, type Offer } from "../domain";
 import { getSettings } from "../settings";
 import { aiAvailable, complete } from "../ai";
 import type { WebAudit } from "./web-audit";
@@ -15,8 +15,8 @@ import type { WebAudit } from "./web-audit";
 
 function findings(p: Record<string, unknown>): string[] {
   const a = parseJson<WebAudit | null>(p.web_audit, null);
-  if (!p.website) return ["nous n'avons pas trouvé de site internet à votre nom dans les annuaires ouverts"];
-  if (!a || a.error) return ["votre site semblait inaccessible lors de notre visite"];
+  if (!p.website) return [];
+  if (!a || a.error) return ["votre site semblait inaccessible lors de ma visite"];
   return a.checks.filter((c) => !c.ok).slice(0, 3).map((c) => {
     const map: Record<string, string> = {
       HTTPS: "le site n'est pas sécurisé (HTTPS), ce qui affiche un avertissement dans les navigateurs",
@@ -35,18 +35,22 @@ export async function templateEmail(p: Record<string, unknown>, demoUrl: string 
   p = { ...p, name: displayName(String(p.name)), city: cityLabel(p.city as string) || null };
   const f = findings(p);
   const sender = senderName(s);
-  const subject = `${p.name} : une proposition de site internet${p.city ? ` à ${p.city}` : ""}`;
+  const where = inCity(p.city as string | null);
+  const who = `${p.name} (${trade}${where ? ` ${where}` : ""}${p.created_on ? `, entreprise créée en ${String(p.created_on).slice(0, 4)}` : ""})`;
+  const subject = `${p.name} : une proposition de site internet${where ? ` ${where}` : ""}`;
   const body = [
     "Bonjour,",
     "",
     `Je suis ${sender}, je crée des sites internet pour les artisans et petites entreprises autour du Havre.`,
-    `En regardant la présence en ligne de ${p.name} (${trade}${p.city ? ` à ${p.city}` : ""}), j'ai remarqué que ${f.join(" ; ")}.`,
+    f.length
+      ? `En regardant la présence en ligne de ${who}, j'ai remarqué que ${f.join(" ; ")}.`
+      : `Je n'ai pas trouvé de site internet pour ${who} dans les annuaires ouverts.`,
     "",
     demoUrl
       ? `J'ai préparé une maquette gratuite et sans engagement pour vous donner une idée du résultat : ${demoUrl}\n(Elle est privée, non publiée, et reste à compléter avec vos informations.)`
       : "Je peux vous préparer une maquette gratuite et sans engagement.",
     "",
-    `Nos formules démarrent à ${Math.min(...s.offers.filter((o) => !o.recurring).map((o) => o.price))} €. Seriez-vous disponible pour un échange de 10 minutes cette semaine ?`,
+    `Mes formules démarrent à ${Math.min(...s.offers.filter((o) => !o.recurring).map((o) => o.price))} €. Seriez-vous disponible pour un échange de 10 minutes cette semaine ?`,
     "",
     "Bien cordialement,",
     sender,

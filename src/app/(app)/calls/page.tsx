@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { all } from "@/lib/db";
 import { appUrl } from "@/lib/env";
-import { cityLabel, displayName, eur, recommendedOffers, senderName, SITE_STATUS, stageLabel, tradeByKey } from "@/lib/domain";
+import { cityLabel, displayName, eur, inCity, recommendedOffers, senderName, SITE_STATUS, stageLabel, tradeByKey } from "@/lib/domain";
 import { getSettings } from "@/lib/settings";
 import { Badge, Button, Card, Empty, Page } from "@/components/ui";
 import { approveSite, createQuoteAction, optOutAction, savePhone, setStage } from "../../actions";
@@ -77,7 +77,7 @@ export default async function Calls() {
 
               <p className="mt-3 rounded-xl bg-brand/5 p-3 text-sm">
                 « Bonjour, je suis bien chez {name} ? Ici {sender}, je crée des sites pour les artisans de la région.
-                Je n&apos;ai pas trouvé de site internet pour votre activité de {trade.toLowerCase()}{city ? ` à ${city}` : ""}, alors je vous ai préparé
+                Je n&apos;ai pas trouvé de site internet pour votre activité de {trade.toLowerCase()}{city ? ` ${inCity(city)}` : ""}, alors je vous ai préparé
                 un exemple gratuit, sans engagement. Je peux vous l&apos;envoyer par SMS ? »
                 <span className="mt-1 block text-xs text-muted">
                   Formule conseillée : {offer.map((o) => `${o.label} ${eur(o.price)}${o.recurring ? "/mois" : ""}`).join(" + ")} · Lien : {demo}

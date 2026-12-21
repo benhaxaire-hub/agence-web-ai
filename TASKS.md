@@ -2,12 +2,10 @@
 
 ## Nécessite l'utilisateur
 - [ ] **Bloquant** : Netlify → Site configuration → Access & security → Visitor access → désactiver la protection de la production (aujourd'hui 401 pour tout visiteur non connecté à Netlify : démos, manifeste, cron).
-- [ ] **Priorité argent** : 24 démos prêtes en base → déployer (Netlify), valider les démos, trouver le numéro (PagesJaunes/Google Maps), appeler. Voir `PLAN_ARGENT.md`.
-- [ ] Statut pour facturer (micro-entreprise, inscription gratuite sur formalites.entreprise.gouv.fr) puis Paramètres > Votre entreprise.
-- [ ] Importer le dépôt sur Netlify : `DEPLOY_NETLIFY.md` (jeton Turso + 3 variables).
-- [ ] Vérifier sur Netlify : /api/health, recherche réelle SIRENE + OSM, fonction planifiée `agents`.
+- [ ] **Priorité argent** : 64 démos + fiches d'appel + e-mails prêts → valider les démos, trouver le numéro (PagesJaunes/Google Maps), appeler. Voir `PLAN_ARGENT.md`.
+- [ ] Paramètres > Votre entreprise : adresse, téléphone, e-mail, puis SIRET dès réception (nom, statut, SIREN, franchise : faits).
+- [ ] Après levée de la protection Netlify : vérifier que la fonction planifiée `agents` vide la file (tâches `done` toutes les 15 min).
 - [ ] Passer le dépôt GitHub en privé.
-- [ ] Renseigner Paramètres > Votre entreprise (statut, SIRET, mentions validées par un comptable).
 - [ ] Optionnel : clé `ANTHROPIC_API_KEY` + activer l'IA (budget par défaut 5 $/mois).
 
 ## Technique
