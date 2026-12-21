@@ -4,8 +4,8 @@ L'idée : vendre des sites internet à des artisans locaux qui n'en ont pas, **e
 L'outil fait le travail lourd (trouver les entreprises, fabriquer les maquettes, les contrôler) ; vous faites ce qui exige un humain : appeler, valider, signer, encaisser.
 
 ## Déjà fait pendant la nuit (dans votre base Turso `agence`)
-- **219 entreprises réelles** autour du Havre (SIRENE officiel, 10 métiers, rayon 30 km), chacune avec sa source.
-- **24 maquettes de sites** prêtes et contrôlées (QA 83 à 94/100), pour des PME locales : récentes ou avec salariés, sans grand groupe ni franchise.
+- **826 entreprises réelles** autour du Havre (SIRENE officiel, 10 métiers, rayon 30 km), chacune avec sa source.
+- **64 maquettes de sites** prêtes et contrôlées, pour des PME locales : récentes ou avec salariés, sans grand groupe ni franchise.
 - Contrôle web sur 6 d'entre elles : **aucun site internet trouvé**. Ce sont donc les bonnes cibles.
 - Rien n'a été envoyé, publié ni payé.
 
@@ -32,5 +32,5 @@ Ce que l'outil ne peut pas faire seul, et ne doit pas faire : contacter quelqu'u
 Si la personne dit non ou « ne m'appelez plus », cochez *ne plus contacter* sur la fiche (`opt_out`).
 
 ## Ordre de grandeur (hypothèse, pas une promesse)
-2 signatures sur 24 appels × 399 € = **≈ 800 €**, plus 2 × 39 €/mois de maintenance.
+2 signatures sur 24 appels (64 démos disponibles) × 399 € = **≈ 800 €**, plus 2 × 39 €/mois de maintenance.
 La file des agents continue ensuite toute seule (fonction planifiée toutes les 15 min) : elle trouve et note de nouveaux prospects chaque jour.
