@@ -1,7 +1,7 @@
 # Tâches restantes (par priorité)
 
 ## Nécessite l'utilisateur
-- [ ] **Bloquant** : Netlify → Site configuration → Access & security → Visitor access → désactiver la protection de la production (aujourd'hui 401 pour tout visiteur non connecté à Netlify : démos, manifeste, cron).
+- [x] Protection d'accès Netlify désactivée par l'utilisateur (2026-12-21) ; connecteur Gmail ajouté à la tâche planifiée d'envoi.
 - [ ] **Priorité argent** : 64 démos + fiches d'appel + e-mails prêts → valider les démos, trouver le numéro (PagesJaunes/Google Maps), appeler. Voir `PLAN_ARGENT.md`.
 - [ ] Paramètres > Votre entreprise : adresse, téléphone, e-mail, puis SIRET dès réception (nom, statut, SIREN, franchise : faits).
 - [ ] Après levée de la protection Netlify : vérifier que la fonction planifiée `agents` vide la file (tâches `done` toutes les 15 min).
