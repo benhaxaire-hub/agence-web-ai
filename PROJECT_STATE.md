@@ -31,6 +31,7 @@
 - 2026-12-21 : page **À appeler** (`/calls`) : recherche du numéro (PagesJaunes/Maps), enregistrement avec source, appel `tel:`, SMS prérempli (seulement après validation de la démo), suivi et `opt_out`. Test `tests/calls.mjs` 5/5 + E2E 8/8 sur base locale.
 - 2026-12-21 : prospection élargie (100/métier) → 826 prospects ; correctif SIRENE : fiches en diffusion partielle (`[NON-DIFFUSIBLE]`) ignorées (faisait échouer l'insertion : coordonnées NaN) ; 40 démos supplémentaires → 64 démos `qa_passed` au total. Relance « nettoyage » et 440 audits en file (quota du jour atteint).
 - 2026-12-21 : page **Mon entreprise** (`/entreprise`) : CA encaissé par période URSSAF (mensuelle/trimestrielle) + échéance, étapes de démarrage cochables, identité. Icônes PNG → appli installable sur PC (Chrome/Edge, 0 erreur d'installabilité).
+- 2026-12-21 : **Cockpit** (`cockpit/index.html`), application Claude privée et installable sur PC : tableau de bord, liste d'appels, micro-entreprise (encaissements, échéances URSSAF, démarches), Gmail (lecture), assistant Claude intégré. Données = copie de Turso (64 démos, 826 prospects) écrite dans la base de l'artefact ; resynchronisation manuelle.
 - Rien n'a été approuvé, envoyé ni publié : les 24 démos attendent la validation humaine (Projets → « À valider »).
 
 ## Non vérifié / limites connues

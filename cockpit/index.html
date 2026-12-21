@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agence Web AI — Cockpit</title>
+<meta name="claude:search" content="Application de pilotage d'une micro-entreprise de création de sites internet : tableau de bord, liste d'appels de prospects, suivi administratif et chiffre d'affaires, e-mails Gmail et assistant Claude intégré. Interface claire en blanc et encre avec une grande bande jaune pour le chiffre clé, navigation latérale comme un logiciel de gestion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6670,#9aa6b1);--line:light-dark(#e3e7eb,#2a3138);--card:light-dark(#f6f8f9,#161c21);--yel:#ffd84a;--slate:light-dark(#3d4a56,#b8c4cf);--ok:light-dark(#1d7a46,#5fd394);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+a{color:inherit}
+h1{font-size:clamp(32px,4vw,48px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h2{font-size:22px;margin:0 0 12px}
+h3{font-size:16px;margin:0 0 8px}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input,select,textarea{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);width:100%}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+nav{border-right:1px solid var(--line);padding:20px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+nav .brand{font-weight:800;font-size:18px;padding:0 12px 16px}
+nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;font-weight:600;color:var(--slate)}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+nav .foot{margin-top:auto;font-size:13px;color:var(--mute);padding:0 12px}
+main{padding:28px clamp(16px,3vw,40px) 60px;max-width:1240px}
+.view{display:none}.view.on{display:block}
+.slab{background:var(--yel);color:#101418;border-radius:18px;padding:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin:16px 0 24px}
+.slab .big{font-size:clamp(64px,9vw,112px);font-weight:800;line-height:.9}
+.slab p{margin:0;font-size:18px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:24px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:30px;line-height:1.1}
+.kpi span{font-size:13px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.box{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
+.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--slate)}
+.bar i.y{background:var(--yel)}
+ul.plain{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.todo li{display:flex;gap:10px;align-items:flex-start}
+.todo li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--yel);margin-top:7px}
+.muted{color:var(--mute);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.lead{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:grid;gap:10px}
+.lead .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.lead .name{font-weight:800}
+.pill{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.pill.hot{background:var(--yel);color:#101418;border-color:var(--yel)}
+.pill.ok{color:var(--ok)}.pill.no{color:var(--bad)}
+.lead .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.lk{font-size:14px;font-weight:600}
+.check label{flex-direction:row;display:flex;gap:12px;align-items:flex-start;color:var(--ink);font-size:15px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.check input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px}
+.check small{display:block;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.mail{border-bottom:1px solid var(--line);padding:10px 4px;cursor:pointer}
+.mail:hover{background:var(--card)}
+.mail b{display:block}
+.reader{white-space:pre-wrap;border:1px solid var(--line);border-radius:12px;padding:14px;max-height:420px;overflow:auto;font-size:15px;background:#fff;color:#101418}
+.chat{display:grid;gap:12px;margin:16px 0;max-height:60vh;overflow:auto;padding-right:4px}
+.msg{padding:12px 14px;border-radius:14px;white-space:pre-wrap;max-width:85%}
+.msg.u{background:var(--ink);color:var(--bg);justify-self:end}
+.msg.a{background:var(--card);border:1px solid var(--line)}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sugg button{font-weight:500;font-size:14px;min-height:40px}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.warn{border-left:4px solid var(--yel);padding:8px 12px;background:var(--card);border-radius:8px;font-size:14px;margin:12px 0}
+@media(max-width:820px){.app{grid-template-columns:1fr}nav{position:sticky;top:0;height:auto;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px;z-index:5;background:var(--bg)}nav .brand,nav .foot{display:none}nav a{flex:none}.slab{grid-template-columns:1fr}.tools{grid-template-columns:1fr}.bar{grid-template-columns:90px minmax(0,1fr) 34px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav aria-label="Sections">
+  <div class="brand">Agence Web AI</div>
+  <a href="#tableau">Tableau de bord</a>
+  <a href="#appeler">À appeler</a>
+  <a href="#entreprise">Mon entreprise</a>
+  <a href="#mails">E-mails</a>
+  <a href="#assistant">Assistant Claude</a>
+  <div class="foot"><button id="install" hidden>Installer sur le PC</button><p id="sync">Connexion aux données…</p></div>
+</nav>
+<main>
+
+<section class="view" id="v-tableau">
+  <h1 id="headline">Vos démos attendent vos appels</h1>
+  <p class="muted" id="snapnote">Chargement…</p>
+  <div class="slab"><div class="big" id="k-demos">—</div><p id="k-demos-t">démos de sites prêtes à présenter à des artisans qui n'ont pas de site internet</p></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k-pros">—</b><span>entreprises trouvées (SIRENE)</span></div>
+    <div class="kpi"><b id="k-called">0</b><span>appels passés</span></div>
+    <div class="kpi"><b id="k-hot">0</b><span>prospects intéressés</span></div>
+    <div class="kpi"><b id="k-ca">0 €</b><span>encaissé cette année</span></div>
+    <div class="kpi"><b id="k-due">—</b><span id="k-due-t">prochaine déclaration URSSAF</span></div>
+  </div>
+  <div class="grid2">
+    <div class="box"><h2>Prochaines actions</h2><ul class="plain todo" id="todo"></ul></div>
+    <div class="box"><h2>Démos prêtes par métier</h2><div id="bars"></div><p class="note">Entreprises trouvées par métier en gris clair, démos en jaune.</p></div>
+  </div>
+</section>
+
+<section class="view" id="v-appeler">
+  <h1>À appeler</h1>
+  <p class="muted">Cherchez le numéro, appelez, notez le résultat. Script : « Bonjour, ici <span class="me">votre nom</span>. Je fais des sites internet pour les artisans du coin. Je n'ai pas trouvé de site pour votre entreprise, alors je vous en ai préparé un exemple, gratuit et sans engagement. Je peux vous l'envoyer par SMS ? »</p>
+  <div class="tools">
+    <label>Rechercher<input id="q" type="search" placeholder="Nom, ville, métier"></label>
+    <label>Statut<select id="fs"><option value="">Tous</option></select></label>
+    <label>Métier<select id="ft"><option value="">Tous</option></select></label>
+  </div>
+  <p class="muted" id="count"></p>
+  <div id="leads"></div>
+</section>
+
+<section class="view" id="v-entreprise">
+  <h1>Mon entreprise</h1>
+  <div class="grid2">
+    <div class="box">
+      <h2>Chiffre d'affaires et URSSAF</h2>
+      <div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+        <div class="kpi"><b id="ca-prev">0 €</b><span id="ca-prev-t">à déclarer</span></div>
+        <div class="kpi"><b id="ca-cur">0 €</b><span id="ca-cur-t">période en cours</span></div>
+        <div class="kpi"><b id="ca-year">0 €</b><span>depuis le 1er janvier</span></div>
+      </div>
+      <p class="muted">Déclaration à faire vous-même sur <a href="https://www.autoentrepreneur.urssaf.fr">autoentrepreneur.urssaf.fr</a>, même à 0 €.</p>
+      <h3>Enregistrer un encaissement</h3>
+      <form id="payf" class="row">
+        <input id="p-date" type="date" aria-label="Date" style="max-width:170px" required>
+        <input id="p-who" placeholder="Client" aria-label="Client" style="max-width:220px" required>
+        <input id="p-amt" type="number" min="0" step="0.01" placeholder="Montant €" aria-label="Montant en euros" style="max-width:140px" required>
+        <button class="pri">Ajouter</button>
+      </form>
+      <table class="stack" style="margin-top:12px"><thead><tr><th>Date</th><th>Client</th><th>Montant</th><th></th></tr></thead><tbody id="pays"></tbody></table>
+    </div>
+    <div class="box check">
+      <h2 id="steps-t">Démarches</h2>
+      <div id="steps"></div>
+    </div>
+  </div>
+  <div class="box" style="margin-top:20px">
+    <h2>Identité et réglages</h2>
+    <form id="idf" class="grid2" style="gap:12px">
+      <label>Nom et prénom (dénomination)<input id="c-name"></label>
+      <label>SIRET<input id="c-siret" inputmode="numeric"></label>
+      <label>Adresse<input id="c-addr"></label>
+      <label>Téléphone professionnel<input id="c-tel" type="tel"></label>
+      <label>E-mail professionnel<input id="c-mail" type="email"></label>
+      <label>Fréquence de déclaration<select id="c-freq"><option value="quarterly">Trimestrielle</option><option value="monthly">Mensuelle</option></select></label>
+      <label>Adresse de l'appli en ligne (Netlify)<input id="c-url" type="url" placeholder="https://….netlify.app"></label>
+      <div class="row" style="align-self:end"><button class="pri">Enregistrer</button><span class="muted" id="idsaved"></span></div>
+    </form>
+  </div>
+</section>
+
+<section class="view" id="v-mails">
+  <h1>E-mails</h1>
+  <div class="row" id="mailpresets"></div>
+  <form id="mailq" class="row" style="margin:12px 0"><input id="mq" type="search" placeholder="Recherche Gmail (ex. from:urssaf.fr)" aria-label="Recherche Gmail" style="max-width:420px"><button>Chercher</button></form>
+  <p class="muted" id="mailstate"></p>
+  <div class="grid2"><div id="maillist"></div><div id="mailview"><p class="muted">Choisissez un e-mail pour le lire ici.</p></div></div>
+</section>
+
+<section class="view" id="v-assistant">
+  <h1>Assistant Claude</h1>
+  <p class="muted">Il connaît vos prospects, vos appels, votre entreprise et vos encaissements. Il prépare, explique et conseille : rien n'est envoyé ni déclaré à votre place.</p>
+  <div class="sugg" id="sugg"></div>
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <form id="askf" class="row"><textarea id="ask" rows="2" placeholder="Posez votre question…" aria-label="Question pour Claude" style="flex:1 1 320px"></textarea><button class="pri" id="askb">Envoyer</button><button type="button" id="clear">Nouvelle conversation</button></form>
+  <p class="note" id="aistate"></p>
+</section>
+
+</main>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur = n => new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(n||0);
+const TRADES = {plombier:"Plombier",electricien:"Électricien",couvreur:"Couvreur",menuisier:"Menuisier",peintre:"Peintre",macon:"Maçon",paysagiste:"Paysagiste",nettoyage:"Nettoyage",garage:"Garage",renovation:"Rénovation"};
+const STATUS = [["","À appeler"],["called","Appelé"],["callback","Rappeler"],["hot","Intéressé"],["quote","Devis envoyé"],["won","Signé"],["no","Pas intéressé"],["stop","Ne plus contacter"]];
+const stLabel = k => (STATUS.find(s => s[0] === (k||"")) || STATUS[0])[1];
+const STEPS = [
+  ["declared","Déclaration de création faite","Guichet unique : formalites.entreprise.gouv.fr"],
+  ["siret","SIRET reçu","Courrier ou e-mail de l'INSEE ; vérifiable sur annuaire-entreprises.data.gouv.fr"],
+  ["urssaf","Espace URSSAF activé","autoentrepreneur.urssaf.fr : déclaration du chiffre d'affaires"],
+  ["online","Appli de l'agence mise en ligne","Netlify, gratuit : sans elle, les liens de démo ne s'ouvrent pas"],
+  ["impots","Espace professionnel impots.gouv.fr","CFE (exonérée l'année de création)"],
+  ["legal","Mentions légales et CGV relues","À valider vous-même : l'outil ne les rédige pas"],
+  ["bank","Compte bancaire pour l'activité","Dédié obligatoire si le CA dépasse 10 000 € deux années civiles de suite"],
+  ["insurance","Assurance RC Pro","Non obligatoire pour cette activité, recommandée"],
+];
+const S = {snap:null, leads:[], calls:{}, pays:[], admin:{}, loaded:false};
+let db = null;
+
+// ---------- routing ----------
+const VIEWS = ["tableau","appeler","entreprise","mails","assistant"];
+function route(){
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "tableau";
+  for (const x of VIEWS) $("v-"+x).classList.toggle("on", x === v);
+  document.querySelectorAll("nav a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === "#"+v));
+  if (v === "mails") loadMails();
+}
+addEventListener("hashchange", route); route();
+
+// ---------- dates / URSSAF ----------
+const pad = n => String(n).padStart(2,"0");
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const MONTHS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+function periods(freq){
+  const t = new Date(), size = freq === "monthly" ? 1 : 3, sm = Math.floor(t.getMonth()/size)*size;
+  const p = m => { const s = new Date(t.getFullYear(), m, 1), e = new Date(s.getFullYear(), s.getMonth()+size, 0), due = new Date(e.getFullYear(), e.getMonth()+2, 0);
+    const label = size === 1 ? `${MONTHS[s.getMonth()]} ${s.getFullYear()}` : `${s.getMonth()/3+1}${s.getMonth()?"e":"er"} trimestre ${s.getFullYear()}`;
+    return {start:ymd(s), end:ymd(e), due, label}; };
+  return {cur:p(sm), prev:p(sm-size)};
+}
+// Prochaine échéance : la période précédente si son échéance n'est pas passée, sinon la période en cours.
+function nextDecl(freq){ const {cur, prev} = periods(freq), today = new Date(); today.setHours(0,0,0,0); return prev.due >= today ? {next:prev, other:cur, otherLabel:"en cours"} : {next:cur, other:prev, otherLabel:"période précédente"}; }
+const sumPays = (a,b) => S.pays.filter(p => p.date >= a && p.date <= b).reduce((t,p) => t + (+p.amount||0), 0);
+const frDate = d => d.toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
+
+// ---------- rendering ----------
+function demoUrl(l){ const u = (S.admin.appUrl||"").replace(/\/$/,""); return /^https:\/\//.test(u) && l.token ? `${u}/demo/${encodeURIComponent(l.token)}` : ""; }
+function renderDash(){
+  const sn = S.snap;
+  $("k-demos").textContent = S.leads.length || "—";
+  $("k-pros").textContent = sn ? sn.prospects : "—";
+  const calls = Object.values(S.calls);
+  $("k-called").textContent = calls.filter(c => c.status && c.status !== "").length;
+  $("k-hot").textContent = calls.filter(c => ["hot","quote","won"].includes(c.status)).length;
+  const y = new Date().getFullYear();
+  $("k-ca").textContent = eur(sumPays(`${y}-01-01`,`${y}-12-31`));
+  const prev = nextDecl(S.admin.declaration).next;
+  const days = Math.max(0, Math.ceil((prev.due - new Date())/864e5));
+  $("k-due").textContent = `J-${days}`;
+  $("k-due-t").textContent = `déclaration ${prev.label}, avant le ${frDate(prev.due)}`;
+  $("snapnote").textContent = sn ? `Données de prospection au ${new Date(sn.at).toLocaleString("fr-FR",{dateStyle:"long",timeStyle:"short"})} (copie de la base de l'agence).` : S.loaded ? "Aucune donnée de prospection pour l'instant." : "Chargement…";
+  const hot = calls.filter(c => c.status === "hot").length;
+  $("headline").textContent = hot ? `${hot} prospect${hot>1?"s":""} intéressé${hot>1?"s":""} : préparez les devis` : "Vos démos attendent vos appels";
+  // actions
+  const a = S.admin, todo = [];
+  if (!a.checklist?.siret) todo.push("Dès réception du SIRET : le saisir dans Mon entreprise.");
+  if (!a.appUrl) todo.push("Mettre l'appli de l'agence en ligne (Netlify) puis coller son adresse dans Mon entreprise : les liens de démo en dépendent.");
+  if (!a.name || !a.tel) todo.push("Compléter votre nom et votre téléphone (Mon entreprise) : ils servent au script d'appel et aux SMS.");
+  const next = S.leads.filter(l => !S.calls[l.id]?.status).slice(0,3).map(l => l.name);
+  if (next.length) todo.push(`Appeler : ${next.join(", ")}.`);
+  const cb = S.leads.filter(l => S.calls[l.id]?.status === "callback").length;
+  if (cb) todo.push(`${cb} rappel${cb>1?"s":""} prévu${cb>1?"s":""} (À appeler → Rappeler).`);
+  if (days <= 15) todo.push(`Déclarer le CA de ${prev.label} sur l'URSSAF avant le ${frDate(prev.due)}.`);
+  $("todo").innerHTML = todo.map(t => `<li>${esc(t)}</li>`).join("") || "<li>Rien d'urgent.</li>";
+  // bars
+  const by = sn?.byTrade || {}, max = Math.max(1, ...Object.values(by).map(v => v.total||0));
+  $("bars").innerHTML = Object.entries(by).sort((x,y) => (y[1].demos-x[1].demos) || (y[1].total-x[1].total)).map(([k,v]) =>
+    `<div class="bar"><span>${esc(TRADES[k]||k)}</span><span style="position:relative"><i style="width:${(v.total/max*100).toFixed(1)}%;opacity:.25"></i><i class="y" style="position:absolute;top:0;width:${(v.demos/max*100).toFixed(1)}%"></i></span><span>${esc(v.demos)}</span></div>`).join("") || '<p class="muted">—</p>';
+  document.querySelectorAll(".me").forEach(e => e.textContent = a.name || "votre nom");
+}
+
+function leadCard(l){
+  const c = S.calls[l.id] || {}, q = encodeURIComponent(`${l.name} ${l.city||""}`), d = demoUrl(l);
+  const tone = ["hot","quote","won"].includes(c.status) ? "hot" : c.status === "no" || c.status === "stop" ? "no" : c.status ? "ok" : "";
+  return `<article class="lead" data-id="${esc(l.id)}">
+    <div class="top"><div><div class="name">${esc(l.name)}</div><div class="muted">${esc(TRADES[l.trade]||l.trade||"")} · ${esc(l.city||"")}${l.created ? " · créée en "+esc(String(l.created).slice(0,4)) : ""}</div></div>
+    <span class="pill ${tone}">${esc(stLabel(c.status))}</span></div>
+    <div class="row">
+      <a class="lk" href="https://www.pagesjaunes.fr/annuaire/chercherlespros?quoiqui=${q}">PagesJaunes</a>
+      <a class="lk" href="https://www.google.com/maps/search/?api=1&query=${q}">Google Maps</a>
+      ${l.siren ? `<a class="lk" href="https://annuaire-entreprises.data.gouv.fr/entreprise/${encodeURIComponent(l.siren)}">Fiche officielle</a>` : ""}
+      ${d ? `<a class="lk" href="${esc(d)}">Voir la démo</a> <button type="button" data-copy="${esc(d)}">Copier le lien</button>` : '<span class="muted">Lien de démo : renseignez l\'adresse de l\'appli</span>'}
+      ${c.phone ? `<span class="pill">${esc(c.phone)}</span>` : ""}
+    </div>
+    <div class="f">
+      <label>Téléphone trouvé<input data-k="phone" type="tel" value="${esc(c.phone||"")}"></label>
+      <label>Source du numéro<input data-k="source" value="${esc(c.source||"")}" placeholder="PagesJaunes…"></label>
+      <label>Résultat<select data-k="status">${STATUS.map(([k,t]) => `<option value="${k}"${(c.status||"")===k?" selected":""}>${t}</option>`).join("")}</select></label>
+      <label>Note<input data-k="note" value="${esc(c.note||"")}" placeholder="Rappeler mardi…"></label>
+    </div>
+  </article>`;
+}
+function renderLeads(){
+  const q = $("q").value.trim().toLowerCase(), fs = $("fs").value, ft = $("ft").value;
+  const list = S.leads.filter(l => {
+    const c = S.calls[l.id] || {};
+    if (fs === "todo" ? c.status : fs && (c.status||"") !== fs) return false;
+    if (ft && l.trade !== ft) return false;
+    return !q || `${l.name} ${l.city} ${TRADES[l.trade]}`.toLowerCase().includes(q);
+  }).sort((a,b) => (S.calls[a.id]?.status === "stop") - (S.calls[b.id]?.status === "stop"));
+  const focused = document.activeElement?.closest?.(".lead");
+  if (focused && $("leads").contains(focused)) return; // ne pas reconstruire pendant la saisie
+  $("count").textContent = `${list.length} prospect${list.length>1?"s":""} affiché${list.length>1?"s":""}`;
+  $("leads").innerHTML = list.map(leadCard).join("") || '<p class="muted">Aucun prospect pour ce filtre.</p>';
+}
+$("fs").innerHTML = '<option value="">Tous</option><option value="todo">Pas encore appelés</option>' + STATUS.slice(1).map(([k,t]) => `<option value="${k}">${t}</option>`).join("");
+$("ft").innerHTML = '<option value="">Tous</option>' + Object.entries(TRADES).map(([k,t]) => `<option value="${k}">${t}</option>`).join("");
+for (const id of ["q","fs","ft"]) $(id).addEventListener("input", renderLeads);
+$("leads").addEventListener("change", async e => {
+  const f = e.target.closest("[data-k]"), card = e.target.closest(".lead"); if (!f || !card || !db) return;
+  const id = card.dataset.id, cur = {...(S.calls[id]||{})};
+  cur[f.dataset.k] = f.value.trim(); cur.at = new Date().toISOString();
+  S.calls[id] = cur;
+  try { await db.collection("calls").doc(String(id)).set(cur); } catch(err){ $("sync").textContent = "Enregistrement impossible : " + (err.code||"erreur"); }
+  f.blur(); renderLeads(); renderDash();
+});
+$("leads").addEventListener("click", async e => {
+  const b = e.target.closest("[data-copy]"); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copié"; } catch { b.textContent = b.dataset.copy; }
+});
+
+function renderEntreprise(){
+  const a = S.admin, {next, other, otherLabel} = nextDecl(a.declaration), y = new Date().getFullYear();
+  $("ca-prev").textContent = eur(sumPays(next.start, next.end)); $("ca-prev-t").textContent = `${next.label} — à déclarer avant le ${frDate(next.due)}`;
+  $("ca-cur").textContent = eur(sumPays(other.start, other.end)); $("ca-cur-t").textContent = `${other.label} — ${otherLabel}`;
+  $("ca-year").textContent = eur(sumPays(`${y}-01-01`,`${y}-12-31`));
+  $("pays").innerHTML = [...S.pays].sort((p,q) => q.date.localeCompare(p.date)).map(p => `<tr><td>${esc(new Date(p.date+"T12:00").toLocaleDateString("fr-FR"))}</td><td>${esc(p.who)}</td><td>${esc(eur(p.amount))}</td><td><button type="button" data-del="${esc(p.id)}" aria-label="Supprimer">✕</button></td></tr>`).join("") || '<tr><td colspan="4" class="muted">Aucun encaissement enregistré.</td></tr>';
+  const ck = a.checklist || {};
+  $("steps-t").textContent = `Démarches (${STEPS.filter(s => ck[s[0]]).length}/${STEPS.length})`;
+  if (!$("steps").contains(document.activeElement))
+    $("steps").innerHTML = STEPS.map(([k,t,h]) => `<label><input type="checkbox" data-step="${k}"${ck[k]?" checked":""}><span>${esc(t)}<small>${esc(h)}</small></span></label>`).join("");
+  if (!$("idf").contains(document.activeElement)) {
+    for (const [id,k] of [["c-name","name"],["c-siret","siret"],["c-addr","addr"],["c-tel","tel"],["c-mail","mail"],["c-url","appUrl"]]) $(id).value = a[k] || "";
+    $("c-freq").value = a.declaration === "monthly" ? "monthly" : "quarterly";
+  }
+}
+async function saveAdmin(patch){
+  S.admin = {...S.admin, ...patch};
+  renderAll();
+  if (!db) return;
+  try { await db.doc("admin/state").set(S.admin); } catch(err){ $("sync").textContent = "Enregistrement impossible : " + (err.code||"erreur"); }
+}
+$("steps").addEventListener("change", e => { const k = e.target.dataset.step; if (k) saveAdmin({checklist:{...(S.admin.checklist||{}), [k]: e.target.checked}}); });
+$("idf").addEventListener("submit", async e => {
+  e.preventDefault();
+  const url = $("c-url").value.trim();
+  await saveAdmin({name:$("c-name").value.trim(), siret:$("c-siret").value.replace(/\s/g,""), addr:$("c-addr").value.trim(), tel:$("c-tel").value.trim(), mail:$("c-mail").value.trim(), declaration:$("c-freq").value, appUrl: /^https:\/\//.test(url) ? url : ""});
+  $("idsaved").textContent = "Enregistré"; document.activeElement.blur();
+});
+$("p-date").value = ymd(new Date());
+$("payf").addEventListener("submit", async e => {
+  e.preventDefault(); if (!db) return;
+  const p = {date:$("p-date").value, who:$("p-who").value.trim(), amount: Math.round(parseFloat($("p-amt").value)*100)/100};
+  if (!p.date || !p.who || !(p.amount > 0)) return;
+  try { const ref = await db.collection("payments").add(p); S.pays.push({...p, id: ref.id}); $("p-who").value = ""; $("p-amt").value = ""; renderAll(); }
+  catch(err){ $("sync").textContent = "Enregistrement impossible : " + (err.code||"erreur"); }
+});
+$("pays").addEventListener("click", async e => {
+  const id = e.target.closest("[data-del]")?.dataset.del; if (!id || !db) return;
+  try { await db.collection("payments").doc(id).delete(); S.pays = S.pays.filter(p => p.id !== id); renderAll(); } catch {}
+});
+
+function renderAll(){ renderDash(); renderLeads(); renderEntreprise(); }
+renderAll();
+
+// ---------- data ----------
+(async () => {
+  db = await claude.use("db");
+  if (!db) { $("sync").textContent = "Données indisponibles dans cette vue."; return; }
+  const timer = setTimeout(() => { if (!S.loaded) $("sync").textContent = "Les données ne répondent pas encore…"; }, 10000);
+  const ok = () => { S.loaded = true; clearTimeout(timer); $("sync").textContent = "Données à jour"; renderAll(); };
+  const fail = e => { clearTimeout(timer); $("sync").textContent = "Données inaccessibles (" + (e.code||"erreur") + ")"; };
+  db.doc("app/snapshot").onSnapshot(s => { S.snap = s.exists ? s.data() : null; ok(); }, fail);
+  db.collection("leads").onSnapshot(s => { S.leads = s.docs.map(d => ({id:d.id, ...d.data()})).sort((a,b) => (b.score||0)-(a.score||0) || String(b.created||"").localeCompare(String(a.created||""))); ok(); }, fail);
+  db.collection("calls").onSnapshot(s => { S.calls = Object.fromEntries(s.docs.map(d => [d.id, d.data()])); ok(); }, fail);
+  db.collection("payments").onSnapshot(s => { S.pays = s.docs.map(d => ({id:d.id, ...d.data()})); ok(); }, fail);
+  db.doc("admin/state").onSnapshot(s => { S.admin = s.exists ? {...s.data()} : {}; ok(); }, fail);
+})();
+
+// ---------- install ----------
+(async () => {
+  const d = await claude.use("desktop"); if (!d || d.fs || !d.install) return;
+  try { const st = await d.install.state(); const b = $("install");
+    if (st === "available") { b.hidden = false; b.onclick = () => d.install.request().catch(() => {}); }
+    else if (st === "installed" && d.install.open) { b.hidden = false; b.textContent = "Ouvrir l'application"; b.onclick = () => d.install.open().catch(() => {}); }
+  } catch {}
+})();
+
+// ---------- Gmail ----------
+const PRESETS = [["Boîte de réception","in:inbox newer_than:30d -category:promotions -category:social"],["Administratif","from:(urssaf.fr OR inpi.fr OR insee.fr OR impots.gouv.fr OR entreprise.gouv.fr)"],["Non lus","is:unread in:inbox"],["Envoyés","in:sent newer_than:30d"]];
+$("mailpresets").innerHTML = PRESETS.map(([t,q],i) => `<button type="button" data-p="${i}">${t}</button>`).join("");
+let gmail, mailQ = PRESETS[0][1], mailLoaded = "";
+async function gcall(tool, input){
+  const m = gmail ?? (gmail = await claude.use("mcp")); if (!m) throw {code:"unavailable"};
+  const r = await m.callTool("Gmail", tool, input); return r?.payload ?? r;
+}
+async function loadMails(force){
+  if (!force && mailLoaded === mailQ) return; mailLoaded = mailQ;
+  $("mailstate").textContent = "Chargement de Gmail…"; $("maillist").innerHTML = "";
+  try {
+    const p = await gcall("search_threads", {query: mailQ, pageSize: 20, view: "THREAD_VIEW_SUMMARY"});
+    const th = p?.threads || [];
+    $("mailstate").textContent = th.length ? `${th.length} conversation(s) — ${mailQ}` : "Aucun e-mail pour cette recherche.";
+    $("maillist").innerHTML = th.map(t => { const m = t.messages?.[t.messages.length-1] || t;
+      const who = m.sender?.name || m.sender?.email || m.sender || (t.addressDisplayNames && Object.values(t.addressDisplayNames)[0]) || "";
+      return `<div class="mail" tabindex="0" data-t="${esc(t.id)}"><b>${esc(m.subject || t.subject || "(sans objet)")}</b><span class="muted">${esc(typeof who === "string" ? who : JSON.stringify(who))} · ${esc(m.date ? new Date(m.date).toLocaleDateString("fr-FR") : "")}</span><div class="muted">${esc(m.snippet || t.snippet || "")}</div></div>`; }).join("");
+  } catch(e){ mailLoaded = ""; $("mailstate").textContent = e?.code === "not_granted" || e?.code === "unavailable" ? "Gmail n'est pas accessible ici : autorisez le connecteur Gmail quand l'application le demande." : "Gmail ne répond pas : " + (e?.message || e?.code || "erreur"); }
+}
+$("mailpresets").addEventListener("click", e => { const i = e.target.dataset.p; if (i != null) { mailQ = PRESETS[i][1]; loadMails(); } });
+$("mailq").addEventListener("submit", e => { e.preventDefault(); if ($("mq").value.trim()) { mailQ = $("mq").value.trim(); loadMails(true); } });
+let currentMail = "";
+async function openMail(id){
+  $("mailview").innerHTML = '<p class="muted">Ouverture…</p>';
+  try {
+    const t = await gcall("get_thread", {threadId: id, messageFormat: "PLAIN_TEXT"});
+    const msgs = t?.messages || [];
+    currentMail = msgs.map(m => `De : ${typeof m.sender === "string" ? m.sender : (m.sender?.name||"")+" "+(m.sender?.email||"")}\nDate : ${m.date||""}\nObjet : ${m.subject||""}\n\n${m.plaintextBody || m.snippet || ""}`).join("\n\n———\n\n");
+    const view = $("mailview"); view.innerHTML = "";
+    const h = document.createElement("h3"); h.textContent = msgs[0]?.subject || "(sans objet)";
+    const pre = document.createElement("div"); pre.className = "reader"; pre.textContent = currentMail.slice(0, 20000);
+    const row = document.createElement("div"); row.className = "row"; row.style.marginTop = "10px";
+    const ask = document.createElement("button"); ask.className = "pri"; ask.textContent = "Résumer et proposer une réponse";
+    ask.onclick = () => { location.hash = "assistant"; send(`Voici un e-mail reçu. Résume-le en 3 lignes, dis-moi s'il demande une action de ma part (et laquelle, avec la date limite si elle y figure), puis propose un brouillon de réponse que je relirai.\n\n${currentMail.slice(0, 12000)}`); };
+    row.append(ask);
+    if (/^https:\/\//.test(t?.viewUrl||"")) { const a = document.createElement("a"); a.href = t.viewUrl; a.textContent = "Ouvrir dans Gmail"; a.className = "lk"; row.append(a); }
+    view.append(h, pre, row);
+  } catch(e){ $("mailview").innerHTML = '<p class="muted">Impossible d\'ouvrir cet e-mail.</p>'; }
+}
+$("maillist").addEventListener("click", e => { const t = e.target.closest("[data-t]"); if (t) openMail(t.dataset.t); });
+$("maillist").addEventListener("keydown", e => { if (e.key === "Enter") { const t = e.target.closest("[data-t]"); if (t) openMail(t.dataset.t); } });
+
+// ---------- Assistant ----------
+const SUGG = ["Par qui je commence mes appels aujourd'hui, et pourquoi ?","Prépare-moi un SMS de relance pour un artisan qui n'a pas répondu.","Combien je dois déclarer à l'URSSAF et avant quand ?","Que me reste-t-il à faire pour la micro-entreprise ?","Comment répondre à un artisan qui trouve 399 € trop cher ?"];
+$("sugg").innerHTML = SUGG.map((s,i) => `<button type="button" data-s="${i}">${esc(s)}</button>`).join("");
+$("sugg").addEventListener("click", e => { const i = e.target.dataset.s; if (i != null) send(SUGG[i]); });
+let history = []; try { history = JSON.parse(localStorage.getItem("cockpit-chat") || "[]"); } catch {}
+let busy = null;
+function drawChat(live){
+  const c = $("chat"); c.innerHTML = "";
+  for (const m of [...history, ...(live ? [{role:"assistant", content: live}] : [])]) { const d = document.createElement("div"); d.className = "msg " + (m.role === "user" ? "u" : "a"); d.textContent = m.content; c.append(d); }
+  c.scrollTop = c.scrollHeight;
+}
+drawChat();
+function context(){
+  const a = S.admin, {next:prev, other:cur} = nextDecl(a.declaration), y = new Date().getFullYear(), calls = Object.values(S.calls);
+  return `Tu es l'assistant intégré au cockpit de mon entreprise. Je suis micro-entrepreneur (création de sites internet pour artisans et TPE autour du Havre). Mon outil trouve des entreprises dans SIRENE, génère des démos de sites, et je les appelle. Offres : site one-page 249 €, vitrine 399 €, professionnel 499 €, avancé 649 €, maintenance 39 €/mois. Franchise en base de TVA.
+Règles : réponds en français, concret et bref. N'invente jamais de chiffres, coordonnées, avis ou faits : utilise les outils pour lire mes données, et dis quand une information manque. Tu ne peux rien envoyer, déclarer ni payer à ma place : tu prépares, j'agis. Pour les règles fiscales ou URSSAF, indique ce qui est à vérifier sur le site officiel.
+Situation au ${new Date().toLocaleDateString("fr-FR")} : ${S.snap?.prospects ?? "?"} entreprises trouvées, ${S.leads.length} démos prêtes, ${calls.filter(c=>c.status).length} appels notés, ${calls.filter(c=>["hot","quote","won"].includes(c.status)).length} intéressés. CA encaissé ${y} : ${eur(sumPays(`${y}-01-01`,`${y}-12-31`))}. Déclaration ${a.declaration === "monthly" ? "mensuelle" : "trimestrielle"} : prochaine échéance ${prev.label} = ${eur(sumPays(prev.start,prev.end))} à déclarer avant le ${frDate(prev.due)} ; ${cur.label} = ${eur(sumPays(cur.start,cur.end))}. Démarches cochées : ${STEPS.filter(s=>a.checklist?.[s[0]]).map(s=>s[1]).join(", ") || "aucune"}. Identité : ${a.name ? "nom renseigné" : "nom manquant"}, ${a.siret ? "SIRET renseigné" : "SIRET manquant"}, appli en ligne : ${a.appUrl ? "oui" : "non"}.`;
+}
+const TOOLS = [
+  {name:"lister_prospects", description:"Liste les prospects ayant une démo prête, avec métier, ville, année de création, statut d'appel, téléphone et note. Filtres optionnels.", inputSchema:{type:"object",properties:{statut:{type:"string",description:"'' (pas appelé), called, callback, hot, quote, won, no, stop"},metier:{type:"string"},ville:{type:"string"},max:{type:"number"}}},
+   execute: ({statut, metier, ville, max}) => S.leads.filter(l => (statut === undefined || (S.calls[l.id]?.status||"") === statut) && (!metier || (TRADES[l.trade]||l.trade).toLowerCase().includes(metier.toLowerCase()) || l.trade === metier) && (!ville || (l.city||"").toLowerCase().includes(ville.toLowerCase()))).slice(0, Math.min(max||25, 64)).map(l => ({nom:l.name, metier:TRADES[l.trade]||l.trade, ville:l.city, creee:l.created, salaries:l.staff, statut:stLabel(S.calls[l.id]?.status), telephone:S.calls[l.id]?.phone||null, note:S.calls[l.id]?.note||null}))},
+  {name:"encaissements", description:"Liste des encaissements enregistrés (date, client, montant).", inputSchema:{type:"object",properties:{}}, execute: () => S.pays.map(({date,who,amount}) => ({date,client:who,montant:amount}))},
+  {name:"statistiques_prospection", description:"Nombre d'entreprises trouvées et de démos par métier.", inputSchema:{type:"object",properties:{}}, execute: () => S.snap?.byTrade || {}},
+];
+async function send(text){
+  text = String(text||"").trim(); if (!text || busy) return;
+  const sample = await claude.use("sample");
+  if (!sample) { $("aistate").textContent = "L'assistant n'est pas disponible dans cette vue."; return; }
+  history.push({role:"user", content:text}); drawChat("…");
+  $("ask").value = ""; $("askb").disabled = true; busy = new AbortController(); $("aistate").textContent = "Claude réfléchit…";
+  const h = history.slice(-12); while (h.length && h[0].role !== "user") h.shift();
+  const msgs = [{role:"user", content: context()}, {role:"assistant", content:"Compris. Je t'écoute."}, ...h];
+  try {
+    const r = await sample(msgs, {modelTier:"default", cache:false, signal: busy.signal, tools: TOOLS, onText: ({text}) => drawChat(text || "…")});
+    history.push({role:"assistant", content: r.text}); $("aistate").textContent = r.truncated ? "Réponse tronquée." : "";
+  } catch(e){
+    history.pop(); $("ask").value = text;
+    $("aistate").textContent = e?.code === "not_granted" ? "Autorisez l'accès à Claude pour utiliser l'assistant." : e?.code === "rate_limited" ? "Limite atteinte : réessayez dans quelques minutes." : "Claude n'a pas pu répondre (" + (e?.code||"erreur") + ").";
+  }
+  busy = null; $("askb").disabled = false; drawChat();
+  try { localStorage.setItem("cockpit-chat", JSON.stringify(history.slice(-40))); } catch {}
+}
+$("askf").addEventListener("submit", e => { e.preventDefault(); send($("ask").value); });
+$("ask").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send($("ask").value); } });
+$("clear").addEventListener("click", () => { busy?.abort(); history = []; try { localStorage.removeItem("cockpit-chat"); } catch {} drawChat(); });
+
+addEventListener("claude:export", e => e.detail.setRows("#leads", S.leads.map(l => ({Entreprise:l.name, Métier:TRADES[l.trade]||l.trade, Ville:l.city, Statut:stLabel(S.calls[l.id]?.status), Téléphone:S.calls[l.id]?.phone||"", Note:S.calls[l.id]?.note||"", Démo:demoUrl(l)}))));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
