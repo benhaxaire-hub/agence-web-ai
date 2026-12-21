@@ -25,7 +25,7 @@
 
 ## Nuit du 2026-12-20 (travail autonome, rien envoyé, rien dépensé)
 - Base Turso `agence` remplie en réel : 219 prospects SIRENE (10 métiers, rayon 30 km du Havre), 24 démos générées (v2) et toutes `qa_passed` (score QA 83–94).
-- 29 audits restés en file : quota journalier du prospecteur (200) atteint → s'exécutent au prochain passage.
+- 219/219 audits terminés (les 29 derniers le 2026-12-21, après remise à zéro du quota journalier). File vide.
 - Aucun prospect n'atteint 55 (seuil « qualifié ») : sans OSM, pas de téléphone/site → max 53. Cibles choisies à la main : PME locales récentes ou avec salariés, hors grands groupes/franchises.
 - Correctifs : liens démo/formulaire réécrits vers l'adresse publique (`rebaseAppUrls`) ; villes SIRENE en casse normale, enseigne dupliquée retirée (`cityLabel`, `displayName`).
 - Rien n'a été approuvé, envoyé ni publié : les 24 démos attendent la validation humaine (Projets → « À valider »).
