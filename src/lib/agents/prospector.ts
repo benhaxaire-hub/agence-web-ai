@@ -25,6 +25,11 @@ interface Candidate {
 }
 
 const now = () => new Date().toISOString();
+/** Coordonnée SIRENE → nombre fini, sinon absente (certaines fiches renvoient une valeur vide ou non numérique). */
+const coord = (v: string | number | undefined | null) => {
+  const n = typeof v === "number" ? v : v ? Number(v) : NaN;
+  return Number.isFinite(n) ? n : undefined;
+};
 
 // ---------- Source 1 : SIRENE ----------
 interface ReResult {
@@ -46,6 +51,8 @@ async function fromSirene(trade: Trade, lat: number, lon: number, radiusKm: numb
       if (!r.nom_complet || r.nom_complet.includes("NON-DIFFUSIBLE")) continue;
       const e = r.matching_etablissements?.find((m) => m.etat_administratif !== "F") ?? r.siege;
       if (!e) continue;
+      // Diffusion partielle demandée par l'entrepreneur (adresse/coordonnées masquées) : on respecte ce choix, fiche ignorée.
+      if (JSON.stringify(e).includes("NON-DIFFUSIBLE")) continue;
       const src: Source = { field: "identité, adresse, NAF, date de création", source: "SIRENE (API Recherche d'entreprises)", url: `https://annuaire-entreprises.data.gouv.fr/entreprise/${r.siren}`, at: now() };
       out.push({
         name: r.nom_complet,
@@ -59,8 +66,8 @@ async function fromSirene(trade: Trade, lat: number, lon: number, radiusKm: numb
         address: e.adresse,
         postcode: e.code_postal,
         city: e.libelle_commune,
-        lat: e.latitude ? Number(e.latitude) : undefined,
-        lon: e.longitude ? Number(e.longitude) : undefined,
+        lat: coord(e.latitude),
+        lon: coord(e.longitude),
         sources: [src],
       });
     }
@@ -97,8 +104,8 @@ async function fromOsm(trade: Trade, lat: number, lon: number, radiusKm: number)
         address: [t["addr:housenumber"], t["addr:street"]].filter(Boolean).join(" ") || undefined,
         postcode: t["addr:postcode"],
         city: t["addr:city"],
-        lat: e.lat ?? e.center?.lat,
-        lon: e.lon ?? e.center?.lon,
+        lat: coord(e.lat ?? e.center?.lat),
+        lon: coord(e.lon ?? e.center?.lon),
         phone: t.phone || t["contact:phone"],
         email: t.email || t["contact:email"],
         website: t.website || t["contact:website"],
