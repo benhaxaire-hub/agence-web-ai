@@ -232,12 +232,21 @@ export async function rescore(id: number) {
 
 /** Étape 2-3 : audit du site existant puis qualification. */
 export async function auditProspect(id: number) {
-  const p = await get<{ website: string | null; stage: string }>("SELECT website, stage FROM prospects WHERE id=?", id);
+  const p = await get<{ website: string | null; stage: string; email: string | null; sources: string }>(
+    "SELECT website, stage, email, sources FROM prospects WHERE id=?", id,
+  );
   if (!p) throw new Error("Prospect introuvable");
   if (p.website) {
     const a = await auditWebsite(p.website);
     await run("UPDATE prospects SET web_audit=? WHERE id=?", JSON.stringify(a), id);
     await log("prospect", id, "Étape 2 — site analysé", a.error ?? `score ${a.score}/100`);
+    // E-mail publié par l'entreprise sur son propre site : on le garde, avec sa source.
+    const email = a.emails?.[0];
+    if (!p.email && email) {
+      const src: Source = { field: "e-mail", source: "site web de l'entreprise (page d'accueil)", url: a.url, at: now() };
+      await run("UPDATE prospects SET email=?, sources=? WHERE id=? AND email IS NULL", email, JSON.stringify([...parseJson<Source[]>(p.sources, []), src]), id);
+      await log("prospect", id, "E-mail trouvé sur le site de l'entreprise", email);
+    }
   }
   await rescore(id);
   const q = (await get<{ score: number }>("SELECT score FROM prospects WHERE id=?", id))!;

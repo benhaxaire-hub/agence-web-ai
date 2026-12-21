@@ -75,3 +75,11 @@ test("inCity : prépositions contractées", () => {
   assert.equal(inCity("La Rivière-Saint-Sauveur"), "à La Rivière-Saint-Sauveur");
   assert.equal(inCity(""), "");
 });
+
+import { emailsInHtml } from "../src/lib/sanitize.ts";
+
+test("emailsInHtml : adresses publiées, sans faux positifs", () => {
+  const html = `<a href="mailto:Contact@Plomberie-Dupont.fr">Écrire</a> devis&#64;dupont.fr logo@2x.png
+    <img src="a@2x.jpg"> votre@email.fr x@sentry.io.example user@example.com info@sentry.wixpress.com`;
+  assert.deepEqual(emailsInHtml(html), ["contact@plomberie-dupont.fr", "devis@dupont.fr"]);
+});

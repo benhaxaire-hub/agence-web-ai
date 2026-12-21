@@ -30,3 +30,8 @@ Les démos et brouillons d'e-mails peuvent être générés ailleurs qu'en produ
 ## 2026-12-21 — File serverless : échéance unique et reprise
 Limite Netlify gratuite : 10 s par requête. `runQueue` fixe une échéance (7 s) ; chaque `fetch` prend un délai ≤ temps restant ; les tâches à appels externes (recherche, génération, audit d'un site) ne démarrent qu'en tête d'exécution ; une recherche s'interrompt avant l'échéance et se met en file avec `offset` (chaîne bornée : l'offset croît jusqu'au nombre de candidats). Écarté : fonctions d'arrière-plan (payantes), baisser la limite de recherche (perd des prospects).
 Toute écriture SQL convertit NaN/±Infinity en NULL (`finiteArgs`) : une donnée externe invalide ne doit jamais faire échouer une tâche entière.
+
+## 2026-12-21 — Envoi automatique des e-mails de prospection (autorisation permanente de l'utilisateur)
+L'utilisateur a demandé l'envoi automatique, sans validation au cas par cas. Mise en œuvre : `scripts/outbox.mjs` (sans dépendance, API HTTP libSQL) désigne les e-mails à envoyer ; une tâche planifiée Claude (jours ouvrés, matin) les envoie depuis Gmail puis les enregistre (`sent`), et traite les réponses (STOP → `opt_out`, réponse → `replied`).
+Garde-fous : adresse publique avec source (jamais devinée), `opt_out` respecté, démo publique joignable (HTTP 200) sinon rien n'est envoyé, 20 envois/jour, 1 premier contact + 1 relance à J+7, plus rien après une réponse. Les réponses des prospects ne reçoivent qu'un brouillon : l'utilisateur répond lui-même.
+Adresses : OSM (`email`, `contact:email`), site de l'entreprise (`emailsInHtml` à l'audit), saisie manuelle sur la fiche prospect.

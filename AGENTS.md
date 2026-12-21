@@ -27,9 +27,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Règles métier non négociables
 - Ne jamais inventer : avis, certifications, réalisations, tarifs du client, coordonnées, ancienneté, mentions légales/fiscales. Champ inconnu → liste `missing`.
 - Chaque donnée de prospect garde sa source (`sources`). Respecter `opt_out`. Données professionnelles publiques uniquement.
-- Autorisation humaine obligatoire : envoi d'e-mail, devis définitif, publication, suppression, dépense, abonnement.
+- Autorisation humaine obligatoire : devis définitif, publication, suppression, dépense, abonnement. E-mails de prospection : autorisation permanente donnée le 2026-12-21, envoi automatique uniquement via `scripts/outbox.mjs` et ses garde-fous (voir `DECISIONS.md`).
 - IA seulement si elle apporte une valeur ; sinon code déterministe. Ne jamais estimer/inventer des tokens.
 - Toute server action commence par `await requireAuth()`. Secrets uniquement en variables d'environnement.
 
 ## Commandes
-`npm run dev` · `npm run build` · `npm run typecheck` · `npx eslint src` · `node tests/e2e.mjs` et `node tests/calls.mjs` (instance lancée, base de test) · `npm run qa:browser -- <siteId> <token>`
+`npm run dev` · `npm run build` · `npm run typecheck` · `npx eslint src` · `npm test` (unitaires) · `node tests/e2e.mjs` et `node tests/calls.mjs` (instance lancée, base de test) · `node scripts/outbox.mjs status|due` (boîte d'envoi) · `npm run qa:browser -- <siteId> <token>`

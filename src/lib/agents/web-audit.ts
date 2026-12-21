@@ -1,6 +1,7 @@
 import "server-only";
 import { USER_AGENT } from "../http";
 import { netTimeout } from "../env";
+import { emailsInHtml } from "../sanitize";
 
 /** Audit déterministe d'une page d'accueil (1 requête GET, respect de robots.txt). */
 export interface WebAudit {
@@ -9,6 +10,7 @@ export interface WebAudit {
   checks: { label: string; ok: boolean; weight: number }[];
   loadMs?: number;
   error?: string;
+  emails?: string[]; // adresses publiées sur la page d'accueil par l'entreprise
   at: string;
 }
 
@@ -68,5 +70,5 @@ export async function auditWebsite(raw: string): Promise<WebAudit> {
     { label: "Contenu récent (© de moins de 3 ans)", ok: lastYear === null ? true : year - lastYear < 3, weight: 8 },
   ];
   const score = checks.reduce((s, c) => s + (c.ok ? c.weight : 0), 0);
-  return { url: final.href, score, checks, loadMs, at };
+  return { url: final.href, score, checks, loadMs, emails: emailsInHtml(html).slice(0, 5), at };
 }

@@ -15,3 +15,20 @@ export function isNonDiffusible(record: unknown): boolean {
 export function finiteArgs<T>(args: T[]): (T | null)[] {
   return args.map((a) => (typeof a === "number" && !Number.isFinite(a) ? null : a));
 }
+
+/**
+ * Adresses e-mail publiées sur une page web par l'entreprise elle-même (liens mailto: et texte).
+ * Exclut les faux positifs courants (images @2x, domaines techniques, exemples).
+ */
+export function emailsInHtml(html: string): string[] {
+  const found = new Set<string>();
+  const decoded = html.replace(/&#64;|&#x40;|\[at\]|\(at\)/gi, "@");
+  for (const m of decoded.matchAll(/(?:mailto:)?([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,24})/gi)) {
+    const e = m[1].toLowerCase().replace(/\.+$/, "");
+    if (/\.(png|jpe?g|gif|webp|svg|css|js)$/.test(e)) continue;
+    if (/@(example|exemple|domain|domaine|sentry|wixpress|sentry-next|email)\./.test(e)) continue;
+    if (/^(nom|name|votre|your|email|user|exemple|example)@/.test(e)) continue;
+    found.add(e);
+  }
+  return [...found];
+}

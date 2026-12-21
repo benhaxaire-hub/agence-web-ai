@@ -12,7 +12,7 @@
 - [ ] Annuaires (118712, PagesJaunes) inaccessibles depuis le conteneur cloud et clé Render refusée (401) : déploiement et recherche de numéros à faire par l'utilisateur.
 - [ ] Seuil de qualification : sans OSM le score plafonne à 53 (< 55) → revoir le barème quand OSM est indisponible.
 - [ ] Tester Overpass (OSM) depuis l'hébergement final (téléphones/sites publics → meilleur scoring).
-- [ ] Envoi SMTP optionnel (Brevo/Resend) derrière l'autorisation existante (`approved` → `sent`).
+- [x] Envoi automatique des e-mails (Gmail via tâche planifiée Claude + `scripts/outbox.mjs`). Limite : les 64 prospects actuels n'ont pas d'adresse publique.
 - [ ] Sauvegardes : export Turso régulier (`turso db shell agence .dump`).
 - [ ] Notifications push (Web Push) pour demandes reçues via formulaires.
 - [ ] Upload de photos client (aujourd'hui : URL https fournies).
