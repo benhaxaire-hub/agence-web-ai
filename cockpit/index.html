@@ -87,7 +87,7 @@ td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
   <a href="#entreprise">Mon entreprise</a>
   <a href="#mails">E-mails</a>
   <a href="#assistant">Assistant Claude</a>
-  <div class="foot"><button id="install" hidden>Installer sur le PC</button><p id="sync">Connexion aux données…</p></div>
+  <div class="foot"><button id="shortcut" class="pri" hidden style="width:100%;margin-bottom:8px">Télécharger le raccourci bureau</button><button id="install" hidden>Installer sur le PC</button><p id="sync">Connexion aux données…</p></div>
 </nav>
 <main>
 
@@ -377,6 +377,18 @@ renderAll();
     if (st === "available") { b.hidden = false; b.onclick = () => d.install.request().catch(() => {}); }
     else if (st === "installed" && d.install.open) { b.hidden = false; b.textContent = "Ouvrir l'application"; b.onclick = () => d.install.open().catch(() => {}); }
   } catch {}
+})();
+
+// ---------- raccourci bureau (.url Windows) ----------
+(async () => {
+  const dl = await claude.use("downloads"); if (!dl) return;
+  const b = $("shortcut"); b.hidden = false;
+  b.onclick = async () => {
+    try {
+      await dl.save({filename: "Agence Web AI - Cockpit.url", data: "[InternetShortcut]\r\nURL=https://claude.ai/artifact/SX5qe2NzmTbjMQGLQZxt34\r\n"});
+      b.textContent = "Téléchargé : glissez-le sur le bureau";
+    } catch { b.textContent = "Téléchargement refusé : réessayer"; }
+  };
 })();
 
 // ---------- Gmail ----------
