@@ -31,6 +31,7 @@ export default async function Dashboard() {
         <Stat label="Nouveaux (7 j)" value={await n("SELECT COUNT(*) n FROM prospects WHERE created_at >= datetime('now','-7 days')")} href="/prospects?stage=new" />
         <Stat label="Qualifiés" value={await n("SELECT COUNT(*) n FROM prospects WHERE stage='qualified'")} href="/prospects?stage=qualified" />
         <Stat label="Sites générés" value={await n("SELECT COUNT(*) n FROM sites")} href="/projects" />
+        <Stat label="À appeler" value={await n("SELECT COUNT(*) n FROM prospects p WHERE p.opt_out=0 AND p.stage IN ('demo','to_contact','follow_up') AND EXISTS (SELECT 1 FROM sites s WHERE s.prospect_id=p.id)")} href="/calls" tone="warn" />
         <Stat label="Devis envoyés" value={await n("SELECT COUNT(*) n FROM quotes WHERE status IN ('sent','accepted','refused')")} href="/sales" />
         <Stat label="Clients signés" value={await n("SELECT COUNT(*) n FROM clients")} href="/clients" tone="ok" />
         <Stat label="CA encaissé" value={eur(revenue)} href="/clients" />

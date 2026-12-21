@@ -126,6 +126,32 @@ export async function setStage(f: FormData) {
   if (stage === "signed") await run("INSERT OR IGNORE INTO clients (prospect_id) VALUES (?)", id);
   await log("prospect", id, "Étape CRM", `→ ${STAGES.find(([k]) => k === stage)?.[1]}`);
   revalidatePath("/crm");
+  revalidatePath("/calls");
+}
+
+/** Numéro trouvé à la main (annuaire, fiche Google…) : enregistré avec sa source, sans écraser un numéro existant. */
+export async function savePhone(f: FormData) {
+  await requireAuth();
+  const id = num(f, "id");
+  const phone = str(f, "phone");
+  const source = str(f, "source");
+  if (!phone || !source || !/^[+\d][\d\s.()-]{7,}$/.test(phone)) return;
+  const p = await get<{ phone: string | null; sources: string }>("SELECT phone, sources FROM prospects WHERE id=?", id);
+  if (!p || p.phone) return;
+  const src = parseJson<unknown[]>(p.sources, []);
+  src.push({ field: "téléphone", source: `Vérification manuelle : ${source.slice(0, 120)}`, at: new Date().toISOString() });
+  await run("UPDATE prospects SET phone=?, sources=?, updated_at=datetime('now') WHERE id=?", phone, JSON.stringify(src), id);
+  await log("prospect", id, "Étape 2 — téléphone vérifié manuellement", source.slice(0, 120));
+  await rescore(id);
+  revalidatePath("/calls");
+}
+
+export async function optOutAction(f: FormData) {
+  await requireAuth();
+  const id = num(f, "id");
+  await run("UPDATE prospects SET opt_out=1, updated_at=datetime('now') WHERE id=?", id);
+  await log("prospect", id, "Ne plus contacter", "demande du prospect");
+  revalidatePath("/calls");
 }
 
 export async function auditAction(f: FormData) {
@@ -209,6 +235,7 @@ export async function approveSite(f: FormData) {
   ]);
   await draftEmail(site.prospect_id).catch(() => null);
   revalidatePath(`/projects/${id}`);
+  revalidatePath("/calls");
 }
 
 export async function markPublished(f: FormData) {

@@ -10,7 +10,7 @@ const ITEMS = [
   ["/more", "Plus", "M5 12h.01M12 12h.01M19 12h.01"],
 ] as const;
 
-const MORE = ["/agents", "/sales", "/clients", "/settings", "/quotes", "/more"];
+const MORE = ["/calls", "/agents", "/sales", "/clients", "/settings", "/quotes", "/more"];
 
 export function BottomNav() {
   const path = usePathname();

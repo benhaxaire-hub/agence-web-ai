@@ -28,6 +28,7 @@
 - 219/219 audits terminés (les 29 derniers le 2026-12-21, après remise à zéro du quota journalier). File vide.
 - Aucun prospect n'atteint 55 (seuil « qualifié ») : sans OSM, pas de téléphone/site → max 53. Cibles choisies à la main : PME locales récentes ou avec salariés, hors grands groupes/franchises.
 - Correctifs : liens démo/formulaire réécrits vers l'adresse publique (`rebaseAppUrls`) ; villes SIRENE en casse normale, enseigne dupliquée retirée (`cityLabel`, `displayName`).
+- 2026-12-21 : page **À appeler** (`/calls`) : recherche du numéro (PagesJaunes/Maps), enregistrement avec source, appel `tel:`, SMS prérempli (seulement après validation de la démo), suivi et `opt_out`. Test `tests/calls.mjs` 5/5 + E2E 8/8 sur base locale.
 - Rien n'a été approuvé, envoyé ni publié : les 24 démos attendent la validation humaine (Projets → « À valider »).
 
 ## Non vérifié / limites connues

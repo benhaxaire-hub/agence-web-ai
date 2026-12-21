@@ -16,10 +16,13 @@ Ce que l'outil ne peut pas faire seul, et ne doit pas faire : contacter quelqu'u
 1. **Mettre l'appli en ligne** : `DEPLOY_NETLIFY.md` (gratuit, ≈ 5 min). Sans cela, les liens de démo ne s'ouvrent pas chez le client.
    Jeton Turso : en créer un sans expiration (celui de la nuit expire sous 48 h et n'a été conservé nulle part).
 2. **Paramètres → Votre entreprise** : nom, téléphone, e-mail. Ils apparaissent dans les e-mails et les devis.
-3. **Projets** : ouvrir les 24 démos « À valider », vérifier chacune en 30 s et cliquer *Valider la démo* pour celles qui sont correctes.
-4. **Trouver le numéro** de chaque entreprise : PagesJaunes, ou Google Maps sur le nom et la ville. SIRENE ne publie pas les téléphones. Noter le numéro dans la fiche prospect (champ Téléphone) et sa source dans les notes.
-5. **Appeler** : 10 appels ≈ 30 min. Script ci-dessous. Envoyer ensuite le lien de démo par SMS ou par e-mail (fiche prospect → *Préparer un e-mail* ; puis Commercial → *Autoriser l'envoi* → *Ouvrir dans ma messagerie*).
-6. **Devis** : depuis la fiche prospect, formule « Site vitrine » (399 €) ou « One-page » (249 €), avec maintenance à 39 €/mois.
+3. **Accueil → « À appeler »** (ou Plus → À appeler) : tout se fait sur cette page, sur le téléphone.
+   - *Voir la démo* (30 s) puis *Valider la démo* si elle est correcte.
+   - *PagesJaunes* / *Google Maps* ouvrent la recherche du numéro (SIRENE ne publie pas les téléphones) ; le noter avec sa source → *Enregistrer*.
+   - *Appeler* (script dépliable en haut de page), puis *SMS avec la démo* : message prérempli avec le lien.
+   - Noter le résultat : *Appelé*, *Intéressé*, *Rappeler*, *Pas intéressé* ou *Ne plus contacter*.
+4. **E-mail** (si le prospect le préfère) : fiche prospect → *Préparer un e-mail* ; puis Commercial → *Autoriser l'envoi* → *Ouvrir dans ma messagerie*.
+5. **Devis** : depuis la fiche prospect, formule « Site vitrine » (399 €) ou « One-page » (249 €), avec maintenance à 39 €/mois.
 
 ## Script d'appel (60 secondes)
 > Bonjour, [prénom] de [votre entreprise], au Havre. Je fais des sites internet pour les artisans du coin.
