@@ -34,6 +34,7 @@ export async function templateEmail(p: Record<string, unknown>, demoUrl: string 
   const trade = tradeByKey(p.trade as string)?.label.toLowerCase() ?? "artisan";
   p = { ...p, name: displayName(String(p.name)), city: cityLabel(p.city as string) || null };
   const f = findings(p);
+  const origin = parseJson<{ field: string; source: string }[]>(p.sources as string, []).filter((x) => x.field === "e-mail").at(-1)?.source;
   const sender = senderName(s);
   const where = inCity(p.city as string | null);
   const who = `${p.name} (${trade}${where ? ` ${where}` : ""}${p.created_on ? `, entreprise créée en ${String(p.created_on).slice(0, 4)}` : ""})`;
@@ -44,7 +45,9 @@ export async function templateEmail(p: Record<string, unknown>, demoUrl: string 
     `Je suis ${sender}, je crée des sites internet pour les artisans et petites entreprises autour du Havre.`,
     f.length
       ? `En regardant la présence en ligne de ${who}, j'ai remarqué que ${f.join(" ; ")}.`
-      : `Je n'ai pas trouvé de site internet pour ${who} dans les annuaires ouverts.`,
+      : p.website
+        ? `J'ai consulté le site internet de ${who}.`
+        : `Je n'ai pas trouvé de site internet pour ${who} dans les annuaires ouverts.`,
     "",
     demoUrl
       ? `J'ai préparé une maquette gratuite et sans engagement pour vous donner une idée du résultat : ${demoUrl}\n(Elle est privée, non publiée, et reste à compléter avec vos informations.)`
@@ -57,7 +60,7 @@ export async function templateEmail(p: Record<string, unknown>, demoUrl: string 
     [s.company.phone, s.company.email].filter(Boolean).join(" · "),
     "",
     "—",
-    "Vous recevez ce message car vos coordonnées professionnelles sont publiques. Pour ne plus être contacté, répondez simplement « STOP ».",
+    `Vous recevez ce message car vos coordonnées professionnelles sont publiques${origin ? ` (source : ${origin})` : ""}. Pour ne plus être contacté, répondez simplement « STOP ».`,
   ].join("\n");
   return { subject, body };
 }

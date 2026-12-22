@@ -35,3 +35,8 @@ Toute écriture SQL convertit NaN/±Infinity en NULL (`finiteArgs`) : une donné
 L'utilisateur a demandé l'envoi automatique, sans validation au cas par cas. Mise en œuvre : `scripts/outbox.mjs` (sans dépendance, API HTTP libSQL) désigne les e-mails à envoyer ; une tâche planifiée Claude (jours ouvrés, matin) les envoie depuis Gmail puis les enregistre (`sent`), et traite les réponses (STOP → `opt_out`, réponse → `replied`).
 Garde-fous : adresse publique avec source (jamais devinée), `opt_out` respecté, démo publique joignable (HTTP 200) sinon rien n'est envoyé, 20 envois/jour, 1 premier contact + 1 relance à J+7, plus rien après une réponse. Les réponses des prospects ne reçoivent qu'un brouillon : l'utilisateur répond lui-même.
 Adresses : OSM (`email`, `contact:email`), site de l'entreprise (`emailsInHtml` à l'audit), saisie manuelle sur la fiche prospect.
+
+## 2026-12-22 — Adresses e-mail : annuaire public RGE (ADEME)
+- `scripts/outbox.mjs enrich` (aussi au début de `due`) rapproche les prospects sans e-mail par SIRET, sinon SIREN en Normandie ; source enregistrée. Pas de groupe (≥ 50 salariés), aucune adresse devinée.
+- `src/lib/contact.ts` (`outreachState`) : une entreprise qui a, ou pourrait avoir, un site est d'abord auditée. Site correct (≥ 75) ou impossible à consulter → pas d'e-mail automatique. On n'écrit jamais « pas de site » sans l'avoir vérifié.
+- Le pied de l'e-mail indique la source de l'adresse. Les tâches `:outbox:` passent en priorité dans la file.

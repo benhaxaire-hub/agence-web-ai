@@ -51,3 +51,4 @@
 - Overpass (OSM) et appels IA réels : non testés ici (réseau bloqué / pas de clé).
 - Pas d'envoi SMTP : envoi via messagerie de l'utilisateur (mailto) après autorisation.
 - Factures non générées (à faire avec un outil de facturation conforme).
+- 2026-12-22 — **Adresses e-mail trouvées** : 53 prospects via l'annuaire public RGE (`outbox.mjs enrich`, relancé chaque jour). Enchaînement automatique : vérification du site → démo → brouillon → envoi du matin.

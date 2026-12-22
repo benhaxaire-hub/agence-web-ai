@@ -1,4 +1,5 @@
 import "server-only";
+import { ownDomain } from "../contact";
 import { get, log, parseJson, run } from "../db";
 import { cachedFetch, sleep } from "../http";
 import { dedupeKey, distanceKm, slugify, tradeByKey, tradeByNaf, type Trade } from "../domain";
@@ -247,6 +248,14 @@ export async function auditProspect(id: number) {
       await run("UPDATE prospects SET email=?, sources=? WHERE id=? AND email IS NULL", email, JSON.stringify([...parseJson<Source[]>(p.sources, []), src]), id);
       await log("prospect", id, "E-mail trouvé sur le site de l'entreprise", email);
     }
+  } else if (ownDomain(p.email)) {
+    // Adresse sur un domaine propre : l'entreprise a peut-être un site. On vérifie avant d'affirmer le contraire.
+    const a = await auditWebsite(`https://${ownDomain(p.email)}`);
+    const found = !a.error && a.checks.some((c) => c.label === "Réponse HTTP 200" && c.ok);
+    const src: Source = { field: "site web", source: "domaine de l'adresse e-mail professionnelle, page consultée", url: a.url, at: now() };
+    await run("UPDATE prospects SET web_audit=?, website=?, sources=? WHERE id=? AND website IS NULL",
+      JSON.stringify(a), found ? a.url : null, JSON.stringify([...parseJson<Source[]>(p.sources, []), ...(found ? [src] : [])]), id);
+    await log("prospect", id, "Étape 2 — domaine de l'e-mail vérifié", found ? `site trouvé, score ${a.score}/100` : "aucun site joignable");
   }
   await rescore(id);
   const q = (await get<{ score: number }>("SELECT score FROM prospects WHERE id=?", id))!;

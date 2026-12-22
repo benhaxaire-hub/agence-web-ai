@@ -5,13 +5,17 @@
 //
 //   node scripts/outbox.mjs due            -> JSON des e-mails à envoyer maintenant (premiers contacts + relances)
 //                                             et mise en file des démos / brouillons manquants
+//   node scripts/outbox.mjs enrich         -> recherche des adresses manquantes, sans préparer d'envoi
 //   node scripts/outbox.mjs sent <emailId> <gmailMessageId>
 //   node scripts/outbox.mjs reply <adresse> stop|interested|other
 //   node scripts/outbox.mjs status         -> compteurs
 //
 // Garde-fous : adresse publique avec source, opt_out respecté, démo joignable publiquement (HTTP 200),
 // 20 envois max par jour, 1 premier contact + 1 seule relance (J+7) par prospect, jamais après une réponse.
+// Coordonnées : annuaire public RGE de l'ADEME (Licence Ouverte), rapproché par SIREN/SIRET, à chaque `due` ou via `enrich`.
 // Variables : DATABASE_URL (libsql://…), DATABASE_AUTH_TOKEN (sinon jeton d'un jour demandé à api.turso.tech), APP_URL.
+
+import { outreachState, ownWebsite, pickRge } from "../src/lib/contact.ts";
 
 const DB_URL = (process.env.DATABASE_URL || "libsql://agence-benhxr.aws-eu-central-1.turso.io").replace(/^libsql:/, "https:");
 const APP = (process.env.APP_URL || "https://agence-web-ai.netlify.app").replace(/\/$/, "");
@@ -67,6 +71,37 @@ async function sentToday() {
   return (await q("SELECT COUNT(*) n FROM emails WHERE status='sent' AND sent_at >= date('now')"))[0].n;
 }
 
+const RGE = "https://data.ademe.fr/data-fair/api/v1/datasets/liste-des-entreprises-rge-2/lines";
+/** Cherche l'adresse publique des prospects qui n'en ont pas. Rien n'est déduit : seule la fiche de la même entreprise compte. */
+async function enrich() {
+  const ps = await q("SELECT id, siren, siret, staff_band, sources, phone, website FROM prospects WHERE email IS NULL AND siren IS NOT NULL AND opt_out=0");
+  let emails = 0, phones = 0, websites = 0;
+  for (let i = 0; i < ps.length; i += 40) {
+    const part = ps.slice(i, i + 40);
+    const r = await fetch(`${RGE}?size=1000&qs=${encodeURIComponent(part.map((p) => `siret:${p.siren}*`).join(" OR "))}`, { signal: AbortSignal.timeout(30000) });
+    if (!r.ok) throw new Error(`Annuaire RGE : HTTP ${r.status}`);
+    const { results } = await r.json();
+    for (const p of part) {
+      const l = pickRge(p, results);
+      const email = l?.email.trim().toLowerCase();
+      if (!email || !EMAIL_RE.test(email)) continue;
+      const phone = p.phone ? null : l.telephone || null;
+      const website = p.website ? null : ownWebsite(l.site_internet);
+      const src = { source: "annuaire public RGE de l'ADEME", url: `${RGE}?qs=siret:${l.siret}`, at: new Date().toISOString() };
+      const add = [["téléphone", phone], ["site web", website], ["e-mail", email]].filter(([, v]) => v).map(([field]) => ({ field, ...src }));
+      await q(
+        "UPDATE prospects SET email=?, phone=COALESCE(phone,?), website=COALESCE(website,?), sources=?, updated_at=datetime('now') WHERE id=? AND email IS NULL",
+        email, phone, website, JSON.stringify([...JSON.parse(p.sources || "[]"), ...add]), p.id,
+      );
+      // Brouillon écrit avant cette recherche : à refaire avec les nouvelles informations.
+      await q("DELETE FROM emails WHERE prospect_id=? AND kind='initial' AND status='draft'", p.id);
+      await log(p.id, "Coordonnées publiques trouvées (annuaire RGE)", [email, phone, website].filter(Boolean).join(" · "));
+      emails++; if (phone) phones++; if (website) websites++;
+    }
+  }
+  return { sans_adresse_avant: ps.length, emails_trouves: emails, telephones: phones, sites: websites };
+}
+
 /**
  * Prépare la suite pour la file des agents (exécutée en production toutes les 15 min) :
  * démo pour chaque prospect avec adresse e-mail et sans démo, puis brouillon d'e-mail une fois la démo prête.
@@ -78,31 +113,35 @@ async function prepare() {
        WHERE NOT EXISTS (SELECT 1 FROM tasks WHERE dedupe_key=? AND status IN ('queued','running','done'))`,
       agent, type, JSON.stringify(payload), `${type}:outbox:${pid}`, `${type}:outbox:${pid}`,
     );
-  const needDemo = await q(
-    `SELECT p.id FROM prospects p WHERE p.email IS NOT NULL AND p.opt_out=0
+  const notSent = "NOT EXISTS (SELECT 1 FROM emails e WHERE e.prospect_id=p.id AND e.status='sent')";
+  const toAudit = (await q(
+    `SELECT p.id, p.email, p.website, p.web_audit FROM prospects p WHERE p.email IS NOT NULL AND p.opt_out=0 AND ${notSent}`,
+  )).filter((p) => outreachState(p) === "audit");
+  for (const p of toAudit) await enq("prospect.audit", "prospector", p.id, { prospectId: p.id });
+  const needDemo = (await q(
+    `SELECT p.id, p.email, p.website, p.web_audit FROM prospects p WHERE p.email IS NOT NULL AND p.opt_out=0
        AND p.stage IN ('new','to_verify','qualified') AND NOT EXISTS (SELECT 1 FROM sites s WHERE s.prospect_id=p.id)
-     ORDER BY p.score DESC LIMIT 20`,
-  );
+     ORDER BY p.score DESC`,
+  )).filter((p) => outreachState(p) === "ok").slice(0, 20);
   for (const p of needDemo) await enq("site.generate", "developer", p.id, { prospectId: p.id });
-  const needDraft = await q(
-    `SELECT p.id FROM prospects p WHERE p.email IS NOT NULL AND p.opt_out=0
+  const needDraft = (await q(
+    `SELECT p.id, p.email, p.website, p.web_audit FROM prospects p WHERE p.email IS NOT NULL AND p.opt_out=0
        AND EXISTS (SELECT 1 FROM sites s WHERE s.prospect_id=p.id AND s.status IN ('qa_passed','approved','published'))
-       AND NOT EXISTS (SELECT 1 FROM emails e WHERE e.prospect_id=p.id)
-     LIMIT 40`,
-  );
+       AND NOT EXISTS (SELECT 1 FROM emails e WHERE e.prospect_id=p.id)`,
+  )).filter((p) => outreachState(p) === "ok").slice(0, 40);
   for (const p of needDraft) await enq("sales.email", "sales", p.id, { prospectId: p.id, kind: "initial" });
-  return { demos_demandees: needDemo.length, brouillons_demandes: needDraft.length };
+  return { sites_a_verifier: toAudit.length, demos_demandees: needDemo.length, brouillons_demandes: needDraft.length };
 }
 
 async function due() {
   let budget = DAILY_CAP - (await sentToday());
   const out = [];
-  const skipped = { demo_inaccessible: 0, adresse_invalide: 0 };
+  const skipped = { demo_inaccessible: 0, adresse_invalide: 0, site_existant_ou_a_verifier: 0 };
   if (budget <= 0) return { out, budget: 0, skipped };
 
   // Premiers contacts : brouillon existant, prospect avec adresse, aucun e-mail déjà envoyé.
   const initial = await q(
-    `SELECT e.id, e.subject, e.body, p.id pid, p.email, p.name, s.token FROM emails e
+    `SELECT e.id, e.subject, e.body, p.id pid, p.email, p.name, p.website, p.web_audit, s.token FROM emails e
      JOIN prospects p ON p.id=e.prospect_id
      LEFT JOIN sites s ON s.id=(SELECT MAX(id) FROM sites WHERE prospect_id=p.id)
      WHERE e.kind='initial' AND e.status IN ('draft','approved') AND p.opt_out=0 AND p.email IS NOT NULL
@@ -114,6 +153,7 @@ async function due() {
   for (const e of initial) {
     if (out.length >= budget || seen.has(e.pid)) continue;
     seen.add(e.pid);
+    if (outreachState(e) !== "ok") { skipped.site_existant_ou_a_verifier++; continue; }
     if (!EMAIL_RE.test(e.email)) { skipped.adresse_invalide++; continue; }
     if (e.token && !(await demoOk(e.token))) { skipped.demo_inaccessible++; continue; }
     out.push({ emailId: e.id, prospectId: e.pid, to: e.email, subject: e.subject, body: rebase(e.body), kind: "initial" });
@@ -170,7 +210,8 @@ async function reply(address, kind) {
 }
 
 const [cmd, a, b] = process.argv.slice(2);
-if (cmd === "due") console.log(JSON.stringify({ ...(await due()), preparation: await prepare() }, null, 1));
+if (cmd === "enrich") console.log(JSON.stringify(await enrich(), null, 1));
+else if (cmd === "due") console.log(JSON.stringify({ recherche: await enrich().catch((e) => ({ erreur: e.message })), ...(await due()), preparation: await prepare() }, null, 1));
 else if (cmd === "sent") { await markSent(a, b); console.log("ok"); }
 else if (cmd === "reply") console.log(JSON.stringify({ prospects: await reply(a, b) }));
 else if (cmd === "status") {
@@ -182,6 +223,6 @@ else if (cmd === "status") {
     demo_publique: (await demoOk((await q("SELECT token FROM sites LIMIT 1"))[0]?.token ?? "x")),
   }));
 } else {
-  console.error("Usage : due | sent <emailId> <gmailId> | reply <adresse> stop|interested|other | status");
+  console.error("Usage : due | enrich | sent <emailId> <gmailId> | reply <adresse> stop|interested|other | status");
   process.exit(1);
 }

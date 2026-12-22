@@ -32,4 +32,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Toute server action commence par `await requireAuth()`. Secrets uniquement en variables d'environnement.
 
 ## Commandes
-`npm run dev` · `npm run build` · `npm run typecheck` · `npx eslint src` · `npm test` (unitaires) · `node tests/e2e.mjs` et `node tests/calls.mjs` (instance lancée, base de test) · `node scripts/outbox.mjs status|due` (boîte d'envoi) · `npm run qa:browser -- <siteId> <token>`
+`npm run dev` · `npm run build` · `npm run typecheck` · `npx eslint src` · `npm test` (unitaires) · `node tests/e2e.mjs` et `node tests/calls.mjs` (instance lancée, base de test) · `node scripts/outbox.mjs status|enrich|due` (boîte d'envoi) · `npm run qa:browser -- <siteId> <token>`

@@ -1,4 +1,5 @@
 import "server-only";
+import { ownDomain } from "./contact";
 import { all, get, log, parseJson, run } from "./db";
 import { getSettings } from "./settings";
 import { SERVERLESS, setDeadline, timeBudgetMs } from "./env";
@@ -78,7 +79,8 @@ async function isHeavy(type: TaskType, payload: string) {
   if (type === "prospect.search" || type === "site.generate") return true;
   if (type !== "prospect.audit") return false;
   const id = Number(parseJson<{ prospectId?: number }>(payload, {}).prospectId);
-  return !!(await get("SELECT 1 FROM prospects WHERE id=? AND website IS NOT NULL", id));
+  const p = await get<{ website: string | null; email: string | null }>("SELECT website, email FROM prospects WHERE id=?", id);
+  return !!(p?.website || ownDomain(p?.email));
 }
 
 async function drain(s: Awaited<ReturnType<typeof getSettings>>, limit: number, started: number, budget: number) {
@@ -95,7 +97,8 @@ async function drain(s: Awaited<ReturnType<typeof getSettings>>, limit: number, 
     const blocked = [...paused, ...overQuota];
     const t = await get<{ id: number; type: TaskType; payload: string; attempts: number; max_attempts: number }>(
       `SELECT id, type, payload, attempts, max_attempts FROM tasks WHERE status='queued'
-       ${blocked.length ? `AND agent NOT IN (${blocked.map(() => "?").join(",")})` : ""} ORDER BY id LIMIT 1`,
+       ${blocked.length ? `AND agent NOT IN (${blocked.map(() => "?").join(",")})` : ""} 
+       ORDER BY CASE WHEN dedupe_key LIKE '%:outbox:%' THEN 0 ELSE 1 END, id LIMIT 1`, // prospects joignables par e-mail d'abord
       ...blocked,
     );
     if (!t) break;
