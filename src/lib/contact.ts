@@ -49,5 +49,10 @@ export interface RgeLine { siret: string | number; code_postal?: string | number
 export function pickRge(p: { siren: string; siret?: string | null; staff_band?: string | null }, lines: RgeLine[]): RgeLine | null {
   if (/^\d+$/.test(p.staff_band ?? "") && Number(p.staff_band) >= 21) return null;
   const same = lines.filter((l) => l.email?.includes("@") && String(l.siret).startsWith(p.siren));
-  return same.find((l) => String(l.siret) === p.siret) ?? same.find((l) => /^(14|27|76)/.test(String(l.code_postal ?? ""))) ?? null;
+  const site = same.filter((l) => String(l.siret) === p.siret);
+  const pool = site.length ? site : same.filter((l) => /^(14|27|76)/.test(String(l.code_postal ?? "")));
+  // Une ligne par qualification : l'adresse la plus fréquente écarte les fautes de saisie isolées.
+  const key = (l: RgeLine) => l.email!.trim().toLowerCase();
+  const count = (l: RgeLine) => pool.filter((x) => key(x) === key(l)).length;
+  return pool.reduce<RgeLine | null>((best, l) => (!best || count(l) > count(best) ? l : best), null);
 }

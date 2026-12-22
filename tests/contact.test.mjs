@@ -27,5 +27,6 @@ test("pickRge : même établissement, sinon même SIREN en Normandie, jamais un 
   assert.equal(pickRge(p, [l("12345678900020", "27500")]).siret, "12345678900020");
   assert.equal(pickRge(p, [l("12345678900020", "93230")]), null);
   assert.equal(pickRge(p, [l("99999999900010", "76600")]), null);
+  assert.equal(pickRge(p, [l("12345678900010", "76600", "x@faute.fr"), l("12345678900010", "76600"), l("12345678900010", "76600")]).email, "a@b.fr");
   assert.equal(pickRge({ ...p, staff_band: "51" }, [l("12345678900010", "76600")]), null);
 });
