@@ -39,4 +39,5 @@ Adresses : OSM (`email`, `contact:email`), site de l'entreprise (`emailsInHtml` 
 ## 2026-12-22 — Adresses e-mail : annuaire public RGE (ADEME)
 - `scripts/outbox.mjs enrich` (aussi au début de `due`) rapproche les prospects sans e-mail par SIRET, sinon SIREN en Normandie ; source enregistrée. Pas de groupe (≥ 50 salariés), aucune adresse devinée.
 - `src/lib/contact.ts` (`outreachState`) : une entreprise qui a, ou pourrait avoir, un site est d'abord auditée. Site correct (≥ 75) ou impossible à consulter → pas d'e-mail automatique. On n'écrit jamais « pas de site » sans l'avoir vérifié.
+- L'orchestrateur (`advance`) enchaîne seul audit → démo → QA → brouillon pour les prospects joignables ; l'envoi reste réservé à `outbox.mjs`.
 - Le pied de l'e-mail indique la source de l'adresse. Les tâches `:outbox:` passent en priorité dans la file.

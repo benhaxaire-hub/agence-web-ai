@@ -1,5 +1,5 @@
 import "server-only";
-import { ownDomain } from "./contact";
+import { outreachState, ownDomain } from "./contact";
 import { all, get, log, parseJson, run } from "./db";
 import { getSettings } from "./settings";
 import { SERVERLESS, setDeadline, timeBudgetMs } from "./env";
@@ -34,6 +34,24 @@ export async function enqueue(type: TaskType, payload: Record<string, unknown>, 
   return Number(r.lastInsertRowid);
 }
 
+/**
+ * Prospect joignable par e-mail : enchaîne démo puis brouillon sans attendre le passage de scripts/outbox.mjs.
+ * Rien n'est envoyé ici.
+ */
+async function advance(id: number) {
+  const p = await get<{ email: string | null; website: string | null; web_audit: string | null; stage: string; site: string | null; mails: number }>(
+    `SELECT email, website, web_audit, stage, (SELECT status FROM sites WHERE prospect_id=p.id ORDER BY id DESC LIMIT 1) site,
+       (SELECT COUNT(*) FROM emails WHERE prospect_id=p.id) mails
+     FROM prospects p WHERE id=? AND email IS NOT NULL AND opt_out=0`, id,
+  );
+  if (!p || outreachState(p) !== "ok") return;
+  if (!p.site) {
+    if (["new", "to_verify", "qualified"].includes(p.stage)) await enqueue("site.generate", { prospectId: id }, `site.generate:outbox:${id}`);
+  } else if (["qa_passed", "approved", "published"].includes(p.site) && !p.mails) {
+    await enqueue("sales.email", { prospectId: id, kind: "initial" }, `sales.email:outbox:${id}`);
+  }
+}
+
 async function handle(type: TaskType, p: Record<string, number | string>): Promise<unknown> {
   const s = await getSettings();
   switch (type) {
@@ -45,15 +63,20 @@ async function handle(type: TaskType, p: Record<string, number | string>): Promi
       if (r.next !== null) await enqueue("prospect.search", { trade: String(p.trade), ...(limit ? { limit } : {}), offset: r.next });
       return { ...r, newIds: r.newIds.length };
     }
-    case "prospect.audit":
-      return { score: await auditProspect(Number(p.prospectId)) };
+    case "prospect.audit": {
+      const score = await auditProspect(Number(p.prospectId));
+      await advance(Number(p.prospectId));
+      return { score };
+    }
     case "site.generate": {
       const siteId = await generateSite(Number(p.prospectId));
-      if (s.automation.autoQaAfterGenerate) await enqueue("site.qa", { siteId });
+      if (s.automation.autoQaAfterGenerate) await enqueue("site.qa", { siteId }, `site.qa:outbox:${siteId}`);
       return { siteId };
     }
     case "site.qa": {
       const r = await runQa(Number(p.siteId));
+      const site = r.passed ? await get<{ prospect_id: number }>("SELECT prospect_id FROM sites WHERE id=?", Number(p.siteId)) : null;
+      if (site) await advance(site.prospect_id);
       return { passed: r.passed, score: r.score };
     }
     case "sales.email":
